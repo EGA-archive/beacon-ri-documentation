@@ -1,0 +1,80 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.icon {
+  display: flex;
+  color: var(--accent);
+}
+
+.title {
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+/* The links written in MDX inside the card */
+.body {
+  flex: 1;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-links);
+}
+
+.body a {
+  padding: var(--card-link-padding-y) var(--card-link-padding-x);
+  border-radius: var(--radius-sm);
+  color: var(--text-link);
+  text-transform: capitalize;
+}
+
+/* Hover, keyboard focus and click: light-blue background, dark text and icon */
+.body a:hover,
+.body a:focus-visible,
+.body a:active {
+  background: var(--bg-link-hover);
+  color: var(--text-link);
+}
+
+.body ul {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-1);
+  list-style: none;
+}
+
+.body li + li {
+  margin-top: var(--space-2);
+}
+
+/* Notes under a link, e.g. "(not maintained)", aligned with the link text */
+.body li > em {
+  display: block;
+  padding-left: var(--card-link-padding-x);
+}
+
+/* Small bold sub-labels such as "Example Implementations" */
+.body p {
+  margin: var(--space-3) 0;
+  font-size: var(--font-size-xs);
+}
+
+.body em {
+  color: var(--text-link);
+}
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-5);
+  color: var(--text-link-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-loose);
+}

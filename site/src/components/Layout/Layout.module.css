@@ -1,0 +1,29 @@
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+}
+
+.main {
+  min-width: 0;
+}
+
+.content {
+  max-width: var(--content-max-width);
+  padding: var(--space-6) var(--space-7) var(--space-7);
+}
+
+/* Small screens: sidebar above the content. A collapsible menu comes later. */
+@media (max-width: 816px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content {
+    padding: var(--space-5) var(--space-4);
+  }
+}

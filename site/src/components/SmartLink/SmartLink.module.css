@@ -1,0 +1,23 @@
+.external {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.icon {
+  display: flex;
+  color: var(--icon-link);
+}
+
+/* Hover, keyboard focus and click: dark icon with a thicker line (Figma "hover" export) */
+.external:hover .icon,
+.external:focus-visible .icon,
+.external:active .icon {
+  color: var(--icon-link-hover);
+}
+
+.external:hover .icon path,
+.external:focus-visible .icon path,
+.external:active .icon path {
+  stroke-width: 1.5;
+}

@@ -1,0 +1,29 @@
+---
+title: Automated Deployment
+section: reference-implementation
+order: 2
+---
+
+This deployment relies on a Bash script and a Makefile, which won’t deploy the IDP authentication service. If you wish to build the IDP service you will have to go to Manual Deployment.
+
+## Cloning the repository
+
+First of all, start by cloning the GitHub repository in your system.
+
+```bash
+git clone https://github.com/EGA-archive/beacon2-ri-api.git
+```
+
+Make sure the next list of ports are free of use in your system:
+
+- 27017 → mongo
+- 5050 → beacon
+- 5051 → permissions
+
+## Execute start script from root
+
+```bash
+bash start.sh
+```
+
+If the operation is successful, you will have a beacon up and running at [http://localhost:5050/api](http://localhost:5050/api).
