@@ -1,0 +1,3 @@
+# Prettier breaks MDX comments ({/* */} becomes {/_ _/}), so MDX content
+# files are not auto-formatted. Everything else is formatted as usual.
+**/*.mdx
