@@ -1,12 +1,18 @@
-.external {
+:global([data-link-icons]) .external {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-3);
 }
 
+/* The external-link icon is shown only where the design has it (the
+   Resources cards, marked data-link-icons); not in running text. */
 .icon {
-  display: flex;
+  display: none;
   color: var(--icon-link);
+}
+
+:global([data-link-icons]) .icon {
+  display: flex;
 }
 
 /* Hover, keyboard focus and click: dark icon with a thicker line (Figma "hover" export) */

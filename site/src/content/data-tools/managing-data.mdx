@@ -1,0 +1,57 @@
+---
+title: Managing Data
+section: data-tools
+order: 8
+---
+
+Beacon Data Tools provides commands for managing data that has already been loaded into your Beacon database. You can remove an entire dataset from all database collections or update individual records while preserving their existing fields.
+
+<JumpCards title="Actions">
+  <JumpCard icon="remove-dataset" to="#removing-a-dataset">Remove a dataset</JumpCard>
+  <JumpCard icon="incremental-loading" to="#avoiding-duplication-and-incremental-load">Duplicate Handling and Incremental Loading</JumpCard>
+  <JumpCard icon="update-records" to="#updating-records">Update existing records</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="remove-dataset" id="removing-a-dataset">Remove a dataset</SectionHeading>
+
+To remove a dataset from your entire database, including all collections, execute the following command:
+
+```bash
+docker exec ri-tools python remove_dataset.py
+```
+
+The removed dataset will be the one whose identifier is assigned to the **datasetId** variable in the **conf.py** configuration file.
+
+<SectionHeading icon="incremental-loading" id="avoiding-duplication-and-incremental-load">Duplicate Handling and Incremental Loading</SectionHeading>
+
+All the scripts have been updated to avoid duplications in the database. The conversion from VCF now also allows an incremental load of case-level data. Variants, however, will prioritise the version that is already present in the database.
+
+<SectionHeading icon="update-records" id="updating-records">Update existing records</SectionHeading>
+
+After having set the configuration parameters for **record_type** and **collection_name** in conf.py (see configuration above), you need to have a file in [json records to update folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/files/updated_json) called **update.json**. Inside this file, you can have one record or more (remember to have them in a list between braces) with a valid beacon v2 json with an id and datasetId that matches an id and datasetId that is already in the database. The already existing record in mongoDB will be updated with all the fields that this updated json has and will also keep the remaining fields even if they are not in the updated json. After that, execute the next command to update all the records inside the file:
+
+```bash
+docker exec ri-tools python update_record.py
+```
+
+<Callout>
+
+Note: If the json doesn't match the Beacon v2 specification, the execution will complain.
+
+</Callout>
+
+You can also add the next command line parameters to set the type of records, database collection and file to input by command line after the docker exec ri-tools python update_record.py.
+
+```text
+'-f', '--file', default=conf.output_docs_folder+'update.json'
+'-r', '--recordType', default=conf.record_type
+'-c', '--collection', default=conf.collection_name
+```
+
+<Example title="Example" open>
+
+```bash
+docker exec ri-tools python update_record.py -r genomicVariation
+```
+
+</Example>

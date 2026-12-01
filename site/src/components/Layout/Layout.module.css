@@ -9,21 +9,85 @@
 }
 
 .main {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
+/* Short pages: the footer stays at the bottom of the window */
+.main > main {
+  flex: 1;
+}
+
 .content {
-  max-width: var(--content-max-width);
   padding: var(--space-6) var(--space-7) var(--space-7);
 }
 
-/* Small screens: sidebar above the content. A collapsible menu comes later. */
+.fullWidth {
+  padding-inline: 0;
+}
+
+.backdrop,
+.closeButton {
+  display: none;
+}
+
+/* Small screens: the sidebar slides in from the left, over the page, when
+   the burger button in the top bar is pressed (same breakpoint as the old site). */
 @media (max-width: 816px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(var(--sidebar-width), 85vw);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+
+  /* Close button in the top-left corner of the open menu, as on the old site */
+  .closeButton {
+    display: flex;
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-2);
+    z-index: 1;
+    padding: var(--space-2);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text-on-dark);
+    cursor: pointer;
+  }
+
+  /* Visible at once when opening (so focus can move in); hidden only after
+     the slide-out when closing. */
+  .sidebarOpen {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--color-backdrop);
+  }
+
   .content {
     padding: var(--space-5) var(--space-4);
+  }
+
+  .fullWidth {
+    padding-inline: 0;
   }
 }

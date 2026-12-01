@@ -1,0 +1,20 @@
+/* Measured from the design (PI Querying the API), to be confirmed. */
+.badge {
+  display: inline-block;
+  flex: none;
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-links);
+  vertical-align: middle;
+}
+
+.get {
+  background: var(--color-method-get);
+}
+
+.post {
+  background: var(--color-method-post);
+}

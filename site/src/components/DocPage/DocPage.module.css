@@ -1,13 +1,94 @@
-.title {
-  margin: 0 0 var(--space-5);
+/* Pages without "On this page" (e.g. Resources): centred on wide screens. */
+.page {
+  max-width: calc(var(--page-max-width) - 2 * var(--space-7));
+  margin-inline: auto;
+  padding-inline: var(--space-7);
+}
+
+/* Text column plus "On this page" column. Same width and left edge as the
+   intro banner above: the text lines up with the banner text, and the
+   column lines up with the banner's feature panel. Centred on wide screens,
+   so the space left and right of the page is equal. */
+.withToc {
+  display: grid;
+  grid-template-columns: minmax(0, var(--article-max-width)) var(--intro-panel-width);
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: var(--page-max-width);
+  padding-inline: var(--page-padding-left) 0;
+}
+
+/* Narrow screens: no side column (the banner buttons carry the same links) */
+@media (max-width: 1100px) {
+  .withToc {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--space-7);
+  }
+
+  .withToc > aside {
+    display: none;
+  }
+}
+
+@media (max-width: 816px) {
+  .page,
+  .withToc {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* Regular pages: product name, then the page title. Sizes measured from the
+   PI page designs, to be confirmed. */
+.article > .product {
+  margin: var(--space-6) 0 0;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
 }
 
-/* Only the page's own Markdown (direct children), so components such as
-   Card keep their own heading and text styles. */
-.article > h2 {
+.title {
+  margin: var(--space-5) 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Label beside the title, e.g. "Beta version" (design: Data Tools
+   Phenopackets to BFF). Measured, to be confirmed. */
+.badge {
+  display: inline-block;
+  margin-left: var(--space-3);
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-badge);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  vertical-align: middle;
+}
+
+.article > .product + .title {
+  margin-top: var(--space-6);
+}
+
+/* Only the page's own Markdown (direct children), so components keep their
+   own heading and text styles. */
+.article > h2,
+.article > h3,
+.article > h4 {
   margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.article > h3 {
+  margin-top: var(--space-5);
+}
+
+.article > h4 {
+  margin-top: var(--space-4);
+  font-weight: 600;
+}
+
+/* Intro pages: the first ## ("Introduction") plays the page title */
+.intro > h2:first-of-type {
   font-size: var(--font-size-md);
 }
 
@@ -15,4 +96,64 @@
 .article > ul,
 .article > ol {
   font-size: var(--font-size-sm);
+}
+
+/* A list inside a list keeps solid bullets, as in the designs (Data Tools
+   Configuration File, Phenopackets to BFF), not the browser's hollow circles. */
+.article ul ul {
+  list-style-type: disc;
+}
+
+.article > :first-child {
+  margin-top: 0;
+}
+
+/* Numbered pages: a number in a circle before each ## section (design:
+   Manual Deployment). Measured, to be confirmed. */
+.numbered {
+  counter-reset: section;
+}
+
+.numbered > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  counter-increment: section;
+}
+
+.numbered > h2::before {
+  content: counter(section);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  color: var(--accent);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Tables (written as JSX <table> in MDX). A table wider than the page
+   scrolls sideways instead of overflowing. */
+.article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: var(--space-4) 0;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.article th,
+.article td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--bg-code);
 }

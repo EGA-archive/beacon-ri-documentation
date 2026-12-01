@@ -2,8 +2,9 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { pages } from "./content/pages";
 import DocPage from "./components/DocPage/DocPage";
 import Layout from "./components/Layout/Layout";
+import SiteMap from "./components/SiteMap/SiteMap";
 
-/** One route per content file, plus a "not found" page. */
+/** One route per content file, the Sitemap, and a "not found" page. */
 export default function App() {
   return (
     <BrowserRouter>
@@ -11,6 +12,7 @@ export default function App() {
         {pages.map((page) => (
           <Route key={page.path} path={page.path} element={<DocPage page={page} />} />
         ))}
+        <Route path="/sitemap" element={<SiteMap />} />
         <Route
           path="*"
           element={

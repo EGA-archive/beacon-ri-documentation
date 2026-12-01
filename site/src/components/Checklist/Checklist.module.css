@@ -1,0 +1,48 @@
+/* Measured from the design (PI Automated Deployment), to be confirmed. */
+.checklist {
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-blue-pale);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* A lead-in sentence before the list (design: Data Tools Installation Guide) */
+.list > p {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+}
+
+.list li {
+  position: relative;
+  margin: var(--space-2) 0;
+  padding-left: var(--space-6);
+}
+
+/* Tick: the Figma export (same path as icons.ts "check"), coloured by token */
+.list li::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0;
+  width: 13px;
+  height: 11px;
+  background: var(--color-green);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 11' fill='none'%3E%3Cpath d='M11.1587 1.46729L4.49595 8.13026L1.46741 5.10164' stroke='black' stroke-width='2.93478' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.list li > p {
+  margin: 0;
+}

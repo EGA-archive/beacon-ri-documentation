@@ -1,0 +1,90 @@
+/* Based on a sketch for PI Querying the API (no final design yet), in the
+   section's colours and the other cards' style. Sizes to be confirmed. */
+.directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.group {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--accent-light);
+  border-radius: var(--radius-md);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* No icons: the sketch had some, but no SVGs exist for them (decided 2026-11-30) */
+.header {
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Wide group: its named lists side by side, unnamed ones across the full width */
+.wide .content {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  align-items: start;
+}
+
+.wide .content > :not(.named) {
+  grid-column: 1 / -1;
+}
+
+/* .group .table: beats the page's general table style */
+.group .table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+}
+
+.group .name {
+  padding-bottom: var(--space-1);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
+}
+
+.group .path,
+.group .what {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--accent-border);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  vertical-align: top;
+}
+
+.group .path {
+  width: 50%;
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+.group .named .path {
+  width: auto;
+}
+
+/* Endpoints in the text colour, not the green of inline code */
+.group .path code {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}

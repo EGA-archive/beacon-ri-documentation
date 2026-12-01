@@ -1,0 +1,30 @@
+/* Same text style as the cards' "Explore section" link (Figma specs).
+   Spacing measured from the design, to be confirmed. */
+.links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-6);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: var(--text-link-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-loose);
+}
+
+/* Arrow after each link: the same arrow-right icon as the cards (Lucide,
+   until the design provides it). inline-block keeps it out of the underline. */
+.links a::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: var(--space-1);
+  vertical-align: -2px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}

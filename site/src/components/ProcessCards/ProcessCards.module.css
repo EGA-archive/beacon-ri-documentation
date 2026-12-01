@@ -1,0 +1,71 @@
+/* Measured from the design (PI Automated Deployment), to be confirmed. */
+/* Cards in a row share the tallest card's height */
+.cards {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-7);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--space-4) var(--space-4);
+  border: 1px solid var(--accent-light);
+  border-radius: var(--radius-md);
+  counter-increment: step;
+}
+
+/* Arrow between cards */
+.card + .card::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--space-7) / 2);
+  transform: translate(-50%, -50%);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.title::before {
+  content: counter(step) ". ";
+}
+
+.body {
+  font-size: var(--font-size-sm);
+}
+
+.body ul {
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .cards {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+
+  .card + .card::before {
+    content: "↓";
+    top: calc(-1 * var(--space-6) / 2);
+    left: 50%;
+  }
+}

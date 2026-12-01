@@ -1,0 +1,235 @@
+---
+title: Test Data
+section: data-tools
+order: 7
+resources:
+  - group: "Dataset 1 links:"
+    label: EGAD00001006673
+    href: https://ega-archive.org/datasets/EGAD00001006673
+  - group: "Dataset 1 links:"
+    label: UK1 raw file
+    href: https://github.com/EGA-archive/beacon2-ri-tools/blob/main/CINECA_synthetic_cohort_EUROPE_UK1/uk1.tsv
+  - group: "Dataset 2 links:"
+    label: EGAD00001008392
+    href: https://ega-archive.org/datasets/EGAD00001008392
+---
+
+This section contains test datasets you can use to explore and validate the functionalities of the Beacon v2 Implementation.
+
+<JumpCards>
+  <JumpCard to="#dataset-1-cineca-synthetic-cohort-europe-uk1">Dataset 1: CINECA Synthetic Cohort EUROPE UK1</JumpCard>
+  <JumpCard to="#dataset-2-rare-disease-synthetic-dataset">Dataset 2: Rare Disease Synthetic Dataset</JumpCard>
+  <JumpCard to="#dataset-3-example-csv-all-fields">Dataset 3: Example CSV with all the fields filled in</JumpCard>
+  <JumpCard to="#dataset-4-example-csv-mandatory-fields">Dataset 4: Example CSV with only the mandatory fields filled in</JumpCard>
+  <JumpCard to="#dataset-5-genomicvariations-csvs">Dataset 5: genomicVariations CSVs</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="dataset" id="dataset-1-cineca-synthetic-cohort-europe-uk1">Dataset 1: CINECA Synthetic Cohort EUROPE UK1</SectionHeading>
+
+- **Dataset name:** CINECA_synthetic_cohort_EUROPE_UK1
+- **Origin:** Derived from [EGAD00001006673](https://ega-archive.org/datasets/EGAD00001006673) (EGA) and a [raw file](https://github.com/EGA-archive/beacon2-ri-tools/blob/main/CINECA_synthetic_cohort_EUROPE_UK1/uk1.tsv) with phenoclinic data kindly donated to us from our CINECA-EU partners.
+- **Study size:** 2504 samples with genetic data (low coverage WGS) based on 1000 Genomes data (phase3 and Geuvadis), and 76 synthetic subject attributes and phenotypic data derived from UKBiobank.
+
+<Callout>
+
+In support of FAIRness in data sharing, this dataset is made freely available under the Creative Commons Licence (CC-BY). Please ensure this preamble is included with this dataset and that the CINECA project (funding: EC H2020 grant 825775) is acknowledged.
+
+</Callout>
+
+#### Included files
+
+<table>
+  <thead>
+    <tr>
+      <th>File/Folder</th>
+      <th>Description</th>
+      <th>Where to find</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>uk1.tsv</td>
+      <td>Raw metadata and phenotypic data for 2,504 synthetic individuals</td>
+      <td>[uk1.tsv](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/examples/CINECA_synthetic_cohort_EUROPE_UK1/uk1.tsv)</td>
+    </tr>
+    <tr>
+      <td>chr22.Test.1000G.phas<br />e3.joint.vcf.gz</td>
+      <td>VCF file consisting of WGS for chr22 – input used for genomicVariations</td>
+      <td>$ wget ftp://<br />FTPuser:FTPusersPassword@xfer13<br />.crg.eu:221/external_files/<br />CINECA_synthetic_cohort_EUROPE_<br />UK1/vcf/<br />chr22.Test.1000G.phase3.joint.vcf<br />.gz</td>
+    </tr>
+    <tr>
+      <td>CSV models</td>
+      <td>CSV filled in with the data and metadata from the dataset files, ready to convert to Beacon Friendly Format (BFF)</td>
+      <td>[Input folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples/CINECA_synthetic_cohort_EUROPE_UK1)</td>
+    </tr>
+    <tr>
+      <td>BFF output</td>
+      <td>Output BFF files obtained by converting the CSV models using the Beacon Data Tools</td>
+      <td>[CINECA_synthetic_cohort_EUROPE_<br />UK1](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs/CINECA_synthetic_cohort_EUROPE_UK1)</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout>
+
+If you want to download the full original dataset metadata please follow the [Live Distribution](https://ega-archive.org/access/download/files/live-outbox/) or the [pyEGA3](https://ega-archive.org/access/download/files/pyega3/) instructions. Notice that these datasets are free access.
+
+</Callout>
+
+<SectionHeading icon="dataset" id="dataset-2-rare-disease-synthetic-dataset">Dataset 2: Rare Disease Synthetic Dataset</SectionHeading>
+
+- **Dataset name:** Rare Disease Synthetic Dataset
+- **Origin:** Derived from [EGAD00001008392](https://ega-archive.org/datasets/EGAD00001008392) (EGA).
+- **Study size:** 18 whole genome samples (6 index cases with their parents) created with public human genomic background combined with in-silico insertion of real disease-causing variants.
+
+<Callout>
+
+When using this dataset, please acknowledge the following contributors and funding sources: the RD-Connect GPAP (https://platform.rd-connect.eu/), EC H2020 project EJP-RD (grant # 825575), EC H2020 project B1MG (grant # 951724) and Generalitat de Catalunya VEIS project (grant # 001-P-001647).
+
+</Callout>
+
+<table>
+  <thead>
+    <tr>
+      <th>File/Folder</th>
+      <th>Description</th>
+      <th>Where to find</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[EGAD00001008392](https://metadata.ega-archive.org/datasets/EGAD00001008392)</td>
+      <td>Rare Disease Synthetic Dataset</td>
+      <td>See Use Case: Inserting Rare Disease Synthetic Dataset into a beacon → [Dataset model creation section](/example-beacon:-rare-disease-use-case#dataset-model-creation%C2%A0)</td>
+    </tr>
+    <tr>
+      <td>[EGAN00003364605](https://metadata.ega-archive.org/samples/EGAN00003364605)</td>
+      <td>case1_index – Male sample with Central core disease.</td>
+      <td>See Use Case: Inserting Rare Disease Synthetic Dataset into a beacon → [Dataset model creation section](/example-beacon:-rare-disease-use-case#dataset-model-creation%C2%A0)</td>
+    </tr>
+    <tr>
+      <td>[EGAR00003021166](https://metadata.ega-archive.org/runs/EGAR00003021166)</td>
+      <td>case1_index fastq</td>
+      <td>See Use Case: Inserting Rare Disease Synthetic Dataset into a beacon → [Run model from VCF section](/example-beacon:-rare-disease-use-case#run-model-creation)</td>
+    </tr>
+    <tr>
+      <td>[EGAZ00001744017](https://metadata.ega-archive.org/analyses/EGAZ00001744017)</td>
+      <td>Information about the creation of the chromosome 21 VCF</td>
+      <td>See Use Case: Inserting Rare Disease Synthetic Dataset into a beacon → [Analysis model creation section](/example-beacon:-rare-disease-use-case#Analysis-model-creation)</td>
+    </tr>
+    <tr>
+      <td>[EGAZ00001744003](https://metadata.ega-archive.org/analyses/EGAZ00001744003)</td>
+      <td>Phenopacket with individual information from case1_index sample</td>
+      <td>[phenopacket](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/phenopackets-to-BFF/rare-disease)</td>
+    </tr>
+    <tr>
+      <td>[EGAF00005572743](https://metadata.ega-archive.org/files/EGAF00005572743)</td>
+      <td>5 variants subset of the chromosome 21 VCF from case1_index</td>
+      <td>See Use Case: Inserting Rare Disease Synthetic Dataset into a beacon → [genomicVariations model from VCF creation section](/example-beacon:-rare-disease-use-case#genomicVariations-model-from-VCF)</td>
+    </tr>
+    <tr>
+      <td>Rare disease use case folder</td>
+      <td>Folder with the CSVs for dataset and run creation, phenopacket for individuals model and the subset VCF for genomicVariations.</td>
+      <td>[Input folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples/Rare-diseases)</td>
+    </tr>
+    <tr>
+      <td>Rare disease use case output folder</td>
+      <td>Output BFF files obtained by converting the CSV models, phenopacket and VCF using the Beacon Data Tools</td>
+      <td>[Output folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs/Rare-diseases)</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout>
+
+If you want to download the full original dataset metadata please follow the [Live Distribution](https://ega-archive.org/access/download/files/live-outbox/) or the [pyEGA3](https://ega-archive.org/access/download/files/pyega3/) instructions. Notice that these datasets are free access.
+
+</Callout>
+
+<SectionHeading icon="dataset" id="dataset-3-example-csv-all-fields">Dataset 3: Example CSV with all the fields filled in</SectionHeading>
+
+- **Dataset name:** Dataset with synthetic data for beacon testing
+- **Origin:** All the metadata inserted is synthetic.
+- **Study size:** 20 female samples with breast carcinoma.
+
+#### Included files
+
+<table>
+  <thead>
+    <tr>
+      <th>File/Folder</th>
+      <th>Description</th>
+      <th>Where to find</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CSV folder</td>
+      <td>Example CSVs with all the possible fields filled in for analysis, datasets, cohorts, individuals, runs and biosamples model.</td>
+      <td>[Input folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples/all-fields)</td>
+    </tr>
+    <tr>
+      <td>BFF output</td>
+      <td>Folder with the BFFs obtained by converting the VCF and the CSV using beacon2-ri-tools-v2</td>
+      <td>[Output folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs/all-fields)</td>
+    </tr>
+  </tbody>
+</table>
+
+<SectionHeading icon="dataset" id="dataset-4-example-csv-mandatory-fields">Dataset 4: Example CSV with only the mandatory fields filled in</SectionHeading>
+
+#### Included files
+
+<table>
+  <thead>
+    <tr>
+      <th>File/Folder</th>
+      <th>Description</th>
+      <th>Where to find</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CSV folder</td>
+      <td>Example CSVs with all the possible fields filled in for analysis, datasets, cohorts, individuals, runs and biosamples model.</td>
+      <td>[Input folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples/mandatory-fields)</td>
+    </tr>
+  </tbody>
+</table>
+
+<SectionHeading icon="dataset" id="dataset-5-genomicvariations-csvs">Dataset 5: genomicVariations CSVs</SectionHeading>
+
+You can load genomicVariations data into Beacon using either a VCF file or a CSV. Here you’ll find two genomicVariations CSVs examples, one representing variants with caseLevelData information and the second one with variantLevelData.
+
+- **caseLevelData:** Describes which biosamples carry which variants. This is sample-level information based on individual analyses.
+- **variantLevelData:** Describes the variants themselves, without linking them to specific individuals. This is aggregate-level information, such as genomic position, alleles, frequency or phenotype associated.
+
+#### Included files
+
+<table>
+  <thead>
+    <tr>
+      <th>File/Folder</th>
+      <th>Description</th>
+      <th>Where to find</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>caseLevelData folder</td>
+      <td>genomicVariations CSV with the mandatory fields of the model and the caseLevelData properties.</td>
+      <td>[caseLevelData](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples/genomicVariations/caseLevelData)</td>
+    </tr>
+    <tr>
+      <td>variantLevelData folder</td>
+      <td>genomicVariations CSV with the mandatory fields of the model and the variantLevelData properties.</td>
+      <td>[variantLevelData](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples/genomicVariations/variantLevelData)</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout>
+
+Note: You can include either or both blocks in your Beacon instance. Combining both gives you a richer model that supports individual-level queries and population-level insights.
+
+</Callout>

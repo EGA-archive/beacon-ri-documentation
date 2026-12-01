@@ -27,6 +27,12 @@ code {
   font-size: 0.9em;
 }
 
+/* Inline code (not code blocks): bold dark green, as on the old site */
+:not(pre) > code {
+  color: var(--color-code-inline);
+  font-weight: var(--font-weight-bold);
+}
+
 /* Visible keyboard focus everywhere */
 :focus-visible {
   outline: 2px solid var(--color-blue);
@@ -41,4 +47,10 @@ code {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Space above a heading when "On this page" jumps to it */
+h2[id],
+h3[id] {
+  scroll-margin-top: var(--space-5);
 }

@@ -1,0 +1,214 @@
+---
+title: CSV to BFF
+heading: Conversion from CSV to BFF
+section: data-tools
+order: 3
+numbered: true
+resources:
+  - label: CSV template Individuals
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/individuals.csv
+  - label: CSV template Biosamples
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/biosamples.csv
+  - label: CSV template Genomic Variants
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/genomicVariations.csv
+  - label: CSV template Analyses
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/analyses.csv
+  - label: CSV template Cohorts
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/cohorts.csv
+  - label: CSV template Datasets
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/datasets.csv
+  - label: CSV template Runs
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/runs.csv
+---
+
+Convert your CSV files to Beacon Friendly Format (BFF) JSON files. One JSON file is generated per collection, following the GA4GH Beacon v2 specification.
+
+<StepsOverview title="Process Overview">
+<Step title="Choose column headers" to="#choosing-column-headers" />
+<Step title="Fill the CSV files" to="#filling-in-data" />
+<Step title="Check required fields and relationships" to="#check-required-fields-and-relationships" />
+<Step title="Convert to BFF JSON" to="#conversion-from-csv-to-bff" />
+</StepsOverview>
+
+<Heading level={2} id="choosing-column-headers">Choose column headers</Heading>
+
+Each type of entry (e.g., analyses, biosamples, individuals, etc.) has its own corresponding CSV template located in the [csv-templates folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/templates). These templates list all the valid column headers you can use.
+
+For example, in _biosamples.csv_, one of the headers you'll see is:
+
+```csv
+biosampleStatus|id
+```
+
+This naming convention follows the GA4GH Beacon v2 specification. The | (pipe) character separates different levels of a nested field: the part on the left represents the parent field, and the part on the right is the nested element within it. In this case:
+
+- _biosampleStatus_ is an object field.
+- _id_ is one of its subfields, representing an ontology identifier.
+
+According to the Beacon v2 specification, biosampleStatus is defined as an ontology term describing the classification of the sample (e.g., whether it’s a reference or abnormal sample). Here’s a simplified excerpt from the spec:
+
+```json
+"biosampleStatus": {
+  "description": "Classification of the sample using EFO ontology terms.",
+  "examples": [
+    { "id": "EFO:0009654", "label": "reference sample" },
+    { "id": "EFO:0009655", "label": "abnormal sample" },
+    { "id": "EFO:0009656", "label": "neoplastic sample" }
+    // ...
+  ]
+}
+```
+
+So, in your CSV file, the biosampleStatus|id column should contain ontology IDs like:
+
+```csv
+biosampleStatus|id
+EFO:0009654
+EFO:0009655
+```
+
+Optionally, you can include the label for each ontology ID in a second column called biosampleStatus|label, like so:
+
+```csv
+biosampleStatus|id,biosampleStatus|label
+EFO:0009654,reference sample
+EFO:0009655,abnormal sample
+```
+
+Each row corresponds to a different biosample, and both the id and label must match the values defined in the ontology.
+
+<Heading level={2} id="filling-in-data">Fill the CSV files</Heading>
+
+To convert metadata or phenotypic/clinical data into BFF (Beacon File Format), you need to create one CSV file per collection type (e.g., individuals, biosamples, analyses, etc.). Each file should contain records formatted according to the column headers, which map directly to fields in the Beacon v2 schema.
+
+Each row in a CSV file represents a new and independent document in the final output. Templates and examples for each collection type can be found in the [csv folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples) of the repository.
+
+### General Rules for Filling In the CSV Files
+
+- **Multiple values in the same document**:
+
+To include multiple values in a single field (e.g. multiple IDs, multiple measures), separate them using the pipe symbol (|).\
+Example:
+
+```csv
+id
+HG00001|HG00002
+```
+
+Make sure the values in related columns are in the same order:
+
+```csv
+label
+labelForHG00001|labelForHG00002
+```
+
+- **Filling in info fields**:
+
+The info field is flexible and accepts free-form data, but must be written as JSON. This is also required for certain fields in the genomicVariations collection (e.g., copies or subjects).\
+Example:
+
+```json
+{"info": "Some important information to be added."}
+```
+
+- **Respect the column names**:
+
+Column headers must match exactly those defined in the template files. The conversion script will only recognize correctly spelled headers. Mistyped headers will be ignored or cause errors.
+
+- **Optional vs. required fields**:
+
+Not all columns need to be filled in. Some are optional or context-specific. However, certain fields are required depending on the collection type (see below). If a required field is missing or misfilled, an error will be raised. Only columns with actual data will be included in the final output — unused columns can be removed if preferred.
+
+## Check required fields and relationships
+
+### Required Fields per Collection
+
+<table>
+  <thead>
+    <tr>
+      <th>Collection</th>
+      <th>Required Fields</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Analyses</td>
+      <td>id, analysisDate, pipelineName</td>
+    </tr>
+    <tr>
+      <td>Biosamples</td>
+      <td>id, biosampleStatus, sampleOriginType</td>
+    </tr>
+    <tr>
+      <td>Cohorts</td>
+      <td>id, name, cohortType</td>
+    </tr>
+    <tr>
+      <td>Datasets</td>
+      <td>id, name</td>
+    </tr>
+    <tr>
+      <td>Individuals</td>
+      <td>id, sex</td>
+    </tr>
+    <tr>
+      <td>Runs</td>
+      <td>id, biosampleId, runDate</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout>
+
+For more information about each field, refer to the [default schemas](https://github.com/ga4gh-beacon/beacon-v2/tree/main/models/json/beacon-v2-default-model) and the [Beacon v2 specification](https://github.com/ga4gh-beacon/beacon-v2).
+
+</Callout>
+
+### Additional Notes
+
+- The _id_ field in the **Biosamples** collection must match the sample IDs in your VCF header.
+- The _id_ field in the **Individuals** collection does _not_ have to match VCF sample IDs. But, if it doesn’t, you must fill in the individualId field in the **Biosamples** collection to link individuals and samples.
+- The _datasetId_ in the **Datasets** collection must match the _datasetId_ defined in your conf.py file (this applies only to production Beacon deployments).
+- You are not required to submit CSV files for all collections. If you do not have data for a given collection, you can omit its CSV file — the Beacon tools will not raise any errors.
+
+<Heading level={2} id="conversion-from-csv-to-bff">Convert to BFF JSON</Heading>
+
+Before converting your CSV files, ensure that the [conf.py](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/conf/conf.py) file (located in the [conf folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/conf)) is correctly configured to read the appropriate input files and settings.
+
+### Convert All CSVs at Once
+
+To convert all CSV files at once, make sure they are saved in the [csv folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv) (refer to the [Configuration File](/ri-configuration) section for details).
+
+Then run the following command from the root of the project:
+
+```bash
+docker exec -it ri-tools python csv_to_bff.py
+```
+
+This script will process all available CSVs and generate one JSON file per collection in the [output_docs](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs) folder.
+
+### Convert a Specific Collection
+
+If you want to convert only one type of record at a time, you can use the **--entry_type** parameter when executing the conversion script.\
+For example, the following command converts only individual records:
+
+```bash
+docker exec -it ri-tools python csv_to_bff.py -e individuals
+```
+
+You can also modify the input/output folder with the corresponding parameters and the id of the dataset that will be inserted in the records with the **—datasetId** parameter.
+
+The available parameters for converting a single collection are:
+
+```text
+'-o', '--output', default=conf.output_docs_folder
+'-d', '--datasetId', default=conf.datasetId
+'-i', '--input', default=conf.csv_folder
+'-e', '--entry_type', default=conf.entry_type, choices=['analyses', 'biosamples', 'cohorts', 'datasets', 'genomicVariations', 'individuals', 'runs', 'all']
+```
+
+Each script will generate a corresponding JSON file (e.g., cohorts.json) inside the [output_docs](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs) folder.
+
+These JSON documents follow the Beacon File Format (BFF) and are ready to be imported into a MongoDB database for use with a GA4GH Beacon v2 instance.
+
+To learn how to load these JSON files into your Beacon, refer to the documentation for the [Beacon v2 RI API](https://github.com/EGA-archive/beacon2-ri-api) and the [Beacon v2 PI API](https://github.com/EGA-archive/beacon2-pi-api).

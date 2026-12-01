@@ -1,0 +1,119 @@
+---
+title: Filtering Terms
+section: pi-api
+order: 3
+---
+
+Filtering terms (FT) are metadata fields that allow users to query your Beacon more precisely — for example, by filtering results based on sequencing strategy (libraryStrategy), tissue type, disease, or other structured attributes. These terms often rely on ontologies to ensure consistent vocabulary across datasets.
+
+This section explains how to **extract**, **add**, and **enhance** filtering terms for your Beacon instance.
+
+<JumpCards title="What you can do">
+  <JumpCard icon="extract-filtering-terms" to="#automatically-extract-filtering-terms">Extract Filtering Terms Automatically</JumpCard>
+  <JumpCard icon="add-filtering-terms" to="#manually-add-filtering-terms">Add Filtering Terms Manually</JumpCard>
+  <JumpCard icon="enhance-ontology-terms" to="#enhance-ontology-filtering-with-descendants">Enhance Ontology Terms</JumpCard>
+  <JumpCard icon="add-synonyms" to="#manually-add-synonyms-to-ontologies">Add Synonyms to Ontologies Manually</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="extract-filtering-terms" id="automatically-extract-filtering-terms" toc="Extract FT Automatically">Extract Filtering Terms Automatically</SectionHeading>
+
+First of all, start by cloning the GitHub repository in your system.
+
+<CodeBlock><code>git clone <a href="https://github.com/EGA-archive/beacon2-pi-api.git" target="_blank" rel="noopener noreferrer">https://github.com/EGA-archive/beacon2-pi-api.git</a></code></CodeBlock>
+
+If your data collections (e.g., runs, biosamples, etc.) already contain structured metadata using ontology terms (like NCIT, UBERON, EFO...), you can **extract filtering terms automatically.**\
+This will populate the `/filteringTerms` endpoint of your Beacon, enabling more advanced queries.
+
+```bash
+docker exec beaconprod python -m beacon.connections.mongo.extract_filtering_terms
+```
+
+<SectionHeading icon="add-filtering-terms" id="manually-add-filtering-terms" toc="Add FT Manually">Add Filtering Terms Manually</SectionHeading>
+
+If you want to enable filtering for fields that aren’t auto-detected or don’t use ontologies (e.g., simple alphanumeric fields like `libraryStrategy`), you can add them manually.
+
+Execute the following command:
+
+```javascript
+db.filtering_terms.insertMany([
+  {
+    "type": "alphanumeric",
+    "id": "libraryStrategy",
+    "scope": ["runs"]
+  }
+])
+```
+
+Field descriptions:
+
+- `type`: alphanumeric indicates this is a plain text value, not an ontology term.
+- `id`: The metadata field name.
+- `scope`: The collection where this field is used (e.g., runs, biosamples, analyses).
+
+<SectionHeading icon="enhance-ontology-terms" id="enhance-ontology-filtering-with-descendants" toc="Enhance Ontology Filtering">Enhance Ontology Terms</SectionHeading>
+
+To make ontology-based filtering more powerful and user-friendly, you can enable two features:
+
+- **Descendant terms**: Automatically include all subcategories of a given ontology term (e.g., querying for “cancer” also returns “lung cancer”, “breast cancer”, etc.).
+- **Semantic similarity**: Enable matching to related ontology terms based on meaning, not just hierarchy. This allows for more flexible queries when users don’t know the exact term used in the data.
+
+### Example
+
+If your data uses the term **“glioblastoma”**, but a user searches for **“brain tumor”**, semantic similarity can help bridge the gap — even if “brain tumor” isn’t a direct parent of “glioblastoma”.
+
+### How to Enable
+
+1. Add your `.obo` ontology files
+
+   Place ontology files into the `ontologies/` folder in your Beacon instance. The filename must match the ontology prefix in lowercase (e.g., `ncit.obo`, `uberon.obo`, etc.).
+
+2. Run the script to enhance filtering terms
+
+```bash
+docker exec beaconprod python -m beacon.connections.mongo.get_descendants
+```
+
+This script:
+
+- **Adds descendant terms** from the ontologies to each filtering term.
+- **Computes semantic similarities** based on the ontology structure, enriching your Beacon’s ability to match related terms.
+
+<SectionHeading icon="add-synonyms" id="manually-add-synonyms-to-ontologies">Add Synonyms to Ontologies Manually</SectionHeading>
+
+In some cases, you may want to enhance filtering capabilities by adding specific synonyms for ontology terms. This enables filtering using alternative ontology identifiers that are not explicitly present in the dataset but are semantically equivalent (i.e., represent the same concept).
+
+For example, if your dataset uses `DOID:9256` but a query uses `MONDO:0005575`, you can map these terms so the query still returns the expected results.
+
+### Steps to add a synonym:
+
+1. Connect to the MongoDB instance running inside your Beacon deployment:
+
+   ```bash
+   docker exec -it mongoprod mongosh
+   ```
+
+2. Switch to the admin database and authenticate:
+
+   ```javascript
+   use admin
+   db.auth("root", "example")
+   // Default credentials if unchanged
+   ```
+
+   <Callout>
+
+   If you’ve configured authorised users in `docker-compose.yaml`, use your own username and password instead of "root" and "example". Using secure, personalized credentials is strongly recommended for production environments.
+
+   </Callout>
+
+3. Insert the synonym into the synonyms collection:
+
+   ```javascript
+   db.synonyms.insertMany([
+     { "id": "DOID:9256", "synonym": "MONDO:0005575" }
+   ])
+   ```
+
+   - `id`: the ontology term currently used in your Beacon dataset.
+   - `synonym`: the alternative ontology term that will now also be recognized as equivalent during filtering.
+   - You can add as many mappings as needed by extending the `insertMany` array.

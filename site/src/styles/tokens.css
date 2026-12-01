@@ -13,15 +13,113 @@
   --color-blue-wash: #e9f1f8; /* link background on hover / click */
   --color-black: #050607; /* top bar */
   --color-teal: #078290; /* "Copied!" confirmation */
+  --color-code-inline: #065f46; /* inline code, as on the old site */
+  --color-code-value: #990c3b; /* values in code blocks: quoted text, True/False, numbers (Figma specs) */
+  --color-code-comment: #707070; /* comments in code blocks, from # (Figma specs) */
+  --color-code-link: #299dfe; /* a link inside a code block; measured from the design, to be confirmed */
+  --color-green: #51b348; /* checklist ticks (Figma export) */
+  --color-blue-mist: #eef7fc; /* end of the intro banner gradient; measured from docs/.designs/intro-banner.png, to be confirmed */
+
+  /* Product colours (Figma specs). Each product has a main colour (also the
+     line on the right of its pages in the menu), a light colour (backgrounds;
+     some are semi-transparent, the last two hex digits), a border colour
+     (the intro banner's feature panel) and a dark colour (selected menu item text). */
+  --color-pi: #fd5d12;
+  --color-pi-light: #fdefed;
+  --color-pi-border: #f9beaa;
+  --color-pi-dark: #be4207;
+
+  --color-data-tools: #052d52;
+  --color-data-tools-light: #d3dbe4a6;
+  --color-data-tools-border: #abbbcd;
+  --color-data-tools-dark: #000000;
+
+  --color-template-ui: #3176b1;
+  --color-template-ui-light: #d9ecf5;
+  --color-template-ui-border: #99c9e1;
+  --color-template-ui-dark: #185177;
+
+  --color-verifier: #02706b;
+  --color-verifier-light: #cdeee9a3;
+  --color-verifier-border: #98d4d1;
+  --color-verifier-dark: #02706b;
+
+  --color-admin-ui: #f18d03;
+  --color-admin-ui-light: #fdf0d7ad;
+  --color-admin-ui-border: #ffcf75;
+  --color-admin-ui-dark: #b96c02;
+  /* Key Features card borders, three strengths (Figma specs, 2026-12-01) */
+  --color-admin-ui-border-faint: #f9f2e3;
+  --color-admin-ui-border-strong: #f39714;
+
+  /* "How Beacon Data Tools works" diagram: per column, the accent (titles),
+     the column background, and the header band / item background. Measured
+     from the design, to be confirmed. (Icons are Figma exports with their
+     own colours.) */
+  --color-pipeline-input: #e2620a;
+  --color-pipeline-input-bg: #fef9f2;
+  --color-pipeline-input-tint: #fdebcf;
+  --color-pipeline-process: #2c1dbd;
+  --color-pipeline-process-bg: #f5faff;
+  --color-pipeline-process-tint: #d5ddfa;
+  --color-pipeline-process-item: #ddeaff;
+  --color-pipeline-process-strong: #c0e1ff;
+  --color-pipeline-process-strong-border: #aed8fd;
+  --color-pipeline-tool: #d3dae3;
+  --color-pipeline-tool-border: #cdd8e3;
+  --color-pipeline-output: #60228c;
+  --color-pipeline-output-bg: #f7f7fe;
+  --color-pipeline-output-tint: #e8e1fc;
+  --color-pipeline-output-item: #ece6fd;
+  --color-pipeline-note-border: #d6cafc;
+
+  /* Warnings (security notes), Figma specs (Data Tools Configuration File):
+     background of the note box and of the heading's icon circle, the note
+     icon's outline and fill, and the heading icon's colour. */
+  --color-warning-bg: #f7eff4;
+  --color-warning: #8f366d;
+  --color-warning-fill: #c08cac;
+  --color-warning-icon: #882964;
+
+  /* Errors (Data Tools Common Errors): the warning icon (Figma export), the
+     background of an open error bar and of error output, the bars' border
+     (measured, to be confirmed), and the error output's border (old site). */
+  --color-error: #931010;
+  --color-error-bg: #fff2f2;
+  --color-error-border: #ffe2e1;
+  --color-error-code-border: #972121;
+
+  /* Label beside a page title, e.g. "Beta version". Measured from the design
+     (Data Tools Phenopackets to BFF), to be confirmed. */
+  --color-badge: #5f7991;
+
+  /* HTTP method badges (GET / POST, PI Querying the API). Measured from the
+     design, to be confirmed: GET looks like the PI dark colour. */
+  --color-method-get: var(--color-pi-dark);
+  --color-method-post: #6d09b6;
+
+  /* "How it works" diagram (PI API introduction): box background and border
+     per colour group. Measured from the design, to be confirmed. (The icon
+     tiles are Figma exports with their own colours.) */
+  --color-flow-blue-bg: #f6f9fd;
+  --color-flow-blue-border: #cedef2;
+  --color-flow-green-bg: #f4f8f8;
+  --color-flow-green-border: #b6cbcb;
 
   /* Neutrals */
   --color-white: #ffffff;
+  /* Footer (Figma specs, 2026-12-01; divider measured from a screenshot, to be confirmed) */
+  --color-footer-bg: #032940;
+  --color-footer-title: #79d8fe;
+  --color-footer-divider: #6ba2c7;
   --color-text: #000000;
   --color-text-muted: #555555;
   --color-grey-50: #f8f8f8;
   --color-grey-100: #f4f4f4;
   --color-grey-200: #e2e4e5;
+  --color-grey-300: #c4c4c4; /* "On this page" line; measured from the design, to be confirmed */
   --color-grey-500: #9facb5;
+  --color-backdrop: rgb(0 0 0 / 50%); /* behind the mobile menu, as on the old site */
 
   /* Roles: what the colours are used for */
   --bg-page: var(--color-white);
@@ -36,23 +134,28 @@
   --text-success: var(--color-teal);
   --icon-link: var(--color-blue-icon);
   --icon-link-hover: var(--color-navy);
-  --bg-link-hover: var(--color-blue-wash);
   --border-card: var(--color-blue-pale);
   --border-subtle: var(--color-grey-200);
 
-  /* Section identity colour. Each page sets data-section on its layout;
-     sections override --accent below once the designs define their colours. */
-  --accent: var(--color-navy);
+  /* Section identity colour. Each page sets data-section on its layout (and
+     the sidebar on each section); sections override these at the bottom of
+     this file. Sections without product colours yet keep the blue default. */
+  --accent: var(--color-navy); /* buttons, menu items, feature text */
+  --accent-light: var(--color-blue-wash); /* menu items, banner, feature panel */
+  --accent-strong: var(--color-navy); /* selected menu item text */
+  --accent-border: var(--color-blue-pale); /* intro banner feature panel border */
 
   /* Typography (fonts are self-hosted, see fonts.css) */
   --font-sans: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-button: var(--font-mono); /* intro banner buttons: a monospace font in the design, exact font to be confirmed */
   --font-size-xs: 0.75rem; /* 12px: card links */
   --font-size-sm: 0.875rem; /* 14px: "Explore section", code */
   --font-size-md: 1rem; /* 16px: sidebar items, card titles */
   --font-size-lg: 1.125rem; /* 18px */
   --font-size-xl: 1.25rem; /* 20px: top bar title */
+  --font-size-2xl: 1.75rem; /* 28px: intro banner title; measured from the design, to be confirmed */
   --font-weight-regular: 400;
   --font-weight-bold: 700;
   --line-height: 1.5;
@@ -81,7 +184,69 @@
   --card-link-padding-y: 4px; /* measured from the hover mock-up, to be confirmed */
   --card-link-padding-x: 10px; /* measured from the hover mock-up, to be confirmed */
   --content-max-width: 1200px;
+  --intro-logo-width: 97px; /* measured from the design, to be confirmed */
+  --intro-panel-width: 256px; /* feature panel, and the "On this page" column below it (their left edges line up); measured, to be confirmed */
+  --intro-feature-icon: 29px; /* Figma export size */
+  --intro-feature-text: 120px; /* text column; measured from the design, to be confirmed */
+  /* Page width. On wide screens the page stays this wide and is centred, so
+     the space left and right of it is equal. Measured, to be confirmed. */
+  --page-max-width: 1305px; /* the content area in the design (1561px frame minus the menu) */
+  --page-padding-left: 96px; /* banner and text start here, aligned */
+  --article-max-width: 812px; /* text column */
+  --toc-item-padding-y: 10px; /* measured, to be confirmed */
+  --flow-tile-width: 45px; /* diagram icon tiles: Figma export size (45 × 40) */
+  --flow-arrow-height: 36px; /* gap between diagram boxes; measured, to be confirmed */
+  --menu-border-width: 1px; /* right edge of a section's pages, in the main colour (Figma menu screenshot) */
+  --sidebar-padding-x: 24px; /* menu text indent; measured from the menu screenshot, to be confirmed */
+  --button-height: 40px; /* measured from the design, to be confirmed */
 }
 
-/* Section identity colours go here, e.g.
-   [data-section="pi-api"] { --accent: ...; } */
+/* Colours derived from the section colour. Defined on every element that sets
+   a section, so they follow that section's --accent. */
+:root,
+[data-section] {
+  /* Dividers in the intro banner's feature panel: measured from the design
+     as roughly 30% of the product colour on white, to be confirmed. */
+  --accent-divider: color-mix(in srgb, var(--accent) 30%, var(--color-white));
+}
+
+/* Product colours per section */
+[data-section="pi-api"] {
+  --accent: var(--color-pi);
+  --accent-light: var(--color-pi-light);
+  --accent-border: var(--color-pi-border);
+  --accent-strong: var(--color-pi-dark);
+}
+
+[data-section="data-tools"] {
+  --accent: var(--color-data-tools);
+  --accent-light: var(--color-data-tools-light);
+  --accent-border: var(--color-data-tools-border);
+  --accent-strong: var(--color-data-tools-dark);
+}
+
+[data-section="template-ui"] {
+  --accent: var(--color-template-ui);
+  --accent-light: var(--color-template-ui-light);
+  --accent-border: var(--color-template-ui-border);
+  --accent-strong: var(--color-template-ui-dark);
+}
+
+[data-section="verifier"] {
+  --accent: var(--color-verifier);
+  --accent-light: var(--color-verifier-light);
+  --accent-border: var(--color-verifier-border);
+  --accent-strong: var(--color-verifier-dark);
+}
+
+[data-section="admin-ui"] {
+  --accent: var(--color-admin-ui);
+  --accent-light: var(--color-admin-ui-light);
+  --accent-border: var(--color-admin-ui-border);
+  --accent-strong: var(--color-admin-ui-dark);
+  --accent-border-faint: var(--color-admin-ui-border-faint);
+  --accent-border-strong: var(--color-admin-ui-border-strong);
+}
+
+/* Sections without product colours keep the blue defaults: introduction,
+   tutorials, reference-implementation, resources. */

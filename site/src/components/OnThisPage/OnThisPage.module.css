@@ -1,0 +1,66 @@
+/* Sizes, spacing and colours measured from the design (PI API introduction
+   page), to be confirmed. */
+/* Stays in view while the page scrolls, as on the old site. The line on the
+   left is only as tall as the list itself. */
+.inner {
+  position: sticky;
+  top: var(--space-5);
+  padding-left: var(--space-4);
+  /* keeps long entries off the window's edge: they wrap instead */
+  padding-right: var(--space-4);
+  border-left: 1px solid var(--color-grey-300);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-links);
+}
+
+.title {
+  margin: 0 0 var(--toc-item-padding-y);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.list {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.heading {
+  display: block;
+  padding: var(--toc-item-padding-y) 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.heading:hover {
+  text-decoration: underline;
+}
+
+/* A ### heading, under its ## section (design: PI Querying the API) */
+.sub {
+  padding-left: var(--space-3);
+}
+
+.resources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.resource {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-link-secondary);
+}
+
+.missing {
+  color: var(--color-text-muted);
+}
+
+/* A group label above some resources, e.g. "Dataset 1 links" (design: Data Tools Test Data) */
+.group {
+  margin: var(--space-2) 0 var(--space-1);
+  color: var(--color-text);
+}

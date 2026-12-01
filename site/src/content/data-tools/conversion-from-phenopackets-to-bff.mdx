@@ -1,0 +1,71 @@
+---
+title: Phenopackets to BFF
+heading: Conversion from Phenopackets to BFF
+badge: Beta version
+section: data-tools
+order: 5
+tocDepth: 3
+resources:
+  - label: Beacon + Phenopackets data model
+    href: https://docs.google.com/spreadsheets/d/1DfkV5BwXzOggDl53-ofi7obnHT4O7J-rtUrnhZH2BiE/edit?gid=474476020#gid=474476020)
+---
+
+Convert a **Phenopacket v2** into **Beacon Friendly Format** Biosamples and Individuals models while preserving as much information as possible.
+
+For detailed information about the mapping of properties between Phenopackets and Beacon schemas, please refer to this spreadsheet: [Beacon + Phenopackets Schemas](https://docs.google.com/spreadsheets/d/1DfkV5BwXzOggDl53-ofi7obnHT4O7J-rtUrnhZH2BiE/edit?gid=474476020#gid=474476020\)).
+
+<Callout>
+
+Please bear in mind that this is a beta version. If you encounter issues or have questions, feel free to open an issue in the [GitHub repository](https://github.com/EGA-archive/phenopackets-to-BFF/issues).
+
+</Callout>
+
+<SectionHeading id="phenopackets-mapping">Phenopackets Mapping</SectionHeading>
+
+Most of the mapping between the Phenopackets and Beacon models was straightforward. However, some fields in the Phenopacket schema did not have a direct match in the Beacon schema.
+
+Fields containing important metadata that could not be mapped to a specific Beacon property were stored in the _additionalInformation_ (notes) field to preserve as much information as possible.
+
+<Heading level={3} id="specific-mappings">Specific Mapping</Heading>
+
+- **Individuals.diseases.notes** → The following Phenopacket fields related to diseases were saved in the notes field:
+
+  - resolution
+  - primary_site
+  - laterality
+  - excluded
+
+- **Individuals.info** → The _file.individual_to_file_identifiers_ field from Phenopackets is saved in the info property of the Beacon individual.
+
+- **Biosamples.notes** → The _biosamples.description_ field is stored in the notes field of the Beacon biosample.
+
+- **Handling collectionData** → The _biosamples.timeOfCollection_ property in Phenopackets supports various data types, including:
+
+  - gestationalAge: Measure of the age of a pregnancy
+  - Age: Age as an ISO8601 duration (e.g., P40Y10M05D)
+  - AgeRange: Age within a given range
+  - OntologyClass: Age as an ontology class
+  - Timestamp: Specific date and time
+  - TimeInterval: Time interval
+
+In contrast, the Beacon schema defines _biosamples.collectionDate_ as the "Date of biosample collection in ISO8601 format" and expects a simple string.\
+To maximize data retention, the tool converts the _collectionData_ from Phenopackets to a string and stores it in the _collectionDate_ property of Beacon. While this approach does not fully align with the intended _collectionDate_ field usage, it ensures valuable data is not lost.
+
+<SectionHeading id="converting-data-from-phenopackets">Converting data from phenopackets</SectionHeading>
+
+To convert a phenopacket into Biosamples and Individuals schemas follow the following steps:
+
+1. Copy the phenopacket into this folder: [phenopackets-to-BFF](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/phenopackets-to-BFF).
+2. Modify and run the execution query:
+
+   ```bash
+   docker exec phenopackets-to-BFF python working-w-phenopackets.py /usr/src/app/examples/YOUR_PHENOPACKET_NAME.json
+   ```
+
+   <Callout>
+
+   Bear in mind that the path **/usr/src/app/examples** must remain unchanged, but you need to add your phenopackets name to the query.
+
+   </Callout>
+
+3. You'll find your BFFs in the same folder where you saved the phenopacket: [phenopackets-to-BFF](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/phenopackets-to-BFF).

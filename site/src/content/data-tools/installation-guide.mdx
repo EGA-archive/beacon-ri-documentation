@@ -1,0 +1,45 @@
+---
+title: Installation Guide
+section: data-tools
+order: 1
+resources: true
+---
+
+<Checklist title="Prerequisites">
+
+You should have:
+
+- [Docker](https://docs.docker.com/engine/install/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
+- [Data in CSV / VCF / Phenopackets formats](/data-tools-introduction#supported-input-formats)
+
+</Checklist>
+
+## Data Tools Installation Process
+
+<ProcessCards>
+<ProcessCard title="Clone the repository">
+
+First of all, clone or download the Beacon Data Tools repository to your computer:
+
+<CodeBlock><code>git clone <a href="https://github.com/EGA-archive/beacon2-ri-tools-v2.git" target="_blank" rel="noopener noreferrer">https://github.com/EGA-archive/beacon2-ri-tools-v2.git</a></code></CodeBlock>
+
+</ProcessCard>
+<ProcessCard title="Execute the docker-compose command">
+
+To light up the container with Beacon Data Tools, execute the docker-compose command inside the root folder of the repository:
+
+```bash
+docker compose up -d --build
+```
+
+</ProcessCard>
+</ProcessCards>
+
+<Callout>
+
+At the first build, the files needed for refgenDetector will be downloaded in a volume located at a new `refgen-data` folder. Beware you will need some disk space at your local system (approximately 100 files of around 100 MB per file).
+
+</Callout>
+
+Once the container is up and running, you can start using Beacon Data Tools, congratulations!

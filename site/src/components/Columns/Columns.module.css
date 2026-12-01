@@ -1,0 +1,22 @@
+/* Measured from the design (How Beacon PI works), to be confirmed. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+  margin: var(--space-4) 0;
+}
+
+.column > :first-child {
+  margin-top: 0;
+}
+
+.column > p {
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

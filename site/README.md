@@ -33,8 +33,85 @@ Text in Markdown. Code blocks get a copy button automatically.
   `reference-implementation/automated-deployment.mdx` → `/ri-automated-deployment`.
   Set `slug: /something` in the frontmatter to override it.
 
-Components available in MDX: `<Callout>`, `<Card>`, `<CardGrid>`, `<Banner>`
-(see `src/content/mdx-components.ts`).
+### Product introduction pages
+
+Each product section starts with an `introduction.mdx` (order `0`) that has a
+`banner` in its frontmatter. The banner replaces the breadcrumb and title and
+uses the section's product colours. All banner fields except `title` are
+optional (see `src/content/pi-api/introduction.mdx` for a full example):
+
+```yaml
+banner:
+  title: Beacon Production Implementation API
+  subtitle: One bold sentence.
+  description: One or two plain sentences.
+  logo: /images/products/pi-api.png   # put the file in public/images/products/
+  buttons:                             # up to two; the first is the filled one
+    - label: View on GitHub            # button text (shown in capitals)
+      resource: Beacon PI Github       # name in the "Resources" list beside the page
+      href: https://github.com/EGA-archive/beacon2-pi-api
+    - label: Open API example
+      resource: Beacon PI Example
+      # no href yet: the button shows "(link needed)"
+  features:                            # side panel
+    - text: Secure by design
+      icon: /images/products/pi-api/secure-by-design.svg
+  readMore:                            # the link under the buttons; default
+    label: Explore key features        # "Read the documentation", to the content
+    href: "#key-features"
+```
+
+The footer (`src/components/Footer/`) is on every page. Its "Beacon Toolkit"
+column lists every section with an Introduction banner, so a new product
+appears there by itself; its other links are in `Footer.tsx`. A link with no
+`href` shows "(link needed)".
+
+The Sitemap page (`/sitemap`, `src/components/SiteMap/`) is built from the
+content files, like the sidebar: adding, renaming or deleting a page updates it
+with no other change. Each section's icon there is `icon` in
+`src/content/sections.ts`.
+
+Every page with `##`/`###` headings gets an "On this page" column listing them;
+intro pages also list their button links there under "Resources".
+
+A product's colours (main, light, dark) are set once in `src/styles/tokens.css`
+under `[data-section="<id>"]`.
+
+`<Callout tone="warning">` and `<SectionHeading tone="warning">` are for
+security warnings (site-wide warning colours, see docs/design-patterns.md).
+`<Callout title="Coming Soon!" image="/images/…svg">` is a note with a heading,
+a border and its own image in place of the note icon (Admin UI Introduction).
+
+Components available in MDX (see `src/content/mdx-components.ts`, and
+`src/content/pi-api/introduction.mdx` for examples):
+`<Callout>`, `<Card>`, `<CardGrid>`, `<Banner>`, `<Columns>`/`<Column>`,
+`<Flow>`/`<FlowStep>` (diagram), `<Pipeline>` with `<PipelineColumn>`,
+`<PipelineStack>`, `<PipelineItem>`, `<PipelineJoin>`, `<PipelineNote>`
+(Input → Processes → Output diagram, see
+`src/content/data-tools/introduction.mdx`), `<Ecosystem>`/`<EcosystemItem>`,
+`<Capabilities>`/`<Capability>` (four cards per row, title and text; `icon`
+optional, see `src/content/admin-ui/introduction.mdx`), `<ExploreLinks>`, `<Checklist>` (Prerequisites box),
+`<ProcessCards>`/`<ProcessCard>`, `<LinkCards>`/`<LinkCard>` (next steps;
+`columns={3}` for three per row),
+`<StepsOverview>`/`<Step>`, `<JumpCards>`/`<JumpCard>`, `<SectionHeading>`
+(heading with an icon), `<Heading level id>` (keeps an old anchor),
+`<Ticks>` (ticked list without a box), `<Example title>` (a titled code example or output, closed until opened:
+use it for every such example; `icon` adds an image before the title), `<MethodBadge>` (GET/POST pill), `<MethodCards>`/`<MethodCard>` and
+`<EndpointDirectory>`/`<EndpointGroup>`/`<Endpoints>`/`<Endpoint>` (both in
+`src/content/pi-api/querying-the-api.mdx`).
+`src/content/pi-api/automated-deployment.mdx` shows most of them.
+
+- Inline code (`` `x` ``) is bold dark green, like the old site.
+- `numbered: true` in the frontmatter numbers the page's `##` sections.
+- `tocDepth: 3` in the frontmatter also lists the `###` headings in
+  "On this page", indented under their section.
+- `heading:` sets the page's main heading when it differs from its menu
+  title (e.g. menu "CSV to BFF", heading "Conversion from CSV to BFF").
+- `resources:` adds "Resources" links beside the page: `true` for the
+  section's (from its Introduction banner), or a list of `{ label, href }`.
+- Regular pages show the product name (from the section's Introduction
+  banner) above the page title automatically.
+- Tables: write a plain JSX `<table>` (Markdown tables are not enabled).
 
 ## Styling rules
 

@@ -1,0 +1,66 @@
+---
+title: Automated Deployment
+section: pi-api
+order: 1
+---
+
+In case you want a quick and out-of-the-box data Beacon PI instance follow this deployment, which relies on a **Bash script** and a **Makefile** and it is only compatible with **MongoDB database** deployments.
+
+<Checklist title="Prerequisites">
+
+- [Docker](https://docs.docker.com/engine/install/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
+- [Data from Beacon Data Tools](https://github.com/EGA-archive/beacon2-ri-tools-v2)\
+  Please, bear in mind that the `datasetId` for your records must match the `id` for the dataset in the `/datasets` entry type.
+
+</Checklist>
+
+## Automated Deployment Process
+
+<ProcessCards>
+<ProcessCard title="Clone the repository">
+
+Start by cloning the GitHub repository in your system.
+
+<CodeBlock><code>git clone <a href="https://github.com/EGA-archive/beacon2-pi-api.git" target="_blank" rel="noopener noreferrer">https://github.com/EGA-archive/beacon2-pi-api.git</a></code></CodeBlock>
+
+Make sure the next list of ports are free of use in your system:
+
+- 27017 → mongo
+- 5050 → beacon
+- 5051 → permissions
+
+</ProcessCard>
+<ProcessCard title="Run the deployment script">
+
+To quickly deploy your Beacon instance and load initial data, run the following command from the root of your project:
+
+```bash
+bash mongostart.sh
+```
+
+This script will:
+
+- Deploy the Beacon API
+- Insert default Beacon-formatted data into your MongoDB instance, using the files located at: `/beacon2-pi-api/beacon/connections/mongo/data`
+
+</ProcessCard>
+</ProcessCards>
+
+If the operation is successful, you will have a beacon up and running in [http://localhost:5050/api](http://localhost:5050/api).
+
+<Callout>
+
+Want to insert your own data?\
+Simply replace the contents of the data folder with your custom Beacon Friendly Format (BFF) files before running the script.
+
+</Callout>
+
+## Next Steps: Customize Your Beacon
+
+<LinkCards>
+  <LinkCard title="Update your Beacon metadata" to="/pi-configuration#generic-configuration" label="Explore Configuration">Update the `/info` endpoint with your organization's name, description, version, and contact details.</LinkCard>
+  <LinkCard title="Manage dataset permission" to="/pi-configuration#managing-dataset-permissions" label="Explore Configuration">Control which datasets are public or require authentication.</LinkCard>
+  <LinkCard title="Enable advanced filtering" to="/pi-filtering-terms#automatically-extract-filtering-terms" label="Explore Filtering Terms">Configure filtering terms for more advanced queries.</LinkCard>
+  <LinkCard title="Plug in different data models" to="/pi-models" label="Explore Plug In Data Models">You can add, enable or disable data models in your beacon instance.</LinkCard>
+</LinkCards>

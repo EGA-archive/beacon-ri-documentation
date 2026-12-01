@@ -1,0 +1,63 @@
+/* Sizes and colours measured from the design (The Beacon PI ecosystem), to be confirmed. */
+.ecosystem {
+  margin: var(--space-4) 0;
+}
+
+.hub {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  text-align: center;
+}
+
+.hubTitle,
+.itemTitle {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-links);
+}
+
+.hubTitle {
+  font-size: var(--font-size-sm);
+}
+
+.itemTitle {
+  font-size: var(--font-size-xs);
+}
+
+.text {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-links);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-light);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.icon {
+  display: flex;
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

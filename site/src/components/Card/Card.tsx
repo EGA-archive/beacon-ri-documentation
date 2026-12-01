@@ -15,7 +15,7 @@ type CardProps = {
 /** A card with an icon, a title, a list of links and an optional "Explore section" link. */
 export default function Card({ icon, title, explore, children }: CardProps) {
   return (
-    <section className={styles.card}>
+    <section className={styles.card} data-link-icons>
       <span className={styles.icon}>
         <Icon name={icon} />
       </span>

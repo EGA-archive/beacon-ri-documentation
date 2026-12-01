@@ -1,0 +1,142 @@
+---
+title: Configuration File
+section: data-tools
+order: 2
+---
+
+In order to use Beacon Data Tools one needs to modify a configuration file with the desired files and options for the different collections.\
+You will find **conf.py** inside the [conf directory](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/conf). Inside this file, you will find the following information:
+
+<JumpCards title="Config parameters">
+  <JumpCard icon="csv-conversion" to="#generic-config-parameters">CSV conversion config parameters</JumpCard>
+  <JumpCard icon="vcf-conversion" to="#VCF-conversion-config-parameters">VCF conversion config parameters</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="csv-conversion" id="generic-config-parameters">CSV conversion config parameters</SectionHeading>
+
+These settings apply only when converting CSV to BFF. They control how the input data is interpreted and validated during the conversion.
+
+<Heading level={3} id="input-output-files-config">Input and Output files</Heading>
+
+```python
+csv_filename='csv/examples/cohorts.csv'
+output_docs_folder='output_docs/CINECA_dataset/'
+```
+
+- The **_csv_filename_** variable sets where the CSV file is and from where the script will read the data.
+
+  <Ticks>
+
+  - The CSV file must be inside the _csv folder_ (subfolders are allowed)
+  - The CSV headers must match the provided [templates](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/templates) for the corresponding collection. If not, Beacon Data Tools won't read it.
+
+  </Ticks>
+
+- The **_output_docs_folder_** sets the folder where your final BFF (JSON files) will be saved once execution of the Beacon Data Tools finishes.
+
+  <Ticks>
+
+  - The output folder must remain inside _output_docs_, only the subdirectory inside _output_docs_ can be modified in this path.
+
+  </Ticks>
+
+<SectionHeading icon="vcf-conversion" id="VCF-conversion-config-parameters">VCF conversion config parameters</SectionHeading>
+
+These settings apply when converting VCF to BFF. They control which variants are processed, how allele frequencies are interpreted and how the output is generated.
+
+```python
+only_process_reads_with_allele_frequency=True
+populations_by_allele_counts=True # Variable to choose if allele frequencies are to be read by single allele or by the whole genotype of the individual, if True the populations.json fields of Homozygous, Heterozygous and Hemizygous counts will be alleleCount, if False, genotype.
+reference_genome='GRCh37' # Choose one between NCBI36, GRCh37, GRCh38
+datasetId='test'
+case_level_data=False
+num_rows=15000000
+verbosity=False # This variable, if True, will make the program run slower but give logs about all the skipped variants and the reason why.
+```
+
+- The **_only_process_reads_with_allele_frequency_** will only insert variants in case there is a population file with AF tags that are found in the variants, so all the variants inserted will always have at least 1 population with an allele frequency value.
+
+- The **_num_variants_** is the variable you need to write in case you are executing the VCF conversion (genomicVariations_vcf.py). This will tell the script how many variants will be read and converted from the file(s).
+
+- The **_allele_frequency_** field lets you set a threshold for the allele frequency (AF) of the variants you want to convert from the VCF file. If you set it at 0.5, all the variants with 0.5 or less AF will be converted to BFF. 1 is the default value (all variants will be converted).
+
+- The **_populations_by_allele_counts_** is a variable that, in case populations.json file is active, will read the allele frequencies per allele (if True) or per Genotype (if False).
+
+- The **_reference_genome_** is the reference genome the tool will use to map the position of the chromosomes. Make sure to select the same version as the one used to generate your data.
+
+<Callout>
+
+The **_datasetId_**, **_case_level_data_**, and **_exact_zygosity_** parameters are only applicable in the **Beacon Production Implementation** environment.
+
+</Callout>
+
+- The **_datasetId_** needs to match the id of your _datasets.csv_ or _datasets.json file_. This will add a datasetId field in every record to match the record with the dataset it belongs to.
+
+When converting a VCF file to BFF, you can use two optional boolean parameters to include sample-level information about each variant: **_case_level_data_** and **_exact_zygosity_**.
+
+- **_case_level_data_** will link variants to biosamples. If set to True, this option enables mapping each variant to the specific biosamples (i.e., samples) that carry it. This allows downstream queries to return more granular, sample-level results instead of just listing variants in general.
+
+<Callout>
+
+**Important** - For this mapping to work correctly, you must:
+
+- Have genotype (GT) information available in the VCF.
+- Provide a valid biosamples schema in your BFF files.
+
+Be sure to read the Case-level [data conversion section](/data-tools-conversion-from-vcf-to-bff#case-level-data-conversion) for detailed guidance on setting this up.
+
+</Callout>
+
+- **_exact_zygosity_** will refine biosample classification. If set to True This parameter classifies each biosample based on its genotype:
+
+  - Homozygous for the reference allele
+  - Heterozygous
+  - Homozygous for the alternate allele
+
+  This adds precision to your data and can help users interpret zygosity in their queries.
+
+<Callout>
+
+If **_case_level_data_** is set to False, make sure to also set **_exact_zygosity_** to False — it won’t have any effect otherwise.
+
+</Callout>
+
+- The **_num_rows_** are the approximate calculation you expect for the total of variants in each vcf there are. Make sure this is greater than the total variants expected. It was automatically calculated before but it was very slow sometimes to calculate all the variants number in a VCF.
+
+- The **_verbosity_** will give streaming logs with the reason why a variant has been skipped to be inserted. Recommendation is to leave this as False.
+
+<SectionHeading icon="wrench" id="fix-for-MongoDB-exploit" tone="warning">Fix for MongoDB exploit (CVE-2025-14847)</SectionHeading>
+
+A security vulnerability (CVE-2025-14847) affecting MongoDB has been addressed in Beacon Data Tools. The following mitigations have been applied:
+
+- Removed exposed ports in docker-compose.yml file.
+- Use of a mongod.conf file to limit network access.
+- Mongo image for major version 5 adjusted to 5.0.32, not allowing prior versions with the vulnerability to be built.
+
+<Callout tone="warning">
+
+Please, make sure you **update** your mongoDB instance and **rebuild** the mongoDB container after this update.
+
+</Callout>
+
+### Steps to reproduce this exploit
+
+1. Download this [repo](https://github.com/Security-Phoenix-demo/mongobleed-exploit-CVE-2025-14847).
+2. Insert it in beacon folder.
+3. Build the beaconprod container and execute the next command:
+
+   ```bash
+   docker exec -it beaconprod python beacon/mongobleed-exploit-CVE-2025-14847-main/exploit/mongobleed.py --host mongoprod
+   ```
+
+<Example title="Safe instance" icon="/images/products/data-tools/exploit-safe.svg" open>
+
+![Output of the check: the target does not appear vulnerable (no memory leaks detected).](/images/data-tools/mongobleed-safe.png)
+
+</Example>
+
+<Example title="NOT safe instance" icon="/images/products/data-tools/exploit-not-safe.svg">
+
+![Output of the check: the target is vulnerable to CVE-2025-14847, with leaked memory fragments listed.](/images/data-tools/mongobleed-not-safe.png)
+
+</Example>

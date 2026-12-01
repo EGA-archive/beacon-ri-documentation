@@ -1,0 +1,238 @@
+/*
+ * Product introduction banner. Layout, sizes and spacing are measured from
+ * the design (PI API introduction page) and are to be confirmed in Figma.
+ */
+.banner {
+  overflow: hidden; /* clips the feature panel's colour at the screen edge */
+  background: linear-gradient(90deg, var(--accent-light) 0%, var(--color-blue-mist) 50%);
+}
+
+/* Same width and left edge as the page content below (DocPage), so the text
+   lines up and the feature panel lines up with "On this page". */
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--intro-panel-width);
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+}
+
+.main {
+  padding: var(--space-5) var(--space-6) var(--space-5) var(--page-padding-left);
+}
+
+.main > * {
+  max-width: var(--article-max-width);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.logo {
+  flex: none;
+  width: var(--intro-logo-width);
+  height: auto;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-links);
+}
+
+.subtitle {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  margin: var(--space-5) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--button-height);
+  padding: 0 var(--space-6);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-button);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--color-white);
+}
+
+.secondary {
+  background: var(--color-white);
+  color: var(--accent);
+}
+
+/* Hover and click: the product's light colour (on white, as some light
+   colours are semi-transparent). */
+.primary:hover,
+.primary:active,
+.secondary:hover,
+.secondary:active {
+  border-color: var(--accent);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  color: var(--accent);
+}
+
+/* A button whose link is still missing (dashed, not clickable) */
+.missing {
+  border-style: dashed;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.missing:hover {
+  border-color: var(--accent);
+  background: var(--color-white);
+}
+
+.primary.missing:hover {
+  background: var(--accent);
+}
+
+.readDocs {
+  display: inline-block;
+  margin-top: var(--space-5);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* inline-block keeps the link underline off the arrow, as in the design */
+.arrow {
+  display: inline-block;
+  margin-left: var(--space-3);
+}
+
+/* Key features: a column on the right, with short dividers between items */
+.features {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  list-style: none;
+  position: relative;
+  border-left: 1px solid var(--accent-border);
+  /* On white, because some light colours are semi-transparent */
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+/* On wide screens the page is centred: the panel's colour continues to the
+   right edge of the screen. */
+.features::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 100vw;
+  background: inherit;
+}
+
+/* Icon on the left, text centred in a fixed-width column (so longer
+   texts wrap onto two lines, as in the design). Measured, to be confirmed. */
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--intro-feature-icon) var(--intro-feature-text);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  color: var(--accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-links);
+}
+
+.featureIcon {
+  display: flex;
+}
+
+.featureIcon img {
+  width: var(--intro-feature-icon);
+  height: auto;
+}
+
+.featureText {
+  text-align: center;
+}
+
+/* Short divider centred above every feature except the first */
+.feature + .feature::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--space-7);
+  border-top: 1px solid var(--accent-divider);
+  transform: translateX(-50%);
+}
+
+/* Narrow screens: the feature panel moves under the banner, in a row. */
+@media (max-width: 1100px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main {
+    padding-inline: var(--space-7);
+  }
+
+  .features::after {
+    display: none;
+  }
+
+  /* Panel sits under the banner here: the border goes on top instead */
+  .features {
+    border-top: 1px solid var(--accent-border);
+    border-left: 0;
+  }
+
+  .features {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0 var(--space-5);
+  }
+
+  .feature + .feature::before {
+    display: none;
+  }
+}
+
+@media (max-width: 816px) {
+  .main {
+    padding-inline: var(--space-4);
+  }
+
+  .heading {
+    align-items: flex-start;
+  }
+
+  .logo {
+    width: calc(var(--intro-logo-width) * 0.66);
+  }
+}

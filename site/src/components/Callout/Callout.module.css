@@ -1,16 +1,46 @@
-/* Placeholder styling until the note designs are reviewed. */
+/* Measured from the design (PI Automated Deployment), to be confirmed. */
 .callout {
-  margin: var(--space-4) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
   padding: var(--space-3) var(--space-4);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--color-blue-pale);
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  font-size: var(--font-size-sm);
 }
 
-.callout > :first-child {
+.icon {
+  display: flex;
+  flex: none;
+  color: var(--accent);
+}
+
+.warning {
+  background: var(--color-warning-bg);
+}
+
+.warning .icon {
+  color: var(--color-warning);
+}
+
+.body > :first-child {
   margin-top: 0;
 }
 
-.callout > :last-child {
+.body > :last-child {
   margin-bottom: 0;
+}
+
+/* With a title (Admin UI "Coming Soon!"): a border, the icon beside the title. */
+.titled {
+  align-items: flex-start;
+  border: 1px solid var(--accent-border);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  color: var(--accent);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
 }

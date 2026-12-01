@@ -1,0 +1,33 @@
+/* Measured from the design (site-map-page.png), to be confirmed. */
+.title {
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Bulleted page list, in the text colour (the Resources cards' links are blue).
+   ".list .pages" outranks the card's own "no bullets" list style. */
+.list .pages {
+  margin: 0;
+  padding-left: var(--space-4);
+  list-style: disc;
+}
+
+.list .page {
+  display: inline;
+  padding: 0 var(--space-1);
+  color: var(--color-text);
+  text-decoration: none;
+  text-transform: none;
+  /* the padding repeats on each line, so a wrapped title stays aligned */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Hover, focus and click: the light colour, as everywhere else */
+.list .page:hover,
+.list .page:focus-visible,
+.list .page:active {
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  color: var(--color-text);
+}

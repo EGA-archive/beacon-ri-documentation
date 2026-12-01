@@ -1,0 +1,97 @@
+/* Box sizes and colours measured from the design (How Beacon PI works), to
+   be confirmed. The icon tiles are the Figma exports, at their own size. */
+.flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--flow-border);
+  border-radius: var(--radius-md);
+  background: var(--flow-bg);
+}
+
+.blue {
+  --flow-bg: var(--color-flow-blue-bg);
+  --flow-border: var(--color-flow-blue-border);
+}
+
+.green {
+  --flow-bg: var(--color-flow-green-bg);
+  --flow-border: var(--color-flow-green-border);
+}
+
+.tile {
+  flex: none;
+  width: var(--flow-tile-width);
+  height: auto;
+}
+
+/* Placeholder while an icon export is missing */
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 45 / 40;
+  border: 1px dashed currentColor;
+  border-radius: var(--radius-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-links);
+}
+
+.note {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-links);
+}
+
+/* Downward arrow (line + head) between boxes, with an optional label */
+.arrow {
+  position: relative;
+  height: var(--flow-arrow-height);
+}
+
+.arrow::before,
+.arrow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+
+.arrow::before {
+  top: var(--space-2);
+  bottom: var(--space-2);
+  border-left: 1.5px solid var(--color-text);
+  transform: translateX(-50%);
+}
+
+.arrow::after {
+  bottom: var(--space-2);
+  width: 7px;
+  height: 7px;
+  border: solid var(--color-text);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.arrowLabel {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + var(--space-4));
+  font-size: var(--font-size-xs);
+  transform: translateY(-50%);
+}
+
+.item:last-child .arrow {
+  display: none;
+}

@@ -1,0 +1,55 @@
+/* Measured from the design (PI Querying the API), to be confirmed. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--accent-light);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.title {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.body {
+  align-self: stretch;
+}
+
+.body ul {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+}
+
+/* A highlighted word in the list (the design's "filters") */
+.body strong {
+  padding: 0 0.125rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+/* Narrow card: less room kept free for the copy button */
+.body pre {
+  padding-right: var(--space-6);
+  font-size: var(--font-size-xs);
+}
+
+/* At the bottom of the card, so both cards' links line up */
+.link {
+  display: inline-flex;
+  gap: var(--space-3);
+  margin-top: auto;
+  color: var(--text-link-secondary);
+  font-size: var(--font-size-xs);
+}

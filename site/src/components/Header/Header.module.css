@@ -8,6 +8,20 @@
   background: var(--bg-header);
 }
 
+/* Burger button: small screens only */
+.menuButton {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-on-dark);
+  cursor: pointer;
+}
+
 .title {
   color: var(--text-on-dark);
   font-family: var(--font-sans);
@@ -38,11 +52,21 @@
 }
 
 @media (max-width: 816px) {
+  /* Stays at the top so the burger button is always reachable */
   .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     flex-wrap: wrap;
+    justify-content: flex-start;
     height: auto;
     min-height: var(--header-height);
     padding: var(--space-3) var(--space-4);
+  }
+
+  .menuButton {
+    display: flex;
+    margin-left: calc(-1 * var(--space-2));
   }
 
   .search {

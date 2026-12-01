@@ -31,3 +31,36 @@
   text-transform: uppercase;
   cursor: pointer;
 }
+
+/* A link inside code (e.g. the repository URL in "git clone"), as in the design */
+.pre a {
+  color: var(--color-code-link);
+  text-decoration: none;
+}
+
+.pre a:hover {
+  text-decoration: underline;
+}
+
+/* Caption above the code (design: PI Querying the API, "GET EXAMPLE") */
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+/* Colours inside code (Figma specs, Data Tools Configuration File) */
+.comment {
+  color: var(--color-code-comment);
+}
+
+.value {
+  color: var(--color-code-value);
+}
+
+/* ```error: an error message (design: Data Tools Common Errors; border as on the old site) */
+.error .pre {
+  border-color: var(--color-error-code-border);
+  background: var(--color-error-bg);
+}

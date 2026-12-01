@@ -51,7 +51,8 @@ export default function Sidebar() {
 
           const isOpen = open === section.id;
           return (
-            <li key={section.id}>
+            // data-section gives the section's pages its product colours.
+            <li key={section.id} data-section={section.id}>
               <button
                 type="button"
                 className={`${styles.sectionItem} ${isCurrent ? styles.active : ""}`}

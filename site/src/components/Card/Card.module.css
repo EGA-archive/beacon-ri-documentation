@@ -37,7 +37,7 @@
 .body a:hover,
 .body a:focus-visible,
 .body a:active {
-  background: var(--bg-link-hover);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
   color: var(--text-link);
 }
 

@@ -1,0 +1,161 @@
+/* Measured from the design (Data Tools introduction, "How Beacon Data Tools
+   works"), to be confirmed. Colours are the --color-pipeline-* tokens. */
+.pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  font-size: var(--font-size-xs);
+}
+
+.input {
+  --p-accent: var(--color-pipeline-input);
+  --p-bg: var(--color-pipeline-input-bg);
+  --p-tint: var(--color-pipeline-input-tint);
+  --p-item: var(--color-pipeline-input-tint);
+}
+
+.process {
+  --p-accent: var(--color-pipeline-process);
+  --p-bg: var(--color-pipeline-process-bg);
+  --p-tint: var(--color-pipeline-process-tint);
+  --p-item: var(--color-pipeline-process-item);
+}
+
+.output {
+  --p-accent: var(--color-pipeline-output);
+  --p-bg: var(--color-pipeline-output-bg);
+  --p-tint: var(--color-pipeline-output-tint);
+  --p-item: var(--color-pipeline-output-item);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--p-tint);
+  border-radius: var(--radius-md);
+  background: var(--p-bg);
+}
+
+.columnTitle {
+  margin: 0;
+  padding: var(--space-2);
+  background: var(--p-tint);
+  color: var(--p-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.sideBySide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.item {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--p-item);
+}
+
+.stack > .item {
+  flex: 1;
+}
+
+.strong {
+  border: 1px solid var(--color-pipeline-process-strong-border);
+  background: var(--color-pipeline-process-strong);
+}
+
+/* The product's own box: logo on top, then the tool */
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border: 1px solid var(--color-pipeline-tool-border);
+  background: var(--color-pipeline-tool);
+}
+
+.logo {
+  width: var(--intro-logo-width);
+  max-width: 70%;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-pipeline-process-strong-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  font-size: 0.625rem;
+}
+
+.itemMain {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.icon {
+  flex: none;
+}
+
+.itemTitle {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-links);
+}
+
+.details ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+
+.join {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.note {
+  grid-column: 1 / -1;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-pipeline-note-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  text-align: center;
+}
+
+.note p {
+  margin: 0;
+}
+
+/* Narrow screens: columns stacked, Input above Output */
+@media (max-width: 700px) {
+  .pipeline,
+  .sideBySide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

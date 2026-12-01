@@ -1,0 +1,89 @@
+/* Sizes and colours measured from the design (Key capabilities), to be confirmed. */
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-4);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/*
+ * Mixed border strengths (design: Admin UI Key Features). A fixed shuffle of
+ * faint / border / strong, repeating every 12 cards, so it looks random but
+ * stays the same on every load. Sections without the faint and strong
+ * colours keep one border colour.
+ */
+.card:nth-child(12n + 1),
+.card:nth-child(12n + 4),
+.card:nth-child(12n + 6),
+.card:nth-child(12n + 11) {
+  border-color: var(--accent-border-faint, var(--accent-border));
+}
+
+.card:nth-child(12n + 3),
+.card:nth-child(12n + 5),
+.card:nth-child(12n + 8),
+.card:nth-child(12n + 10) {
+  border-color: var(--accent-border-strong, var(--accent-border));
+}
+
+/* Hover: the product's light colour on white, border in the main colour */
+.card:hover {
+  border-color: var(--accent);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
+.icon {
+  display: flex;
+  color: var(--accent);
+}
+
+.title {
+  margin: var(--space-5) 0 var(--space-4);
+}
+
+.card > .title:first-child {
+  margin-top: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-links);
+}
+
+.text p {
+  margin: 0;
+}
+
+.text strong {
+  font-size: var(--font-size-md);
+}
+
+@media (max-width: 1100px) {
+  .capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .capabilities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

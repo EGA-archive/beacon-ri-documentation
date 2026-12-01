@@ -1,0 +1,102 @@
+---
+title: Introduction
+section: pi-api
+order: 0
+banner:
+  title: Beacon Production Implementation API
+  subtitle: A secure, scalable and production-oriented implementation of the GA4GH Beacon v2 standard.
+  description: Deploy your own Beacon instance with an integrated API, data layer and authentication, built for secure access and reliable performance.
+  logo: /images/products/pi-api.png
+  logoAlt: Beacon PI logo
+  buttons:
+    - label: View on GitHub
+      resource: Beacon PI Github
+      href: https://github.com/EGA-archive/beacon2-pi-api
+    - label: Open API example
+      resource: Beacon PI Example
+      # href: link needed
+  features:
+    - text: Secure by design
+      icon: /images/products/pi-api/secure-by-design.svg
+    - text: Optimized queries
+      icon: /images/products/pi-api/optimized-queries.svg
+    - text: Integrated components
+      icon: /images/products/pi-api/integrated-components.svg
+    - text: Production monitoring
+      icon: /images/products/pi-api/production-monitoring.svg
+---
+
+## Introduction
+
+Beacon PI is an API application that allows data owners to deploy and operate their own Beacon instance. It connects genomic and phenotypic datasets to the Beacon v2 data model, making their metadata discoverable through standardised API queries.
+
+It provides the API layer, database connectivity, configuration, security mechanisms and operational features needed to run a Beacon service.
+
+## How Beacon PI works
+
+<Columns>
+<Column>
+
+A client sends a request to the Beacon API over HTTPS. The API processes that request according to the configured Beacon models, query parameters, filtering rules and access permissions. It retrieves the relevant information from the connected database and returns a response following the Beacon v2 specification.
+
+The deployment uses Docker containers to isolate the services and manage their connections. The API is the central component, while the database and additional services provide the infrastructure needed to operate the instance.
+
+</Column>
+<Column>
+
+<Flow>
+  <FlowStep tone="blue" icon="/images/products/pi-api/flow-clients.svg" title="Clients / External Systems" arrow="Through Proxy gateway">HTTPS · Encrypted communications</FlowStep>
+  <FlowStep tone="blue" icon="/images/products/pi-api/flow-docker.svg" title="Docker · Exposed port 5050">Isolated internal network · Reduced attack surface</FlowStep>
+  <FlowStep tone="green" icon="/images/products/pi-api/flow-beacon-api.svg" title="BEACON API">OIDC · OAuth 2.0 · Authorization<br />Optional mTLS for mutual authentication</FlowStep>
+  <FlowStep tone="green" icon="/images/products/pi-api/flow-data-layer.svg" title="Data Layer">Optimized queries · Large record volumes</FlowStep>
+</Flow>
+
+</Column>
+</Columns>
+
+## The Beacon PI ecosystem
+
+<Ecosystem title="Beacon API" description="Processes queries and exposes Beacon v2 endpoints">
+  <EcosystemItem icon="database" title="Databases">Store the Beacon data. The repository includes MongoDB and PostgreSQL service configuration.</EcosystemItem>
+  <EcosystemItem icon="web-interface" title="Web interface">Beacon Template UI provides a graphical way to query and explore a Beacon instance.</EcosystemItem>
+  <EcosystemItem icon="identity-provider" title="Identity provider">Keycloak and its database can support authentication and access management.</EcosystemItem>
+  <EcosystemItem icon="data-preparation" title="Data preparation tools">Beacon Data Tools and Phenopackets-to-BFF prepare data for ingestion into the Beacon database.</EcosystemItem>
+</Ecosystem>
+
+## Key capabilities
+
+<Capabilities>
+<Capability icon="security" title="Security">
+
+HTTPS · OIDC · OAuth 2.0 · Optional mTLS
+
+</Capability>
+<Capability icon="quality" title="Quality and reliability">
+
+**400+** unit tests
+
+</Capability>
+<Capability icon="observability" title="Observability">
+
+Real-time accessible logs without service interruption. docker logs -f beaconprod
+
+</Capability>
+<Capability icon="performance" title="Performance">
+
+Concurrency testing with Locust · Optimized for millions of records
+
+</Capability>
+</Capabilities>
+
+## Explore the PI documentation
+
+<ExploreLinks>
+
+- [Automated Deployment](/pi-automated-deployment)
+- [Manual Deployment](/pi-manual-deployment)
+- [Filtering Terms](/pi-filtering-terms)
+- [Configuration](/pi-configuration)
+- [Querying the API](/pi-querying-the-api)
+- [Plug In Data Models](/pi-models)
+
+</ExploreLinks>

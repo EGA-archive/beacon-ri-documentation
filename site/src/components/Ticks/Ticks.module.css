@@ -1,0 +1,5 @@
+/* Same tick and spacing as the Prerequisites box (Checklist), without the box. */
+.ticks {
+  composes: list from "../Checklist/Checklist.module.css";
+  margin: var(--space-2) 0;
+}

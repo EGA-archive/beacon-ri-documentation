@@ -1,0 +1,50 @@
+/* Measured from the design (PI Automated Deployment, Next Steps), to be confirmed. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three per row (design: Data Tools introduction, Supported input formats) */
+.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border: 1px solid var(--accent-light);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  flex: 1;
+  font-size: var(--font-size-xs);
+}
+
+.text > * {
+  margin: 0;
+}
+
+/* Same look as the cards' "Explore section" link (Figma specs) */
+.explore {
+  composes: explore from "../Card/Card.module.css";
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 700px) {
+  .cards,
+  .three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

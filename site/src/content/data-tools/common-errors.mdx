@@ -1,0 +1,282 @@
+---
+title: Common Errors
+section: data-tools
+order: 6
+---
+
+This page shows common errors encountered while converting CSV files into Beacon Friendly Format (BFF) using Beacon Data Tools.
+
+<Example title="Case 1: Value Error" id="value-error" tone="error" open>
+
+```error
+0%                                                
+ | 0/20 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/usr/src/app/biosamples_csv.py", line 358, in <module>
+    dict_generado, total_i = generate(dict_properties, list_of_headers)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/app/biosamples_csv.py", line 343, in generate
+    Biosamples(**definitivedict)
+  File "/usr/src/app/validators/biosamples.py", line 171, in __init__
+    super().__init__(**data)
+  File "/usr/local/lib/python3.11/site-packages/pydantic/main.py", line 171, in __init__
+    self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Biosamples
+histologicalDiagnosis.id
+  Value error, id must be CURIE, e.g. NCIT:C42331 [type=value_error, input_value='NCIT_C4194', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.6/v/value_error
+```
+
+This error is triggered during validation of the Biosamples model. It specifically points to the id property within the histologicalDiagnosis field.
+
+Let’s break it down:
+
+- histologicalDiagnosis is the term being validated.
+- .id is the property within it that’s incorrect.
+
+The error says that the value 'NCIT_C4194' is not a valid CURIE (Compact URI Expression). A CURIE must follow the format: PREFIX:ID.
+
+#### How to fix it
+
+In the CSV search for the field histologicalDiagnosis|id and ensure it’s filled in with the correct CURIE structure.
+
+</Example>
+
+<Example title="Case 2: Required field missing" id="required-field-missing" tone="error">
+
+```error
+Traceback (most recent call last):
+  File "/usr/src/app/datasets_csv.py", line 417, in <module>
+    dict_generado, total_i = generate(dict_properties,list_of_headers)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/src/app/datasets_csv.py", line 401, in generate
+    Datasets(**definitivedict)
+  File "/usr/src/app/validators/datasets.py", line 61, in __init__
+    super().__init__(**data)
+  File "/usr/local/lib/python3.11/site-packages/pydantic/main.py", line 171, in __init__
+    self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Datasets
+dataUseConditions.duoDataUse.description
+  Field required [type=missing, input_value={'id': 'DUO:0000019,DUO:0...rsion': '7-1-19,7-1-19'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.6/v/missing
+
+0%
+```
+
+This validation error occurs when you're providing values for the dataUseConditions.duoDataUse object but omitting one of its required properties: description.
+
+In the JSON Schema for the duoDataUse object, the description field is mandatory. This field should provide a human-readable explanation of the data use conditions associated with the DUO (Data Use Ontology) terms provided in id.
+
+Because dataUseConditions was included in your dataset entry, the nested structure under duoDataUse must include all required fields—including description.
+
+#### How to fix it
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dataUseConditions | duoDataUse | id</td>
+      <td>DUO:0000019</td>
+    </tr>
+    <tr>
+      <td>dataUseConditions | duoDataUse | version</td>
+      <td>7-1-19</td>
+    </tr>
+    <tr>
+      <td>dataUseConditions | duoDataUse | description</td>
+      <td>Health/Medical/Biomedical use only</td>
+    </tr>
+  </tbody>
+</table>
+
+This will satisfy the schema and resolve the error.
+
+<Callout>
+
+Reminder: Even if duoDataUse appears to be optional overall, any time you provide an object, you must also provide its required fields, as defined in the Beacon schema.
+
+</Callout>
+
+</Example>
+
+<Example title="Case 3: JSONDecodeError" id="json-decode-error" tone="error">
+
+```error
+json.decoder.JSONDecodeError: "Expecting property name enclosed in double quotes": line 1 column 54 (char 53)
+```
+
+This error is not directly caused by the Beacon Data Tools but instead comes from Python’s built-in json library, which fails to parse a malformed JSON string. It typically occurs during the conversion of CSV fields into JSON structures.
+
+The message Expecting property name enclosed in double quotes suggests that the parser encountered invalid syntax—usually due to improper formatting of keys, quotes, or punctuation.
+
+Some common causes are:
+
+- Wrong quotation marks: All JSON keys and string values must use standard double quotes ("). Smart quotes or typographic quotes (like “ or ‘) will trigger this error.
+- Malformed fields where JSON is expected: info and distribution fields must be filled in as JSON type data. If it contains plain text the conversion will fail. Ensure that info and distribution fields have this structure:
+
+```json
+{"info": "Your information "}
+{"datatypes": {"OGMS:0000015": 20, "OMIABIS:0001032": 20, “OGMS:0000073”:20}}
+```
+
+Now, let’s take a look to the headers of the CSV for measurementValue and how we have filled them in:
+
+#### How to fix it
+
+Open the CSV file in plain text editor and check if all the double quotes are the same and correct.
+
+</Example>
+
+<Example title="Case 4: Incorrect use of OneOf" id="oneof-incorrect-use" tone="error">
+
+It’s caused by incorrectly mixing two alternative JSON structures defined, in our example, under the _measurementValue_ property.
+
+Simplified error:
+
+```error
+measurements.measurementValue.Quantity.unit
+  Field required [type=missing]
+
+measurements.measurementValue.Quantity.id
+  Extra inputs are not permitted
+
+measurements.measurementValue.Quantity.label
+  Extra inputs are not permitted
+
+measurements.measurementValue.OntologyTerm.value
+  Extra inputs are not permitted
+```
+
+The root of the problem is how the measurementValue property is defined in the JSON schema.
+
+```json
+"measurementValue": {
+  "description": "The result of the measurement",
+  "oneOf": [
+    { "$ref": "./value.json" },
+    { "$ref": "./complexValue.json" }
+  ]
+}
+```
+
+The key detail here is oneOf. This means: Only one of these two structures (value.json or complexValue.json) can be used — not both.
+
+If you choose to use _value.json_, the structure looks like this (_quantity.json_):
+
+- referenceRange
+- unit [REQUIRED]
+- value [REQUIRED]
+
+Now, let’s take a look to the structure of _complexValue.json_:
+
+- Quantity – referenceRange, unit, value [REQUIRED]
+- QuantityType – ontologyTerm [REQUIRED]
+
+Now, let’s take a look to the headers of the CSV for _measurementValue_ and how we have filled them in:
+
+<table>
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Value</th>
+      <th>Schema</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>measurements | measurementValue | id</td>
+      <td>LOINC:26515-7</td>
+      <td>value.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | label</td>
+      <td>Platelets [#/volume] in Blood</td>
+      <td>value.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | referenceRange | high</td>
+      <td></td>
+      <td>value.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | referenceRange | low</td>
+      <td>10</td>
+      <td>value.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | referenceRange | unit | id</td>
+      <td>NCIT:C8253</td>
+      <td>value.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | referenceRange | unit | label</td>
+      <td>Milligram</td>
+      <td>value.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | typedQuantities | quantity | referenceRange | high</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | typedQuantities | quantity | referenceRange | low</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | typedQuantities | quantity | referenceRange | unit</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | typedQuantities | quantity | unit | id</td>
+      <td>-</td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | typedQuantities | quantity | unit | label</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | typedQuantities | quantity | value</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | unit | id</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | unit | label</td>
+      <td></td>
+      <td>complexValue.json</td>
+    </tr>
+    <tr>
+      <td>measurements | measurementValue | value</td>
+      <td>5</td>
+      <td>complexValue.json</td>
+    </tr>
+  </tbody>
+</table>
+
+Since measurementValue only accepts one schema (value.json or complexValue.json), combining fields from both leads to:
+
+- Extra input errors → You added fields from the wrong schema
+- Missing required field → You didn't complete the schema you intended to use
+
+#### How to fix it
+
+Decide whether you're using:
+
+- Simple Quantity (value.json) → Use only value and unit
+- Complex Quantity (complexValue.json) → Use only typedQuantities, quantityType, and related nested fields
+
+Then, ensure all required fields for that choice are included, and remove any fields from the other structure.
+
+</Example>

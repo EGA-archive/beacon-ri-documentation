@@ -5,6 +5,24 @@ import Callout from "../components/Callout/Callout";
 import Card from "../components/Card/Card";
 import CardGrid from "../components/CardGrid/CardGrid";
 import Banner from "../components/Banner/Banner";
+import { H2, H3, Heading } from "../components/Heading/Heading";
+import { Columns, Column } from "../components/Columns/Columns";
+import { Flow, FlowStep } from "../components/Flow/Flow";
+import { Ecosystem, EcosystemItem } from "../components/Ecosystem/Ecosystem";
+import { Capabilities, Capability } from "../components/Capabilities/Capabilities";
+import ExploreLinks from "../components/ExploreLinks/ExploreLinks";
+import Checklist from "../components/Checklist/Checklist";
+import { ProcessCards, ProcessCard } from "../components/ProcessCards/ProcessCards";
+import { LinkCards, LinkCard } from "../components/LinkCards/LinkCards";
+import { StepsOverview, Step } from "../components/StepsOverview/StepsOverview";
+import { JumpCards, JumpCard } from "../components/JumpCards/JumpCards";
+import SectionHeading from "../components/SectionHeading/SectionHeading";
+import { Pipeline, PipelineColumn, PipelineStack, PipelineItem, PipelineJoin, PipelineNote } from "../components/Pipeline/Pipeline";
+import Ticks from "../components/Ticks/Ticks";
+import Example from "../components/Example/Example";
+import MethodBadge from "../components/MethodBadge/MethodBadge";
+import { MethodCards, MethodCard } from "../components/MethodCards/MethodCards";
+import { EndpointDirectory, EndpointGroup, Endpoints, Endpoint } from "../components/EndpointDirectory/EndpointDirectory";
 
 /**
  * What MDX content can use.
@@ -14,8 +32,46 @@ import Banner from "../components/Banner/Banner";
 export const mdxComponents: MDXComponents = {
   a: SmartLink,
   pre: CodeBlock,
+  CodeBlock,
+  h2: H2,
+  h3: H3,
+  Heading,
   Callout,
   Card,
   CardGrid,
   Banner,
+  Columns,
+  Column,
+  Flow,
+  FlowStep,
+  Ecosystem,
+  EcosystemItem,
+  Capabilities,
+  Capability,
+  ExploreLinks,
+  Checklist,
+  ProcessCards,
+  ProcessCard,
+  LinkCards,
+  LinkCard,
+  StepsOverview,
+  Step,
+  JumpCards,
+  JumpCard,
+  SectionHeading,
+  Example,
+  Ticks,
+  Pipeline,
+  PipelineColumn,
+  PipelineStack,
+  PipelineItem,
+  PipelineJoin,
+  PipelineNote,
+  MethodBadge,
+  MethodCards,
+  MethodCard,
+  EndpointDirectory,
+  EndpointGroup,
+  Endpoints,
+  Endpoint,
 };

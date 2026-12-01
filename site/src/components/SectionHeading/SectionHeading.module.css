@@ -1,0 +1,23 @@
+/* Measured from the designs (PI Configuration, Filtering Terms), to be confirmed. */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  color: var(--accent);
+}
+
+.warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-icon);
+}

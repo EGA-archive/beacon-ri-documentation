@@ -1,0 +1,129 @@
+---
+title: Introduction
+section: data-tools
+order: 0
+banner:
+  title: Beacon Data Tools
+  subtitle: A comprehensive toolkit to prepare, transform and ingest data into Beacon v2 implementations.
+  description: Work with VCF, CSV and Phenopackets to generate Beacon-compatible data, populate databases and manage records through a collection of integrated tools.
+  logo: /images/products/data-tools.png
+  logoAlt: Beacon DT logo
+  buttons:
+    - label: View on GitHub
+      resource: Beacon Data Tools Github
+      href: https://github.com/EGA-archive/beacon2-ri-tools-v2
+    - label: Step-by-step tutorial
+      resource: Tutorial
+      # href: link needed
+  features:
+    - text: Multiple input formats
+      icon: /images/products/data-tools/multiple-input-formats.svg
+    - text: Data transformation
+      icon: /images/products/data-tools/data-transformation.svg
+    - text: Database ingestion
+      icon: /images/products/data-tools/database-ingestion.svg
+    - text: Data validation
+      icon: /images/products/data-tools/data-validation.svg
+---
+
+## Introduction
+
+Beacon Data Tools is a collection of Python-based tools designed to transform genomic, phenotypic and clinical research data into structured JSON documents compliant with the GA4GH Beacon v2 data model.
+
+By supporting CSV, VCF and Phenopackets as input formats, the tools help users organise their data, map it to Beacon-compatible structures, validate required information and prepare it for ingestion into a Beacon database.
+
+## How Beacon Data Tools work
+
+<Pipeline>
+<PipelineColumn tone="input" title="Input">
+<PipelineItem icon="/images/products/data-tools/genomic-data.svg" title="Genomic Data (VCF)" />
+<PipelineJoin>AND/OR</PipelineJoin>
+<PipelineItem icon="/images/products/data-tools/metadata.svg" title="Metadata and Phenoclinical Information" />
+</PipelineColumn>
+<PipelineColumn tone="process" title="Processes" sideBySide>
+<PipelineStack>
+<PipelineItem icon="/images/products/data-tools/quality-control.svg" title="Quality Control" badge="Optional">
+
+- Variants
+- Genotypes
+- Samples
+
+</PipelineItem>
+<PipelineItem icon="/images/products/data-tools/harmonization.svg" title="Harmonization" variant="strong">
+
+- Data Models
+- Mapping
+- Phenopackets
+
+</PipelineItem>
+</PipelineStack>
+<PipelineItem icon="/images/products/data-tools/beacon-ri-tools.svg" title="Beacon RI Tools" variant="tool" logo="/images/products/data-tools.png" logoAlt="Beacon DT logo">
+
+- Conversion to BFF
+- Data ingestion
+
+</PipelineItem>
+</PipelineColumn>
+<PipelineColumn tone="output" title="Output">
+<PipelineItem icon="/images/products/data-tools/bff-json.svg" title="BFF JSON" />
+<PipelineItem icon="/images/products/data-tools/mongo-db.svg" title="Mongo DB" />
+<PipelineItem icon="/images/products/data-tools/beacon-api.svg" title="Beacon API" />
+</PipelineColumn>
+<PipelineNote>
+
+**Beacon Friendly Format (BFF)** is not just a JSON format, it represents the Beacon v2 data model.
+
+</PipelineNote>
+</Pipeline>
+
+The process begins with the research data available to the organisation. Depending on the input format, Beacon Data Tools applies the corresponding conversion pipeline to transform the information into Beacon-compatible structures.
+
+During this process, the tools map source fields to the Beacon v2 data model, check required information and report errors that need to be corrected. For genomic data, additional processing can interpret VCF annotations, reference assemblies and population allele frequencies.
+
+The resulting BFF documents can then be imported into a Beacon database, for example through Beacon PI.
+
+## The Beacon data model
+
+The Beacon data model consists of 7 collections:
+
+- Analyses
+- Biosamples
+- Cohorts
+- Datasets
+- GenomicVariations
+- Individuals
+- Runs
+
+Therefore the Beacon Data Tools allow the user to create the different 7 BFF options.
+
+The 6 metadata BFF files are created populating a CSV file with a defined structure that follows the Beacon data model. However, the genomicVariations collection can be created either from a CSV or from a VCF file, minimising conversion time.
+
+The initial step, since Beacon Data Tools cannot convert the data from any source, is to populate the CSV templates that are built following the 7 collections of the Beacon data model. This enables the Beacon Data Tools to convert from CSV to BFF. Note that you can find the CSV templates in the [templates folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/templates) of the repository.
+
+Notice that Beacon Data Tools are meant to work with either Beacon 2 RI API or Beacon PI API.
+
+<Callout>
+
+Discover how to set up a Beacon v2 with MongoDB and learn to inject BFF files by visiting the official [Beacon PI API](https://github.com/EGA-archive/beacon2-pi-api) — where you can download your own Beacon v2 for free!
+
+</Callout>
+
+## Supported input formats
+
+<LinkCards columns={3}>
+  <LinkCard title="CSV" to="/data-tools-conversion-from-csv-to-bff" label="CSV to BFF">Prepare data using collection-specific CSV templates.</LinkCard>
+  <LinkCard title="VCF" to="/data-tools-conversion-from-vcf-to-bff" label="VCF to BFF">Process VCF files, interpret annotations and population frequencies.</LinkCard>
+  <LinkCard title="Phenopackets" to="/data-tools-conversion-from-phenopackets-to-bff" label="Phenopackets to BFF">Map Phenopacket v2 data to Beacon structures.</LinkCard>
+</LinkCards>
+
+## Explore the Data Tools documentation
+
+<ExploreLinks>
+
+- [Installation Guide](/data-tools-installation-guide)
+- [Configuration File](/data-tools-configuration-file)
+- [Common Errors](/data-tools-common-errors)
+- [Test Data](/data-tools-test-data)
+- [Managing Data](/data-tools-managing-data)
+
+</ExploreLinks>

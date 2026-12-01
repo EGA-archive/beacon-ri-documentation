@@ -1,0 +1,60 @@
+---
+title: Installation
+heading: Installation Guide with Docker
+section: verifier
+order: 1
+numbered: true
+---
+
+<Callout>
+
+Remember that you have an instance of Beacon verifier v2 in this official [link](https://beacon-verifier-demo.ega-archive.org/).
+
+</Callout>
+
+<StepsOverview title="Process Overview">
+<Step title="Clone the repository" to="#clone-the-repository" />
+<Step title="Add an .env file" to="#add-an-env-file" />
+<Step title="Light up the containers" to="#light-up-the-containers" />
+</StepsOverview>
+
+## Clone the repository
+
+First of all, clone or download the repository to your computer:
+
+<CodeBlock><code>git clone <a href="https://github.com/EGA-archive/beacon-verifier-v2.git" target="_blank" rel="noopener noreferrer">https://github.com/EGA-archive/beacon-verifier-v2.git</a></code></CodeBlock>
+
+## Add an .env file
+
+Add an .env file inside the folder [verifierweb](https://github.com/EGA-archive/beacon-verifier-v2/blob/main/ui_image.png), with the next variables:
+
+```text
+SECRET_KEY="your_django_secret_key"
+OIDC_RP_CLIENT_ID='your_client_id'
+OIDC_RP_CLIENT_SECRET='your_client_secret'
+```
+
+We **strongly recommend** to modify the variable SECRET_KEY.
+
+To generate a safe Django SECRET_KEY and copy it to `.env` file, you can install python django package with pip install Django and generate yours with a script like this:
+
+```python
+from django.core.management.utils import get_random_secret_key
+get_random_secret_key()
+```
+
+## Light up the containers
+
+To light up the containers with beacon verifier v2 for development environment, execute the next command inside the root folder (where docker-compose is located at):
+
+```bash
+docker-compose up -d --build
+```
+
+To light up the containers for production, execute the next command:
+
+```bash
+docker compose -f docker-compose.prod.yml -p django-celery-prod up -d --build
+```
+
+Once the container is up and running you can start using beacon verifier v2, congratulations!

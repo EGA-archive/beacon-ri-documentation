@@ -1,0 +1,199 @@
+/* Colours from the Figma specs; sizes and spacing measured from the design
+   screenshot, to be confirmed. */
+.footer {
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  background: var(--color-footer-bg);
+  color: var(--color-white);
+  font-family: var(--font-ui);
+}
+
+/* Five columns as in the design; fewer on narrower screens (see the end) */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)) minmax(10rem, 0.9fr);
+  gap: var(--space-6) var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.logos img {
+  display: block;
+  height: 42px;
+  width: auto;
+}
+
+.logos .ega {
+  height: 36px;
+}
+
+.follow {
+  margin: var(--space-5) 0 var(--space-4);
+  font-family: var(--font-button);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.social {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  background: var(--color-footer-title);
+}
+
+.title {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-footer-title);
+  font-family: var(--font-button);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-footer-title);
+  text-decoration: underline;
+}
+
+/* "Get involved": two buttons, as the intro banner's (filled, then outlined) */
+.involved {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.involved .title {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.button {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-button);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.primary {
+  background: var(--color-white);
+  color: var(--color-footer-bg);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-white);
+}
+
+.primary:hover,
+.primary:focus-visible {
+  background: var(--color-footer-title);
+  border-color: var(--color-footer-title);
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  border-color: var(--color-footer-title);
+  color: var(--color-footer-title);
+}
+
+.missing {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-footer-divider);
+}
+
+.copyright {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legalLink {
+  color: var(--color-footer-title);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+}
+
+.legalLink:hover,
+.legalLink:focus-visible {
+  color: var(--color-white);
+}
+
+@media (max-width: 1100px) {
+  .top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 816px) {
+  .footer {
+    padding-inline: var(--space-4);
+  }
+}

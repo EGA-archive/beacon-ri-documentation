@@ -6,17 +6,19 @@
  * - `name` is the one name used everywhere: sidebar, breadcrumb, search.
  * - `prefix` builds the page URL: prefix "pi" + file "models.mdx" → /pi-models.
  *   An empty prefix gives /<file>.
+ * - `icon` is the section's icon on the Sitemap page (placeholder until the
+ *   design's SVG exists).
  */
 export const sections = [
-  { id: "introduction", name: "Introduction", prefix: "" },
-  { id: "pi-api", name: "Beacon PI API", prefix: "pi" },
-  { id: "data-tools", name: "Beacon Data Tools", prefix: "data-tools" },
-  { id: "template-ui", name: "Beacon Template UI", prefix: "ui" },
-  { id: "verifier", name: "Beacon Verifier", prefix: "verifier" },
-  { id: "admin-ui", name: "Beacon Admin UI", prefix: "admin-ui" },
-  { id: "tutorials", name: "Tutorials", prefix: "" },
-  { id: "reference-implementation", name: "Reference Implementation", prefix: "ri" },
-  { id: "resources", name: "Resources", prefix: "" },
+  { id: "introduction", name: "Introduction", prefix: "", icon: "beacon-project" },
+  { id: "pi-api", name: "Beacon PI API", prefix: "pi", icon: "pi-api" },
+  { id: "data-tools", name: "Beacon Data Tools", prefix: "data-tools", icon: "data-tools" },
+  { id: "template-ui", name: "Beacon Template UI", prefix: "ui", icon: "template-ui" },
+  { id: "verifier", name: "Beacon Verifier", prefix: "verifier", icon: "verifier" },
+  { id: "admin-ui", name: "Beacon Admin UI", prefix: "admin-ui", icon: "placeholder" },
+  { id: "tutorials", name: "Tutorials", prefix: "", icon: "tutorials" },
+  { id: "reference-implementation", name: "Reference Implementation", prefix: "ri", icon: "reference-implementation" },
+  { id: "resources", name: "Resources", prefix: "", icon: "other-resources" },
 ] as const;
 
 export type Section = (typeof sections)[number];
