@@ -9,9 +9,11 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* Even rows of up to five cards (the count per row is set by the component) */
 .steps {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--steps-per-row, 5), minmax(0, 1fr));
+  grid-auto-rows: 1fr; /* every card as tall as the tallest, across rows too */
   gap: var(--space-5);
   margin: 0;
   padding: 0;
@@ -22,8 +24,6 @@
 .step {
   position: relative;
   display: flex;
-  flex: 1 1 0;
-  min-width: 7rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   font-size: var(--font-size-xs);
@@ -37,6 +37,11 @@
   top: 50%;
   left: calc(-1 * var(--space-5) / 2);
   transform: translate(-50%, -50%);
+}
+
+/* The first card of a row has no arrow before it */
+.step.rowStart::before {
+  content: none;
 }
 
 /* The whole card is a link to its section */
@@ -70,4 +75,19 @@
 
 .text {
   margin: var(--space-2) 0 0;
+}
+
+/* Phones: one card per row, an arrow pointing down between them */
+@media (max-width: 600px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step + .step::before,
+  .step.rowStart + .step::before,
+  .step + .step.rowStart::before {
+    content: "↓";
+    top: calc(-1 * var(--space-5) / 2);
+    left: 50%;
+  }
 }

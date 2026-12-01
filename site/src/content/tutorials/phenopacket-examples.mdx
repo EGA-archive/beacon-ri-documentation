@@ -1,11 +1,27 @@
-Documentation Tutorials Phenopacket Examples
+---
+title: Phenopacket Examples
+section: tutorials
+order: 3
+---
 
-Introduction
-This section provides a collection of Phenopacket v2 examples representing different clinical and research use cases. The examples illustrate how phenotypic, clinical and biosample information can be represented using the GA4GH Phenopacket standard, and subsequently converted into Beacon Friendly Format (BFF) using the Beacon data conversion tools.
+## Introduction
 
-Rare Disease
+This section provides a collection of **Phenopacket v2 examples** representing different clinical and research use cases. The examples illustrate how phenotypic, clinical and biosample information can be represented using the GA4GH Phenopacket standard, and subsequently converted into **Beacon Friendly Format (BFF)** using the Beacon data conversion tools.
+
+<JumpCards>
+  <JumpCard to="#rare-disease">Rare Disease</JumpCard>
+  <JumpCard to="#cancer">Cancer</JumpCard>
+  <JumpCard to="#COVID-19">COVID-19</JumpCard>
+  <JumpCard to="#conversion-to-beacon-friendly-format">Conversion to Beacon Friendly Format (BFF)</JumpCard>
+</JumpCards>
+
+## Rare Disease
+
 This example illustrates the representation of phenotypic information in a rare disease scenario, including ontology-based phenotypic features, age of onset, severity, excluded phenotypes and supporting evidence.
 
+<Example title="Rare Disease" open>
+
+```json
 {
   "id": "bethlem-myopathy-case-01",
   "subject": {
@@ -133,10 +149,17 @@ This example illustrates the representation of phenotypic information in a rare 
     ]
   }
 }
+```
 
-Cancer
+</Example>
+
+## Cancer
+
 This example illustrates the representation of oncology-related data, including multiple biosamples associated with the same individual, histological diagnoses, tumour progression, disease staging and references to genomic files.
 
+<Example title="Cancer">
+
+```json
 {
   "id": "example case",
   "subject": {
@@ -447,10 +470,17 @@ This example illustrates the representation of oncology-related data, including 
     ]
   }
 }
+```
 
-COVID-19
+</Example>
+
+<Heading level={2} id="COVID-19">COVID-19</Heading>
+
 This example illustrates the representation of longitudinal clinical information in an infectious disease scenario, including symptom onset, clinical measurements, pre-existing conditions, medical procedures, treatments and vital status.
 
+<Example title="COVID-19">
+
+```json
 {
   "id": "covid19-case-P123542",
   "subject": {
@@ -840,9 +870,13 @@ This example illustrates the representation of longitudinal clinical information
     ]
   }
 }
+```
 
-Conversion to Beacon Friendly Format (BFF)
-The Phenopacket examples provided above can be used as input for the Phenopacket-to-BFF conversion workflow, subject to schema validation and converter compatibility.
-The conversion tool supports the generation of Beacon v2 Individual and Biosample records, depending on the information available in the input Phenopacket.
-For detailed conversion instructions, refer to the Beacon RI Tools v2 documentation.
-For a complete example of data conversion, ingestion and deployment, visit the Example Beacon: Rare Disease Use Case tutorial.
+</Example>
+
+<Heading level={2} id="conversion-to-beacon-friendly-format">Conversion to Beacon Friendly Format (BFF)</Heading>
+
+The Phenopacket examples provided above can be used as input for the **Phenopacket-to-BFF conversion workflow**, subject to schema validation and converter compatibility.\
+The conversion tool supports the generation of Beacon v2 **Individual and Biosample records**, depending on the information available in the input Phenopacket.\
+For detailed conversion instructions, refer to the [Beacon Data Tools documentation](https://github.com/EGA-archive/beacon2-ri-tools-v2).\
+For a complete example of data conversion, ingestion and deployment, visit the [Example Beacon: Rare Disease Use Case](/example-beacon:-rare-disease-use-case) tutorial.

@@ -36,6 +36,11 @@
   text-decoration: underline;
 }
 
+/* The section being read (follows the scroll) */
+.heading[aria-current="location"] {
+  font-weight: var(--font-weight-bold);
+}
+
 /* A ### heading, under its ## section (design: PI Querying the API) */
 .sub {
   padding-left: var(--space-3);
