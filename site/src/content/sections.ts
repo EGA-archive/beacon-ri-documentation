@@ -15,7 +15,7 @@ export const sections = [
   { id: "data-tools", name: "Beacon Data Tools", prefix: "data-tools", icon: "data-tools" },
   { id: "template-ui", name: "Beacon Template UI", prefix: "ui", icon: "template-ui" },
   { id: "verifier", name: "Beacon Verifier", prefix: "verifier", icon: "verifier" },
-  { id: "admin-ui", name: "Beacon Admin UI", prefix: "admin-ui", icon: "placeholder" },
+  { id: "admin-ui", name: "Beacon Admin UI", prefix: "admin-ui", icon: "admin-ui" },
   { id: "tutorials", name: "Tutorials", prefix: "", icon: "tutorials" },
   { id: "reference-implementation", name: "Reference Implementation", prefix: "ri", icon: "reference-implementation" },
   { id: "resources", name: "Resources", prefix: "", icon: "other-resources" },

@@ -1,0 +1,127 @@
+/* The field keeps the design's look (top bar, pill); the results list is new. */
+.search {
+  position: relative;
+  width: min(16rem, 40vw);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--bg-search);
+  color: var(--color-text-muted);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.field:focus-within {
+  outline: 2px solid var(--color-white);
+  outline-offset: 1px;
+}
+
+/* Results, under the field, over the page */
+.panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 30;
+  width: min(28rem, calc(100vw - 2 * var(--space-4)));
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.results {
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+}
+
+/* Each result in its product's colours (data-section sets --accent…) */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--accent);
+  cursor: pointer;
+}
+
+.result + .result {
+  margin-top: var(--space-1);
+}
+
+.active {
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+.where {
+  color: var(--accent-strong);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.heading {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.snippet {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-links);
+}
+
+.result mark {
+  border-radius: 2px;
+  background: var(--search-highlight);
+  color: var(--color-text);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 816px) {
+  .search {
+    width: 100%;
+  }
+
+  .panel {
+    left: 0;
+    width: auto;
+  }
+}
+
+/* "Can't find what you're looking for? Contact us", under the results */
+.help {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--font-size-xs);
+}
+
+.help a {
+  color: var(--text-link);
+  font-weight: var(--font-weight-bold);
+}
+
+.missing {
+  color: var(--color-text-muted);
+}

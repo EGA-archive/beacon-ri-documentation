@@ -31,26 +31,6 @@
   text-decoration: none;
 }
 
-.search {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: min(16rem, 40vw);
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--bg-search);
-  color: var(--color-text-muted);
-}
-
-.search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: var(--font-size-sm);
-}
-
 @media (max-width: 816px) {
   /* Stays at the top so the burger button is always reachable */
   .header {
@@ -67,10 +47,6 @@
   .menuButton {
     display: flex;
     margin-left: calc(-1 * var(--space-2));
-  }
-
-  .search {
-    width: 100%;
   }
 
   .title {

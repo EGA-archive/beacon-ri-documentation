@@ -1,6 +1,7 @@
 import type { RefObject } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
+import Search from "../Search/Search";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
@@ -9,7 +10,7 @@ type HeaderProps = {
   menuButtonRef?: RefObject<HTMLButtonElement | null>;
 };
 
-/** Top bar with the menu button (small screens only), the site title and the search field. */
+/** Top bar with the menu button (small screens only), the site title and the search (see Search). */
 export default function Header({ menuOpen, onMenuToggle, menuButtonRef }: HeaderProps) {
   return (
     <header className={styles.header}>
@@ -27,12 +28,7 @@ export default function Header({ menuOpen, onMenuToggle, menuButtonRef }: Header
       <Link to="/" className={styles.title}>
         Beacon v2 PI / RI documentation
       </Link>
-      {/* Search is not built yet; the field is shown disabled so the layout matches the design. */}
-      <label className={styles.search}>
-        <Icon name="search" size={16} />
-        <span className="visually-hidden">Search (coming soon)</span>
-        <input type="search" placeholder="Search keywords" disabled />
-      </label>
+      <Search />
     </header>
   );
 }

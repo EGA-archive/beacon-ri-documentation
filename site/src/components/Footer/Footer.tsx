@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { sections } from "../../content/sections";
 import { pagesInSection, productName } from "../../content/pages";
+import { CONTACT } from "../../content/contact";
 import Icon, { type IconName } from "../Icon/Icon";
 import styles from "./Footer.module.css";
 
@@ -119,7 +120,7 @@ export default function Footer() {
         <div className={`${styles.column} ${styles.involved}`}>
           <h2 className={styles.title}>Get involved</h2>
           <FooterAnchor label="Register your Beacon" className={`${styles.button} ${styles.primary}`} />
-          <FooterAnchor label="Contact us" className={`${styles.button} ${styles.secondary}`} />
+          <FooterAnchor {...CONTACT} className={`${styles.button} ${styles.secondary}`} />
         </div>
       </div>
 

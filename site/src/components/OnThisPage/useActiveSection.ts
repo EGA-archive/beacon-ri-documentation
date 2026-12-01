@@ -19,10 +19,15 @@ export function useActiveSection(ids: string[]): string | undefined {
       const line = window.innerHeight / 4;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current: string | undefined;
+      let found = 0;
       for (const id of ids) {
         const el = document.getElementById(id);
+        if (el) found++;
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
+      // Just after moving to another page the list can still be the old
+      // page's: change nothing until it matches this page.
+      if (found === 0) return;
       if (atBottom && window.scrollY > 0) current = ids[ids.length - 1];
       if (window.scrollY === 0) current = undefined;
 

@@ -61,6 +61,13 @@ banner:
     href: "#key-features"
 ```
 
+Search (`src/components/Search/`, `src/search/`) needs no setup: the first
+time someone uses it, each page is rendered to text in the browser and cut
+into sections (no extra library, loaded only when used). A result opens with
+`?q=` in the address; the page then highlights the words
+(`useSearchHighlight`, CSS Custom Highlight API). "Contact us" under the
+results and in the footer comes from `src/content/contact.ts`.
+
 The footer (`src/components/Footer/`) is on every page. Its "Beacon Toolkit"
 column lists every section with an Introduction banner, so a new product
 appears there by itself; its other links are in `Footer.tsx`. A link with no

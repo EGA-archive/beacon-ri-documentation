@@ -5,6 +5,7 @@ import Layout from "../Layout/Layout";
 import Breadcrumb from "../Breadcrumb/Breadcrumb";
 import IntroBanner, { DOCUMENTATION_ANCHOR } from "../IntroBanner/IntroBanner";
 import OnThisPage, { type TocHeading } from "../OnThisPage/OnThisPage";
+import { useSearchHighlight } from "../../search/useSearchHighlight";
 import styles from "./DocPage.module.css";
 
 /**
@@ -25,6 +26,8 @@ export default function DocPage({ page }: { page: Page }) {
   const product = productName(section.id);
   const articleRef = useRef<HTMLElement>(null);
   const [headings, setHeadings] = useState<TocHeading[]>([]);
+  // Words from a search result (?q=…) are highlighted in the product colour.
+  useSearchHighlight(articleRef, path);
 
   useEffect(() => {
     // "Introduction" exists in every section, so the tab also names the section.

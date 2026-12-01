@@ -211,10 +211,30 @@
 }
 
 /* Product colours per section */
+/* Every section starts from the blue default, so a section without product
+   colours (Tutorials, Reference Implementation, Resources, Introduction)
+   never borrows them from the page around it, e.g. its menu while a
+   Verifier page is open. The products below then set their own. */
+[data-section] {
+  --accent: var(--color-navy);
+  --accent-light: var(--color-blue-wash);
+  --accent-strong: var(--color-navy);
+  --accent-border: var(--color-blue-pale);
+}
+
+/* Search matches (in results and on the page): the product's border colour;
+   sections without product colours get a stronger tint of their blue, as
+   their border colour is almost white. */
+:root,
+[data-section] {
+  --search-highlight: color-mix(in srgb, var(--accent) 25%, var(--color-white));
+}
+
 [data-section="pi-api"] {
   --accent: var(--color-pi);
   --accent-light: var(--color-pi-light);
   --accent-border: var(--color-pi-border);
+  --search-highlight: var(--accent-border);
   --accent-strong: var(--color-pi-dark);
 }
 
@@ -222,6 +242,7 @@
   --accent: var(--color-data-tools);
   --accent-light: var(--color-data-tools-light);
   --accent-border: var(--color-data-tools-border);
+  --search-highlight: var(--accent-border);
   --accent-strong: var(--color-data-tools-dark);
 }
 
@@ -229,6 +250,7 @@
   --accent: var(--color-template-ui);
   --accent-light: var(--color-template-ui-light);
   --accent-border: var(--color-template-ui-border);
+  --search-highlight: var(--accent-border);
   --accent-strong: var(--color-template-ui-dark);
 }
 
@@ -236,6 +258,7 @@
   --accent: var(--color-verifier);
   --accent-light: var(--color-verifier-light);
   --accent-border: var(--color-verifier-border);
+  --search-highlight: var(--accent-border);
   --accent-strong: var(--color-verifier-dark);
 }
 
@@ -243,6 +266,7 @@
   --accent: var(--color-admin-ui);
   --accent-light: var(--color-admin-ui-light);
   --accent-border: var(--color-admin-ui-border);
+  --search-highlight: var(--accent-border);
   --accent-strong: var(--color-admin-ui-dark);
   --accent-border-faint: var(--color-admin-ui-border-faint);
   --accent-border-strong: var(--color-admin-ui-border-strong);
