@@ -10,6 +10,8 @@ You will find **conf.py** inside the [conf directory](https://github.com/EGA-arc
 <JumpCards title="Config parameters">
   <JumpCard icon="csv-conversion" to="#generic-config-parameters">CSV conversion config parameters</JumpCard>
   <JumpCard icon="vcf-conversion" to="#VCF-conversion-config-parameters">VCF conversion config parameters</JumpCard>
+  <JumpCard icon="update-records" to="#update-records-parameters">Update records parameters</JumpCard>
+  <JumpCard icon="database" to="#mongodb-connection-settings">MongoDB connection settings</JumpCard>
 </JumpCards>
 
 <SectionHeading icon="csv-conversion" id="generic-config-parameters">CSV conversion config parameters</SectionHeading>
@@ -104,6 +106,36 @@ If **_case_level_data_** is set to False, make sure to also set **_exact_zygosit
 - The **_num_rows_** are the approximate calculation you expect for the total of variants in each vcf there are. Make sure this is greater than the total variants expected. It was automatically calculated before but it was very slow sometimes to calculate all the variants number in a VCF.
 
 - The **_verbosity_** will give streaming logs with the reason why a variant has been skipped to be inserted. Recommendation is to leave this as False.
+
+{/* The next two sections come from the repository README (2026-12-01), word for word; a developer still has to review them (questions-for-developers.md, question 50). */}
+<SectionHeading icon="update-records" id="update-records-parameters">Update records parameters</SectionHeading>
+
+These settings apply when [updating records](/data-tools-managing-data#updating-records) that are already in the database.
+
+```python
+### Update record ###
+record_type='genomicVariation' # One between analysis, biosample, cohort, dataset, genomicVariation, individual or run
+collection_name='genomicVariations'
+```
+
+- The **_record_type_** is to let the RI Tools what type of entry type you are updating, can be one of analysis, biosample, cohort, dataset, genomicVariation, individual or run.
+
+- The **_collection_name_** parameter is to let the RI Tools know what is the name of the collection in MongoDB the record you want to be updated is located at.
+
+<SectionHeading icon="database" id="mongodb-connection-settings">MongoDB connection settings</SectionHeading>
+
+```python
+### MongoDB parameters ###
+database_uri=''
+database_host = 'mongo'
+database_port = 27017
+database_user = 'root'
+database_password = 'example'
+database_name = 'beacon_subject_test'
+database_auth_source = 'admin'
+```
+
+The tools can connect to a standalone MongoDB instance using the legacy host/port fields above, or to a MongoDB cluster by setting `database_uri` to a full connection string such as `mongodb+srv://...`. The `database_name` setting selects the database used for reads and writes.
 
 <SectionHeading icon="wrench" id="fix-for-MongoDB-exploit" tone="warning">Fix for MongoDB exploit (CVE-2025-14847)</SectionHeading>
 

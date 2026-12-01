@@ -55,12 +55,14 @@
 
 .title {
   margin: var(--space-5) 0 var(--space-4);
-}
-
-.card > .title:first-child {
-  margin-top: 0;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
+}
+
+/* No icon above: the title starts the card */
+.card > .title:first-child,
+.link > .title:first-child {
+  margin-top: 0;
 }
 
 .text {
@@ -74,6 +76,39 @@
 
 .text strong {
   font-size: var(--font-size-md);
+}
+
+/* A card that links to what it summarises: the whole card is the link,
+   with the light colour on hover, as on every overview. */
+.linked {
+  padding: 0;
+}
+
+.link {
+  display: block;
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.linked:hover,
+.linked:focus-within {
+  border-color: var(--accent);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+/* Centred titles and short lists (Template UI Configuration File) */
+.center .card {
+  text-align: center;
+}
+
+.center .text ul {
+  display: inline-block;
+  margin: 0;
+  padding-left: var(--space-4);
+  text-align: left;
 }
 
 @media (max-width: 1100px) {

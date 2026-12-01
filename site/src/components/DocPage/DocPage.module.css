@@ -1,4 +1,4 @@
-/* Pages without "On this page" (e.g. Resources): centred on wide screens. */
+/* Card pages (frontmatter wide: true, e.g. Resources): centred on wide screens. */
 .page {
   max-width: calc(var(--page-max-width) - 2 * var(--space-7));
   margin-inline: auto;
@@ -100,7 +100,8 @@
 
 /* A list inside a list keeps solid bullets, as in the designs (Data Tools
    Configuration File, Phenopackets to BFF), not the browser's hollow circles. */
-.article ul ul {
+.article ul ul,
+.article ol ul {
   list-style-type: disc;
 }
 

@@ -1,0 +1,139 @@
+---
+title: OIDC Login Setup
+section: template-ui
+order: 5
+numbered: true
+resources:
+  - label: Login Settings
+    href: /ui-parameter-tables#login-settings
+  - label: Configuration File
+    href: /ui-configuration-file
+  - label: Parameter Tables
+    href: /ui-parameter-tables
+---
+
+{/* Old anchor of this section on the former Configuration page. */}
+<span id="login-and-environment-configurations"></span>
+
+The Beacon Template UI supports authentication through an OpenID Connect (OIDC) identity provider.
+
+Authentication is optional and is controlled by the `ui.showLogin` property in `config.json`. When login is disabled, the application starts without initializing the OIDC authentication provider.
+
+When login is enabled, deployers must configure an OIDC client and register the appropriate application URLs with their chosen identity provider.
+
+<StepsOverview title="Setup Process">
+<Step title="Enable OIDC Authentication" to="#enable-oidc-authentication" />
+<Step title="Register the Application with an OIDC Provider" to="#register-the-application-with-an-oidc-provider" />
+<Step title="Authentication Initialization" to="#authentication-initialization" />
+<Step title="Authentication Callback and Redirect" to="#authentication-callback-and-redirect" />
+<Step title="Validate the Authentication Setup" to="#validate-the-authentication-setup" />
+</StepsOverview>
+
+## Enable OIDC Authentication
+
+Set `ui.showLogin` to `true` and provide the required properties inside `ui.auth.oidc`.
+
+The following configuration is an excerpt from the `ui` object, rather than a complete `config.json` file.
+
+```json
+"showLogin": true,
+"auth": {
+  "oidc": {
+    "clientId": "your-registered-client-id",
+    "authority": "https://your-oidc-provider.org",
+    "redirectUri": "https://your-beacon.org/",
+    "autoSignIn": false,
+    "automaticSilentRenew": true,
+    "scope": "openid profile email"
+  }
+}
+```
+
+The required OIDC properties are:
+
+- `clientId`: the client identifier registered with the identity provider.
+- `authority`: the HTTPS URL of the OIDC provider.
+- `redirectUri`: the application's authentication callback URL, which must be registered with the provider.
+
+The remaining properties in this example are optional. Detailed validation rules are available in the [Login Settings](/ui-parameter-tables#login-settings) section.
+
+## Register the Application with an OIDC Provider
+
+Before enabling authentication, register the Beacon Template UI as an OIDC client with a compatible identity provider.
+
+Life Science Login is one possible provider, but it is not required. Deployers can use another OIDC provider compatible with the authentication library.
+
+During registration, ensure that:
+
+- The registered Client ID matches `ui.auth.oidc.clientId`.
+- The configured authority points to the correct OIDC provider.
+- The registered redirect URI matches `ui.auth.oidc.redirectUri`.
+- The provider supports the requested authentication scopes.
+- The provider supports the authorization code response type used by the application.
+
+<Callout>
+
+**Note on Client Credentials:**
+
+The current OIDC configuration is created using the properties defined in `ui.auth.oidc`.
+
+The authentication configuration uses a Client ID but does not include a Client Secret.
+
+A Client ID is a public application identifier. Client Secrets must not be placed in publicly accessible frontend configuration files, environment variables embedded into browser bundles, or client-side JavaScript.
+
+</Callout>
+
+## Authentication Initialization
+
+The application loads and validates the runtime configuration before initializing React.\
+When `ui.showLogin` is `true`, the application creates the OIDC configuration and initializes the authentication provider.\
+When login is disabled, the application starts without the OIDC authentication provider.
+
+The supported configuration properties are described in the [Login Settings](/ui-parameter-tables#login-settings) section.\
+The authentication response type is set internally to `"code"` and cannot be changed through `config.json`.\
+The supported OIDC properties defined in the validation schema are forwarded to the authentication provider when login is enabled.
+
+Optional settings include silent token renewal, logout redirects, user information retrieval, popup authentication settings, and provider-specific parameters.\
+Their availability and behavior depend on the identity provider and authentication library. Configuring popup settings does not automatically enable popup login in the current interface.\
+The application also defines a callback to redirect users to their previously requested page after successful authentication.
+
+## Authentication Callback and Redirect
+
+When login is enabled, routes protected by `ProtectedRoute` require an authenticated user.\
+If an unauthenticated user requests a protected page, the application saves the original local URL in session storage and redirects the user to `/login`.\
+The saved URL includes the pathname, query parameters, and URL fragment, allowing users to return to the exact location they originally requested.
+
+Currently, the Dataset Detailed Table (`/dataset-detailed-table`) and Allele Frequency (`/allele-frequency`) pages use `ProtectedRoute`.
+
+Other main application routes are not protected by this component. Frontend route protection does not replace backend API authorization.
+
+When the identity provider redirects the browser to the application with both `code` and `state` query parameters, the application displays a loading indicator while authentication is being processed.
+
+The Login page automatically initiates the OIDC authentication process when the user is not already authenticated.
+
+While the authentication session is being checked or the browser is being redirected to the provider, the following message is displayed:
+
+**You will be redirected to the login shortly**
+
+No additional login button interaction is required on this page.
+
+<Callout>
+
+**Authentication Callback Message:**
+
+Completing log in...
+
+You will be redirected to the requested page shortly.
+
+</Callout>
+
+After successful authentication, the application retrieves the saved local return path and redirects the browser to that location.
+
+If no valid local return path is available, the application redirects to the home page at `/`.\
+The stored return path is removed after it is read.
+
+## Validate the Authentication Setup
+
+After updating `config.json`, reload the application and verify that authentication initializes correctly.\
+If the required OIDC configuration is missing or invalid, application startup fails and an error is logged in the browser console.\
+Configuration validation does not verify that the identity provider is reachable or that the registered callback URLs and scopes are accepted by the provider. These should be tested against the configured authentication service.

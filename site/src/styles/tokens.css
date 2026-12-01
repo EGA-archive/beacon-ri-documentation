@@ -108,6 +108,11 @@
 
   /* Neutrals */
   --color-white: #ffffff;
+  /* Beacon deployment-mode labels (Template UI Results Interpretation);
+     measured from a screenshot, to be confirmed */
+  --color-mode-single: #1d40ba;
+  --color-mode-network: #3eabbf;
+
   /* Footer (Figma specs, 2026-12-01; divider measured from a screenshot, to be confirmed) */
   --color-footer-bg: #032940;
   --color-footer-title: #79d8fe;

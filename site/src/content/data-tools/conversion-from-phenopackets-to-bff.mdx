@@ -20,7 +20,7 @@ Please bear in mind that this is a beta version. If you encounter issues or have
 
 </Callout>
 
-<SectionHeading id="phenopackets-mapping">Phenopackets Mapping</SectionHeading>
+<SectionHeading icon="phenopackets-mapping" id="phenopackets-mapping">Phenopackets Mapping</SectionHeading>
 
 Most of the mapping between the Phenopackets and Beacon models was straightforward. However, some fields in the Phenopacket schema did not have a direct match in the Beacon schema.
 
@@ -51,7 +51,7 @@ Fields containing important metadata that could not be mapped to a specific Beac
 In contrast, the Beacon schema defines _biosamples.collectionDate_ as the "Date of biosample collection in ISO8601 format" and expects a simple string.\
 To maximize data retention, the tool converts the _collectionData_ from Phenopackets to a string and stores it in the _collectionDate_ property of Beacon. While this approach does not fully align with the intended _collectionDate_ field usage, it ensures valuable data is not lost.
 
-<SectionHeading id="converting-data-from-phenopackets">Converting data from phenopackets</SectionHeading>
+<SectionHeading icon="converting-phenopackets" id="converting-data-from-phenopackets">Converting data from phenopackets</SectionHeading>
 
 To convert a phenopacket into Biosamples and Individuals schemas follow the following steps:
 

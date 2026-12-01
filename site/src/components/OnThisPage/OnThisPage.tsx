@@ -1,4 +1,5 @@
 import type { BannerButton } from "../../content/pages";
+import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import styles from "./OnThisPage.module.css";
 import { useActiveSection } from "./useActiveSection";
@@ -49,7 +50,14 @@ export default function OnThisPage({ headings, resources = [] }: OnThisPageProps
               {resources.map((r, i) => (
                 <li key={r.resource}>
                   {r.group && r.group !== resources[i - 1]?.group && <p className={styles.group}>{r.group}</p>}
-                  {r.href ? (
+                  {r.href?.startsWith("/") ? (
+                    // A page of this site (design: Template UI Deployment, "Configuration File →")
+                    <Link className={styles.resource} to={r.href}>
+                      <Icon name="external-link" />
+                      {r.resource}
+                      <Icon name="arrow-right" size={14} />
+                    </Link>
+                  ) : r.href ? (
                     <a className={styles.resource} href={r.href} target="_blank" rel="noopener noreferrer">
                       <Icon name="external-link" />
                       {r.resource}

@@ -1,0 +1,215 @@
+---
+title: UI Functionality
+section: template-ui
+order: 7
+resources:
+  - label: Configuration File
+    href: /ui-configuration-file
+  - label: Parameter Tables
+    href: /ui-parameter-tables
+---
+
+{/* The design opens with this text, without a heading; the old anchor stays. */}
+<span id="building-and-submitting-queries" />
+
+The Beacon Template UI provides different ways to search for data, depending on the Entry Types and query options supported by the connected Beacon API.
+
+<JumpCards title="UI elements to build your query" columns={3}>
+  <JumpCard icon="data-visibility-maturity" to="#select-an-entry-type">Select an Entry Type</JumpCard>
+  <JumpCard icon="genomic-search-query-builder" to="#genomic-search-genomic-query-builder">Genomic Search & Genomic Query Builder</JumpCard>
+  <JumpCard icon="response-granularity" to="#genomic-annotations-molecular-effects">Genomic Annotations & Molecular Effects</JumpCard>
+  <JumpCard icon="dataset-detailed-table" to="#filtering-terms-common-filters-all-filtering-terms">Filtering Terms, Common Filters & All Filtering Terms</JumpCard>
+  <JumpCard icon="allele-frequency-results" to="#alphanumeric-filters">Alphanumeric Filters</JumpCard>
+  <JumpCard icon="filtering-term-scopes" to="#filtering-term-scopes">Filtering Term Scopes</JumpCard>
+  <JumpCard icon="duplicate-filters" to="#duplicate-filters">Duplicate Filters</JumpCard>
+  <JumpCard icon="combining-query-types" to="#combining-and-submitting-queries">Combining query types</JumpCard>
+  <JumpCard badge="Example" to="#example:-building-a-genomic-query">Building a Genomic Query</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="data-visibility-maturity" id="select-an-entry-type">Select an Entry Type</SectionHeading>
+
+Users begin by selecting an **Entry Type (Result Type)**, which determines the type of data being queried, such as genomic variants, individuals, biosamples, or datasets. The available Entry Types are determined from the endpoints exposed through the connected Beacon API's `/map` endpoint and may vary between deployments.
+
+**An Entry Type must always be selected before submitting a query.** Users can change the selected Result Type using the corresponding selector in the search interface.
+
+For more technical information about Entry Types and how data is organized in Beacon, refer to the [Understanding the Beacon Data Model](/beacon-data-model) documentation.
+
+<video
+  src="/images/template-ui/entry-type-selector.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of the Beacon UI Entry Type selector"
+  style={{ maxWidth: "100%" }}
+></video>
+
+<SectionHeading icon="genomic-search-query-builder" id="genomic-search-genomic-query-builder">Genomic Search & Genomic Query Builder</SectionHeading>
+
+Users can use the **Genomic Search** input to enter genomic queries directly. The interface provides suggestions and examples to help users enter queries using supported formats.
+
+![Genomic Search input displaying a recognised sequence query and suggestions for adding the query directly or opening the Genomic Query Builder.](/images/template-ui/genomic-search-input.png)
+
+Alternatively, the **Genomic Query Builder** provides structured input fields for the available query types, including **Sequence Query, Gene ID, Range Query, Bracket Query, and Genomic Allele Query (HGVS)**.
+
+Each query type provides a specific set of **required and optional parameters**, allowing users to specify information such as genomic positions, reference and alternate bases, genomic ranges, gene identifiers, and amino acid changes.
+
+The Genomic Query Builder also provides **predefined examples** that users can select to automatically populate the corresponding query fields.
+
+<video
+  src="/images/template-ui/genomic-query-builder.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Genomic Query Builder demonstrating query type selection, predefined examples and parameter configuration"
+  style={{ maxWidth: "100%" }}
+></video>
+
+The availability of genomic query types depends on the deployment configuration. Deployers can enable or disable individual query types through the `ui.genomicQueries.genomicQueryTypes` configuration parameter.
+
+<video
+  src="/images/template-ui/genomic-query-builder-configuration.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Dynamic configuration of the available genomic query types through config.json"
+  style={{ maxWidth: "100%" }}
+></video>
+
+<SectionHeading icon="response-granularity" id="genomic-annotations-molecular-effects">Genomic Annotations & Molecular Effects</SectionHeading>
+
+The interface can also display a **Genomic Annotations** section, which provides access to predefined genomic query examples and, when enabled and available, Molecular Effects filtering options.
+
+These annotations allow users to build queries without manually entering all the required parameters. By selecting an annotation, users can apply its predefined query parameters to their search.
+
+The available annotations, their labels, and their associated query parameters are defined through the UI configuration and may differ between deployments. For more information, refer to the [UI Configuration File documentation](/ui-configuration-file).
+
+In the Beacon data model, **Molecular Attributes** describe properties associated with genomic variants, including gene identifiers, amino acid changes, genomic features, and molecular effects.
+
+Within the Genomic Annotations section, users may also find **Molecular Effects**, such as missense or synonymous variants. Unlike predefined genomic query examples, Molecular Effects are ontology-based Filtering Terms retrieved from the connected Beacon API and presented as additional genomic filtering options.
+
+The interface allows only **one genomic query per search**, but Molecular Effects can be combined with that query or other Filtering Terms to further refine the results.
+
+The Molecular Effects section can be enabled through the `ui.genomicAnnotations.annotationCategories` configuration parameter. The available Molecular Effects are retrieved dynamically from the connected Beacon API.
+
+![Genomic Annotations tab with the Molecular Effects section expanded, displaying available molecular effect filters.](/images/template-ui/genomic-annotations-molecular-effects.png)
+
+<SectionHeading icon="dataset-detailed-table" id="filtering-terms-common-filters-all-filtering-terms">Filtering Terms, Common Filters & All Filtering Terms</SectionHeading>
+
+Users can refine their searches by adding **Filtering Terms**, which are retrieved from the connected Beacon API through its `/filtering_terms` endpoint. The available terms depend on the data and filtering capabilities of each Beacon instance.\
+For more technical information, refer to the [Beacon Filtering Terms documentation](https://docs.genomebeacons.org/filters/).
+
+The interface provides three ways to find and select Filtering Terms:
+
+- **Filtering Terms Search**: Users can simply start typing the name or identifier of the desired filter. Matching Filtering Terms appear in a dropdown, allowing users to select and add them to their query.
+- **Common Filters**: Provides quick access to a selection of Filtering Terms organized into categories defined by the deployer through the UI configuration.
+- **All Filtering Terms**: Displays the Filtering Terms retrieved from the connected Beacon API in a searchable, paginated table. This is particularly useful for users exploring the available filtering options or who are unsure which filter to apply. The table provides additional information, including term identifiers, labels, types, and available scopes, where provided.
+
+Filtering Terms can be ontology-based, alphanumeric, or custom terms, depending on what the connected Beacon supports.
+
+<video
+  src="/images/template-ui/filtering-terms.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of Filtering Terms search, Common Filters, and the All Filtering Terms interface."
+  style={{ maxWidth: "100%" }}
+></video>
+
+<SectionHeading icon="allele-frequency-results" id="alphanumeric-filters">Alphanumeric Filters</SectionHeading>
+
+Unlike ontology-based filters, which can generally be selected directly, **alphanumeric filters** require users to specify a value and an operator. Depending on the selected filter, the available operators may include greater than `(>)`, equal to `(=)`, not equal to `(≠)`, contains, or does not contain.
+
+For example, if **Medical History** is available as a text-based filter, users could select the **contains** operator and enter `cancer` to search for records containing that term in the relevant field.
+
+Once the operator and value are provided, users can add the filter to their query.
+
+<video
+  src="/images/template-ui/alphanumeric-filter.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of how to configure an alphanumeric filter by selecting a comparison operator and specifying a value."
+  style={{ maxWidth: "100%" }}
+></video>
+
+<SectionHeading icon="filtering-term-scopes" id="filtering-term-scopes">Filtering Term Scopes</SectionHeading>
+
+Filtering Terms can be associated with one or more **scopes**, which indicate the type of data to which a filter applies, such as individuals, biosamples, or genomic variations.
+
+When a Filtering Term supports multiple scopes, the interface automatically selects a default based on the currently selected Entry Type, where possible. Users can review and change the scope in the **All Filtering Terms** table.
+
+This allows users to apply the same Filtering Term to different types of data, depending on the scopes supported by the connected Beacon API.
+
+<video
+  src="/images/template-ui/filter-multiple-scopes.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of how to select a filtering term with multiple available scopes and specify the desired scope."
+  style={{ maxWidth: "100%" }}
+></video>
+
+<SectionHeading icon="duplicate-filters" id="duplicate-filters">Duplicate Filters</SectionHeading>
+
+To avoid duplicate conditions, the interface prevents users from adding the same ontology-based Filtering Term more than once with the same **ID and scope**.
+
+For alphanumeric filters, multiple conditions can be applied to the same term when they use different operators or values. However, identical conditions cannot be added twice.
+
+The UI also provides **validation and error messages** to guide users when building queries, for example when a required value is missing, a filter has already been selected, or a genomic query cannot be combined with another genomic query.
+
+![Validation message displayed when attempting to add a filtering term that is already applied to the query.](/images/template-ui/duplicate-filter-error.png)
+
+<SectionHeading icon="combining-query-types" id="combining-and-submitting-queries">Combining query types</SectionHeading>
+
+Users can combine one genomic query with one or more Filtering Terms when supported by the connected Beacon. Multiple Filtering Terms can also be applied without a genomic query.
+
+Filtering conditions follow the Beacon specification's **AND logic**, meaning that results must satisfy all the applied conditions.
+
+The **Query Applied** section displays the selected criteria, allowing users to review their query, remove individual filters, or clear the selected filters before submitting another search. The Entry Type remains selected because it is required for every query.
+
+Once the query is ready, users can submit it by clicking the **Search** button. The interface sends the request to the connected Beacon API and displays the returned results according to the available response granularity.
+
+If users modify the query parameters after submitting a search, the previous results remain visible until a new search is submitted. A **Query modified** indicator informs users that the displayed results correspond to the previously submitted query rather than the current search criteria.
+
+<SectionHeading icon="placeholder" id="example:-building-a-genomic-query">Example: Building a Genomic Query</SectionHeading>
+
+For example, a user interested in genomic variants associated with the `BRAF` gene can:
+
+- Select **Genomic Variants** as the Entry Type.
+- Open the Genomic Query Builder, select Gene ID, and enter `BRAF`.
+- Add the genomic query to the search.
+- Optionally add one or more Filtering Terms to refine the search.
+- Review the selected criteria in **Query Applied**.
+- Click **Search** to submit the query.
+
+The Results Table then displays the response returned by the connected Beacon API. The available information depends on the query, the connected Beacon, and its supported response granularity.
+
+<video
+  src="/images/template-ui/genomic-query-results.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of submitting a genomic query using the BRAF gene identifier and viewing the corresponding results table."
+  style={{ maxWidth: "100%" }}
+></video>

@@ -4,8 +4,11 @@ services:
 
   documentation-ui:
     build:
-      context: ./docu-app
-    command: node /opt/yarn-v1.22.19/bin/yarn.js start
+      context: ./site
+    # yarn from the image's PATH (the old /opt/yarn-v1.22.19 path changes
+    # with each Node image); --host: listen beyond the container itself, so
+    # port 3002 reaches it
+    command: yarn start --host
     container_name: docu-app
     environment:
       - CHOKIDAR_USEPOLLING=true

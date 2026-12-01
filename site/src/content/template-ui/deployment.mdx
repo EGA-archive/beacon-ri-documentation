@@ -1,0 +1,158 @@
+---
+title: Deployment
+section: template-ui
+order: 1
+numbered: true
+resources:
+  - label: Docker
+    href: https://docs.docker.com/engine/install/
+  - label: Docker compose
+    href: https://docs.docker.com/compose/install/
+  - label: Git
+    href: https://git-scm.com/downloads
+  - label: Configuration File
+    href: /ui-configuration-file
+  - label: Parameter Tables
+    href: /ui-parameter-tables
+---
+
+<Checklist title="Prerequisites" id="1.-prerequisites">
+
+You should have:
+
+- [Docker](https://docs.docker.com/engine/install/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
+- [Git](https://git-scm.com/downloads)
+- Code Editor (recommended)\
+  <small>Use a code editor, such as [Visual Studio Code](https://code.visualstudio.com/download), to edit **config.json** and customize the UI.</small>
+
+</Checklist>
+
+<Callout>
+
+**Check software versions before starting**\
+Before proceeding, make sure that Docker, Docker Compose and Git are installed and running with compatible versions. Using outdated or incompatible versions may cause deployment commands to fail or prevent containers from starting correctly.
+
+</Callout>
+
+<Example title="Check the installed versions">
+
+Make sure Docker and Docker Compose are installed on your machine. You can verify this by opening a terminal and running:
+
+```bash
+docker --version
+docker compose version
+```
+
+Both commands should display a version number. Git is required to clone the repository. You can verify it with:
+
+```bash
+git --version
+```
+
+</Example>
+
+<StepsOverview title="Deployment Process">
+<Step title="Clone the Repository" to="#2.-clone-the-repository" />
+<Step title="Configure the Template UI" to="#3.-edit-and-customize" />
+<Step title="Start the Application with Docker" to="#4.-start-the-application-with-docker" />
+<Step title="Verify the Container" to="#5.-verify-the-container" />
+<Step title="Stop or Restart the Application" to="#6.-stop-or-restart-the-application" />
+</StepsOverview>
+
+<Heading level={2} id="2.-clone-the-repository">Clone the Repository</Heading>
+
+Open your terminal and navigate to the folder where you want to store the project (for example, your Desktop on macOS or Linux):
+
+```bash
+cd ~/Desktop
+```
+
+Clone the [Beacon Template UI repository](https://github.com/EGA-archive/beacon-template-ui):
+
+<CodeBlock><code>git clone <a href="https://github.com/EGA-archive/beacon-template-ui.git" target="_blank" rel="noopener noreferrer">https://github.com/EGA-archive/beacon-template-ui.git</a></code></CodeBlock>
+
+Once cloning is complete, enter the project directory:
+
+```bash
+cd beacon-template-ui
+```
+
+Run the remaining Docker commands from this directory.
+
+<Heading level={2} id="3.-edit-and-customize">Configure the Template UI</Heading>
+
+Before starting the application, review the following files and directories:
+
+<Ticks>
+
+- **Runtime configuration:** Edit `client/public/config/config.json` to configure your Beacon instance and UI settings.
+- **Example configuration:** Use `client/config/config.example.json` as a reference when creating or updating your configuration.
+- **Logos:** Place the required local image files in `client/public/assets/logos`. SVG is recommended but not mandatory. You can also use externally hosted image URLs where supported by the configuration.
+
+  Verify that the favicon, main logo, founder logos, About page logos and funding organization logos are accessible where configured.
+
+</Ticks>
+
+The UI loads and validates `config.json` at runtime.
+
+Docker Compose mounts `client/public/config` into the running container, allowing you to update the runtime JSON configuration without rebuilding or restarting the application. Refresh or reopen the application in your browser to load the updated settings.
+
+<Callout>
+
+**Note:** Changes to local logo files or application source code require a Docker rebuild, since these files are included in the built application rather than mounted as runtime configuration.
+
+</Callout>
+
+For a detailed explanation of the available settings, see:
+
+<ExploreLinks>
+
+- [Configuration File](/ui-configuration-file)
+- [Parameter Tables](/ui-parameter-tables)
+
+</ExploreLinks>
+
+<Heading level={2} id="4.-start-the-application-with-docker">Start the Application with Docker</Heading>
+
+From the repository's root directory, run:
+
+```bash
+docker compose up -d --build
+```
+
+Docker Compose will build the UI image and start the container in the background.
+
+<Heading level={2} id="5.-verify-the-container">Verify the Container</Heading>
+
+To confirm the container is running:
+
+```bash
+docker compose ps
+```
+
+The `client` service (container name `template-ui`) should be running.
+
+With the provided Docker Compose configuration, the application is available locally at: [http://localhost:3000](http://localhost:3000). Open this URL to verify that the application loads correctly.
+
+<Heading level={2} id="6.-stop-or-restart-the-application">Stop or Restart the Application</Heading>
+
+To stop the application and remove its container, run:
+
+```bash
+docker compose down
+```
+
+To start it again without explicitly rebuilding the image, run:
+
+```bash
+docker compose up -d
+```
+
+If you modify only `client/public/config/config.json`, you do not need to rebuild or restart the application when using the provided runtime configuration mount. Refresh the browser to load the updated configuration.
+
+If you modify the application source code or local assets, rebuild and restart the UI:
+
+```bash
+docker compose up -d --build
+```

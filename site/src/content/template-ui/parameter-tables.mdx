@@ -1,0 +1,1097 @@
+---
+title: Parameter Tables
+section: template-ui
+order: 4
+resources:
+  - label: BTUI Github
+    href: https://github.com/EGA-archive/beacon-template-ui
+  - label: Walkthrough video
+    href: https://www.youtube.com/watch?v=nXMr_DXtzI8
+---
+
+{/* The design opens with this text, without a heading; the old anchor stays. */}
+<span id="configuration-table-overview" />
+
+The following tables describe the available configuration properties, grouped by the application features they control.\
+Each table includes the property name, its purpose, accepted formatting, and additional validation requirements such as default values, optional properties, and conditional dependencies.\
+Where relevant, screenshots illustrate how the corresponding configuration settings relate to the user interface.
+
+<JumpCards title="Tables" columns={3}>
+  <JumpCard icon="core-beacon" to="#core-beacon-and-configuration-setting">Core Beacon</JumpCard>
+  <JumpCard icon="styling-branding" to="#styling-and-branding-settings">Styling and Branding</JumpCard>
+  <JumpCard icon="navigation-about-contact" to="#navigation-about-and-contact-settings">Navigation, About and Contact</JumpCard>
+  <JumpCard icon="download-settings" to="#download-settings">Download Settings</JumpCard>
+  <JumpCard icon="cookie-banner" to="#cookie-banner-settings">Cookie Banner Settings</JumpCard>
+  <JumpCard icon="login-settings" to="#login-settings">Login Settings</JumpCard>
+  <JumpCard icon="entry-types-filters" to="#entry-types-common-filters-and-genomic-annotations-settings">Entry Types, Common Filters and Genomic Annotations</JumpCard>
+  <JumpCard icon="genomic-query-builder" to="#genomic-query-builder-settings">Genomic Query Builder Settings</JumpCard>
+  <JumpCard icon="oidc-login-setup" to="/ui-oidc-login-setup">OIDC Login Setup</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="core-beacon" id="core-beacon-and-configuration-setting">Core Beacon</SectionHeading>
+
+This section defines the core settings used to connect the Beacon Template UI to a Beacon API and configure genomic query options. These settings specify the deployment type, the API endpoint, supported reference genome assemblies, available variant types, and genomic coordinate conventions.
+
+Some genomic settings are optional and are primarily relevant when genomic queries are supported by the connected Beacon.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`beaconType`</td>
+      <td>Defines whether the deployment connects to a Single Beacon or a Beacon Network.</td>
+      <td>`"singleBeacon"` <ModeLabel mode="single" /><br /><br />or<br /><br />`"networkBeacon"` <ModeLabel mode="network" /></td>
+      <td>Required.<br /><br />The selected type determines which Beacon-specific interface structure is used.<br /><br />For a comparison of both deployment types, see [Single Beacon and Beacon Network: Configuration and UI Differences](/ui-single-beacon-vs-beacon-network#single-beacon-and-beacon-network:-configuration-and-UI-differences).</td>
+    </tr>
+    <tr>
+      <td>`apiUrl`</td>
+      <td>Defines the base URL of the Beacon API endpoint used by the application.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Required.<br /><br />The URL must point to the appropriate Beacon API or Beacon Network endpoint for the selected deployment.<br /><br />Example:<br /><br />`"apiUrl": "https://your-beacon.org/api"`</td>
+    </tr>
+    <tr>
+      <td>`assemblyId`</td>
+      <td>Defines the reference genome assemblies available for genomic queries.</td>
+      <td>Array containing at least one non-empty string.</td>
+      <td>Optional.<br /><br />Defaults to `["GRCh38", "GRCh37"]`.<br /><br />Deployers can customize the array to include assemblies supported by their Beacon implementation.<br /><br />Example:<br /><br />`"assemblyId": ["GRCh38", "GRCh37", "NCBI36"]`<br /><br />Assembly identifiers used by genomic annotation examples must also be included in this array.</td>
+    </tr>
+    <tr>
+      <td>`variantType`</td>
+      <td>Defines the variant types available for selection in the Genomic Query Builder.</td>
+      <td>Array of strings.<br /><br />Each value may contain only letters, numbers, and underscores.</td>
+      <td>Optional.<br /><br />If omitted, the following default values are used:<br /><br />`["SNP", "DEL", "DUP", "INV", "INS", "CNV", "BND"]`<br /><br />Deployers can replace this list with the variant types supported by their Beacon implementation.<br /><br />An empty array `[]` is also valid and can be used when no variant-type options should be available.<br /><br />Unlike earlier configurations, variant types are defined directly as strings rather than objects with separate `jsonName` and `displayName` properties.</td>
+    </tr>
+    <tr>
+      <td>`enableZeroBasedQueryInput`</td>
+      <td>Controls whether genomic query input uses 0-based or 1-based genomic coordinates.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `false`.<br /><br />When `true`, genomic query input uses 0-based coordinates, and the interface displays the "0-based genomic coordinates" label.<br /><br />When `false`, genomic query input uses 1-based coordinates, and no coordinate system label is displayed.</td>
+    </tr>
+  </tbody>
+</table>
+
+![Beacon Template UI deployment type](/images/template-ui/beacon-type.png)
+
+![Available reference genome assemblies](/images/template-ui/assembly-id.png)
+
+![Variant types in the Genomic Query Builder](/images/template-ui/variation-type.png)
+
+<SectionHeading icon="styling-branding" id="styling-and-branding-settings">Styling and Branding</SectionHeading>
+
+This section defines the visual and branding customization options available in the Beacon Template UI. It includes the application title, favicon, color palette, and logos displayed throughout the interface.
+
+These settings allow deployers to adapt the application's appearance to their institutional or project identity without modifying the frontend source code.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.title`</td>
+      <td>Defines the title displayed for the application.</td>
+      <td>String containing between 3 and 100 characters, excluding surrounding whitespace.</td>
+      <td>Required.<br /><br />The value must not be empty.<br /><br />Example:<br /><br />`"title": "EGA Beacon Template UI"`</td>
+    </tr>
+    <tr>
+      <td>`ui.favicon`</td>
+      <td>Defines the favicon used in the browser tab.</td>
+      <td>Relative path or valid HTTP/HTTPS URL.</td>
+      <td>Optional.<br /><br />A local favicon can be stored in `client/public/assets/logos/` and referenced using its path relative to the application's public directory.<br /><br />Example:<br /><br />`"favicon": "/assets/logos/favicon.ico"`<br /><br />An external HTTP or HTTPS URL is also accepted.</td>
+    </tr>
+    <tr>
+      <td>`ui.colors`</td>
+      <td>Contains the color settings used to customize the interface.</td>
+      <td>Object containing the following optional properties:<br /><br />`primary`<br />`darkPrimary`<br />`secondary`</td>
+      <td>Optional.<br /><br />If the object or any individual color property is omitted, the corresponding default value defined in the validation schema is used.<br /><br />All provided colors must use a valid six-digit hexadecimal format.</td>
+    </tr>
+    <tr>
+      <td>`ui.colors.primary`</td>
+      <td>Defines the primary color used by the application's theme.</td>
+      <td>Six-digit hexadecimal color string.<br /><br />Example: `"#3176B1"`</td>
+      <td>Optional.<br /><br />Defaults to `#3176B1`.<br /><br />The value must begin with `#`, followed by exactly six hexadecimal characters (0-9, A-F).<br /><br />Uppercase and lowercase hexadecimal letters are accepted.</td>
+    </tr>
+    <tr>
+      <td>`ui.colors.darkPrimary`</td>
+      <td>Defines the darker primary color available to interface elements requiring stronger visual emphasis.</td>
+      <td>Six-digit hexadecimal color string.<br /><br />Example: `"#173D5D"`</td>
+      <td>Optional.<br /><br />Defaults to `#173D5D`.<br /><br />The value must follow the same hexadecimal formatting rules as `ui.colors.primary`.</td>
+    </tr>
+    <tr>
+      <td>`ui.colors.secondary`</td>
+      <td>Defines the secondary accent color available to the application's theme.</td>
+      <td>Six-digit hexadecimal color string.<br /><br />Example: `"#FFE4D4"`</td>
+      <td>Optional.<br /><br />Defaults to `#FFE4D4`.<br /><br />The value must follow the same hexadecimal formatting rules as `ui.colors.primary`.</td>
+    </tr>
+    <tr>
+      <td>`ui.logos`</td>
+      <td>Contains the configuration for the main application logo and the founder logos.</td>
+      <td>Object containing:<br /><br />`main`<br />`founders`</td>
+      <td>Required.<br /><br />Both properties are optional within the object.<br /><br />An empty object `{}` is valid when no logos are configured.</td>
+    </tr>
+    <tr>
+      <td>`ui.logos.main`</td>
+      <td>Defines the main application logo displayed in the header.</td>
+      <td>Relative path or valid HTTP/HTTPS URL.</td>
+      <td>Optional.<br /><br />Example:<br /><br />`"main": "/assets/logos/main.svg"`<br /><br />SVG is recommended for scalability, although the validation schema does not require a particular image extension.</td>
+    </tr>
+    <tr>
+      <td>`ui.logos.founders`</td>
+      <td>Defines the logos configured for the Founders section on the Home page.</td>
+      <td>Array of founder-logo objects.<br /><br />Each object supports:<br />`src`<br />`url`</td>
+      <td>Optional.<br /><br />A maximum of **6 founder logos** can be configured.<br /><br />An empty array `[]` is valid.<br /><br />Each configured object must include a valid `src` property.</td>
+    </tr>
+    <tr>
+      <td>`ui.logos.founders[].src`</td>
+      <td>Defines the image source for an individual founder logo.</td>
+      <td>Relative path or valid HTTP/HTTPS URL.</td>
+      <td>Required for each founder-logo object.<br /><br />Example:<br /><br />`"src": "/assets/logos/founder1.svg"`</td>
+    </tr>
+    <tr>
+      <td>`ui.logos.founders[].url`</td>
+      <td>Defines an optional external URL associated with the founder logo.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Optional.<br /><br />Example:<br /><br />`"url": "https://elixir-europe.org/"`<br /><br />The property may be omitted when no external destination is required.</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout>
+
+**Note about logos:**
+
+Local logo files can be placed in `client/public/assets/logos/`.
+
+To replace an existing logo without modifying `config.json`, deployers can replace the corresponding image file while retaining the filename and path already referenced in the configuration.
+
+Alternatively, logo fields can reference an external HTTP or HTTPS URL.
+
+Ensure that local files and external URLs are accessible from the deployed application.
+
+</Callout>
+
+![Application title configuration](/images/template-ui/ui-title.png)
+
+![Browser favicon configuration](/images/template-ui/ui-favicon.png)
+
+![Primary theme color](/images/template-ui/ui-colors-primary.png)
+
+![Dark primary theme color](/images/template-ui/ui-colors-dark-primary.png)
+
+<Columns>
+<Column>
+
+![Main and founder logos](/images/template-ui/ui-logos.png)
+
+</Column>
+<Column>
+
+![Secondary theme color](/images/template-ui/ui-colors-secondary.png)
+
+</Column>
+</Columns>
+
+<SectionHeading icon="navigation-about-contact" id="navigation-about-and-contact-settings">Navigation, About and Contact</SectionHeading>
+
+This section defines the configuration options for the navigation bar, About page, and Contact page in the Beacon Template UI.
+
+Deployers can configure external navigation links, customize the information displayed on the About page, and provide a contact email address for users.
+
+These features can be enabled or disabled independently. Some configuration fields become required only when the corresponding feature is enabled.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.showExternalNavBarLink`</td>
+      <td>Controls whether configured external links are displayed in the navigation bar.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `false`.<br /><br />When `true`, the configuration must include between 1 and 2 external navigation links.<br /><br />When `false`, configured links are not displayed but may remain in the configuration file.</td>
+    </tr>
+    <tr>
+      <td>`ui.externalNavBarLink`</td>
+      <td>Defines the external links available in the navigation bar.</td>
+      <td>Array of link objects.<br /><br />Each object must contain:<br />`label`<br />`url`</td>
+      <td>Required when `ui.showExternalNavBarLink` is `true`.<br /><br />When enabled, the array must contain between 1 and 2 link objects.<br /><br />When disabled, the property is optional, and an empty array is allowed. A maximum of 2 links is supported in either case.<br /><br />Example: below the table.</td>
+    </tr>
+    <tr>
+      <td>`ui.externalNavBarLink[].label`</td>
+      <td>Defines the text displayed for an external navigation link.</td>
+      <td>Non-empty string containing a maximum of 30 characters.</td>
+      <td>Required for each configured link object.<br /><br />The label must contain at least one character and cannot consist only of whitespace.<br /><br />Example: `"AF Browser"`</td>
+    </tr>
+    <tr>
+      <td>`ui.externalNavBarLink[].url`</td>
+      <td>Defines the destination of an external navigation link.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Required for each configured link object.<br /><br />Example:<br /><br />`"https://af-beacon.ega-archive.org/"`<br /><br />The URL must include the `http://` or `https://` scheme.</td>
+    </tr>
+    <tr>
+      <td>`ui.showAboutPage`</td>
+      <td>Controls whether the About page is available in the Beacon Template UI.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `false`.<br /><br />When `true`, the `ui.about` object becomes required.<br /><br />When `false`, the About page is disabled, but its configuration may remain in the file.</td>
+    </tr>
+    <tr>
+      <td>`ui.about`</td>
+      <td>Contains the content configured for the About page.</td>
+      <td>Object supporting:<br /><br />`logos`<br />`descriptions`<br />`fundingOrgs`</td>
+      <td>Required when `ui.showAboutPage` is `true`.<br /><br />When the About page is enabled, at least one of the three content properties must be provided.<br /><br />The three properties are individually optional, meaning deployers can configure only the sections they need.<br /><br />When the About page is disabled, this object is optional.</td>
+    </tr>
+    <tr>
+      <td>`ui.about.logos`</td>
+      <td>Defines the logos configured for the About page.</td>
+      <td>Array of relative image paths or valid HTTP/HTTPS URLs.</td>
+      <td>Optional.<br /><br />If provided, the array must contain at least one logo. An empty array is not valid.<br /><br />Each logo can reference a local asset or an external image URL.<br /><br />Example: below the table.</td>
+    </tr>
+    <tr>
+      <td>`ui.about.descriptions`</td>
+      <td>Defines the textual content configured for the About page.</td>
+      <td>Array containing at least one non-empty string.</td>
+      <td>Optional.<br /><br />If provided, the array must contain at least one description.<br /><br />Each description must be a non-empty string.<br /><br />Example: below the table.<br /><br />The current example configuration includes HTML formatting within description strings. The validation schema checks the string values but does not validate the HTML markup.</td>
+    </tr>
+    <tr>
+      <td>`ui.about.fundingOrgs`</td>
+      <td>Defines the funding organization sections configured for the About page.</td>
+      <td>Array of funding-organization objects.<br /><br />Each object must contain:<br />`title`<br />`logos`</td>
+      <td>Optional.<br /><br />If provided, the array must contain at least one funding-organization object.<br /><br />Each object must include a non-empty title and an array containing at least one logo.<br /><br />Example: below the table.</td>
+    </tr>
+    <tr>
+      <td>`ui.about.fundingOrgs[].title`</td>
+      <td>Defines the heading associated with a funding organization section.</td>
+      <td>Non-empty string.</td>
+      <td>Required for each funding-organization object.<br /><br />Example:<br /><br />`"Funding Organizations"`</td>
+    </tr>
+    <tr>
+      <td>`ui.about.fundingOrgs[].logos`</td>
+      <td>Defines the logos associated with a funding organization section.</td>
+      <td>Array of relative image paths or valid HTTP/HTTPS URLs.</td>
+      <td>Required for each funding-organization object.<br /><br />The array must contain at least one logo.<br /><br />Every logo must be provided as a relative path or a valid HTTP/HTTPS URL.</td>
+    </tr>
+    <tr>
+      <td>`ui.showContactPage`</td>
+      <td>Controls whether the Contact page is available in the Beacon Template UI.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `false`.<br /><br />When `true`, a valid `ui.contactEmail` must be provided.<br /><br />When `false`, the Contact page is disabled, but the contact email may remain configured.</td>
+    </tr>
+    <tr>
+      <td>`ui.contactEmail`</td>
+      <td>Defines the recipient email address configured for the Contact form.</td>
+      <td>Valid email address.</td>
+      <td>Required when `ui.showContactPage` is `true`.<br /><br />Optional when the Contact page is disabled.<br /><br />Example:<br /><br />`"contactEmail": "contact@example.org"`</td>
+    </tr>
+  </tbody>
+</table>
+
+<Example title="Example: ui.externalNavBarLink" open>
+
+```json
+"externalNavBarLink": [
+  {
+    "label": "AF Browser",
+    "url": "https://af-beacon.ega-archive.org/"
+  }
+]
+```
+
+</Example>
+
+<Example title="Example: ui.about.logos">
+
+```json
+"logos": [
+  "/assets/logos/about1.svg",
+  "/assets/logos/about2.svg"
+]
+```
+
+</Example>
+
+<Example title="Example: ui.about.descriptions">
+
+```json
+"descriptions": [
+  "Information about the Beacon implementation.",
+  "Additional information about the project."
+]
+```
+
+</Example>
+
+<Example title="Example: ui.about.fundingOrgs">
+
+```json
+"fundingOrgs": [
+  {
+    "title": "Funding Organizations",
+    "logos": [
+      "/assets/logos/organization1.svg"
+    ]
+  }
+]
+```
+
+</Example>
+
+![Beacon Template UI navigation bar and About page configuration](/images/template-ui/ui-nav-about.png)
+
+<SectionHeading icon="download-settings" id="download-settings">Download Settings</SectionHeading>
+
+This section defines the configuration options for download functionality in the Beacon Template UI.
+
+Deployers can enable or disable downloads and configure the maximum number of records that users are permitted to download in a single operation.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.download`</td>
+      <td>Contains the configuration options for download functionality.</td>
+      <td>Object supporting:<br /><br />`enabled`<br />`maxRecordsDownloadableLimit`</td>
+      <td>Optional.<br /><br />If omitted, the default download configuration is used.<br /><br />Both properties are optional within the object and have their own default values.<br /><br />Example: below the table.</td>
+    </tr>
+    <tr>
+      <td>`ui.download.enabled`</td>
+      <td>Controls whether download functionality is enabled in the Beacon Template UI.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `true`.<br /><br />Set to `true` to enable download functionality, or `false` to disable it.<br /><br />Only Boolean values are accepted. Strings such as `"true"` and `"false"` are not valid.</td>
+    </tr>
+    <tr>
+      <td>`ui.download.maxRecordsDownloadableLimit`</td>
+      <td>Defines the maximum number of records permitted in a single download operation.</td>
+      <td>Positive integer greater than or equal to 1.</td>
+      <td>Optional.<br /><br />Defaults to `10000`.<br /><br />The value must be a whole number. Decimal values, zero, and negative numbers are not accepted.<br /><br />Example:<br /><br />`"maxRecordsDownloadableLimit": 5000`<br /><br />The validation schema does not define a fixed upper limit.</td>
+    </tr>
+  </tbody>
+</table>
+
+<Example title="Example: ui.download" open>
+
+```json
+"download": {
+  "enabled": true,
+  "maxRecordsDownloadableLimit": 10000
+}
+```
+
+</Example>
+
+<SectionHeading icon="cookie-banner" id="cookie-banner-settings">Cookie Banner Settings</SectionHeading>
+
+This section defines the configuration options for the cookie banner in the Beacon Template UI.
+
+Deployers can enable or disable the banner, customize its message and acknowledgement button, and provide links to relevant documents such as privacy notices and terms of use.
+
+The cookie configuration is optional. If it is omitted, the validation schema provides the default settings.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.cookies`</td>
+      <td>Contains the configuration options for the cookie banner.</td>
+      <td>Object supporting:<br /><br />`enabled`<br />`message`<br />`buttonText`<br />`links`</td>
+      <td>Optional.<br /><br />If omitted, the default cookie configuration is used.<br /><br />The banner is enabled by default, and default values are provided for its message, button text, and links.</td>
+    </tr>
+    <tr>
+      <td>`ui.cookies.enabled`</td>
+      <td>Controls whether the cookie banner is enabled.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `true`.<br /><br />Set to `true` to enable the cookie banner, or `false` to disable it.<br /><br />Only Boolean values are accepted.</td>
+    </tr>
+    <tr>
+      <td>`ui.cookies.message`</td>
+      <td>Defines the text displayed in the cookie banner.</td>
+      <td>Non-empty string.</td>
+      <td>When `ui.cookies.enabled` is `true`, a message is required, but the schema supplies a default if the property is omitted.<br /><br />When the banner is disabled, this property is optional.<br /><br />Default message:<br /><br />`"This website uses cookies and limited processing of personal data in order to function."`<br /><br />Deployers can replace the default text with a custom message appropriate for their deployment.<br /><br />An explicitly provided value must not be empty or consist only of whitespace.</td>
+    </tr>
+    <tr>
+      <td>`ui.cookies.buttonText`</td>
+      <td>Defines the text displayed on the cookie banner's acknowledgement button.</td>
+      <td>Non-empty string.</td>
+      <td>When `ui.cookies.enabled` is `true`, this property uses a default if omitted.<br /><br />When the banner is disabled, the property is optional.<br /><br />Defaults to `"I understand"`.<br /><br />Example:<br /><br />`"buttonText": "Accept and continue"`</td>
+    </tr>
+    <tr>
+      <td>`ui.cookies.links`</td>
+      <td>Defines the links configured for the cookie banner.</td>
+      <td>Array of link objects.<br /><br />Each object must contain:<br />`label`<br />`url`</td>
+      <td>Optional.<br /><br />Defaults to an empty array `[]`.<br /><br />The schema does not impose a minimum or maximum number of links.<br /><br />Every configured link must contain both a non-empty label and a valid HTTP or HTTPS URL.<br /><br />Example: below the table.</td>
+    </tr>
+    <tr>
+      <td>`ui.cookies.links[].label`</td>
+      <td>Defines the text associated with an individual cookie banner link.</td>
+      <td>Non-empty string.</td>
+      <td>Required for each configured link object.<br /><br />The label cannot be empty or contain only whitespace.<br /><br />Example:<br /><br />`"Privacy Notice"`</td>
+    </tr>
+    <tr>
+      <td>`ui.cookies.links[].url`</td>
+      <td>Defines the destination URL associated with an individual cookie banner link.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Required for each configured link object.<br /><br />The URL must include either the `http://` or `https://` scheme.<br /><br />Example:<br /><br />`"https://example.org/privacy"`</td>
+    </tr>
+  </tbody>
+</table>
+
+<Example title="Example: ui.cookies.links" open>
+
+```json
+"links": [
+  {
+    "label": "Privacy Notice",
+    "url": "https://example.org/privacy"
+  },
+  {
+    "label": "Terms of Use",
+    "url": "https://example.org/terms"
+  }
+]
+```
+
+</Example>
+
+<Callout>
+
+**Note on Cookie Banner Customization:**
+
+Deployers can customize the cookie banner message, acknowledgement button text, and associated links through `ui.cookies`.
+
+If links are configured, every link must include a non-empty `label` and a valid `url`.
+
+The validation schema checks the structure and formatting of these values but does not verify that external URLs are accessible or that the linked documents are up to date.
+
+It is recommended to review the configured URLs and message content before deploying the application.
+
+</Callout>
+
+![Cookie banner in the Beacon Template UI](/images/template-ui/ui-cookies-banner.png)
+
+<SectionHeading icon="login-settings" id="login-settings">Login Settings</SectionHeading>
+
+This section defines the authentication settings available in the Beacon Template UI. Deployers can enable or disable login and configure authentication through an OpenID Connect (OIDC) provider.
+
+Login is disabled by default. When enabled, the application requires a valid OIDC configuration, including a client identifier, provider authority URL, and redirect URI.
+
+Additional OIDC settings are optional and allow deployers to customize authentication behavior according to their identity provider and deployment requirements.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.showLogin`</td>
+      <td>Controls whether OIDC-based login functionality is enabled in the Beacon Template UI.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `false`.<br /><br />When `true`, a valid `ui.auth.oidc` configuration is required.<br /><br />When `false`, the authentication configuration is optional and may remain in the configuration file.<br /><br />Only Boolean values are accepted.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth`</td>
+      <td>Contains the authentication configuration for the application.</td>
+      <td>Object containing:<br /><br />`oidc`</td>
+      <td>Required when `ui.showLogin` is `true`.<br /><br />Optional when login is disabled.<br /><br />Authentication settings are configured directly in `config.json` under this object.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc`</td>
+      <td>Contains the settings used to configure the OpenID Connect authentication client.</td>
+      <td>Object containing OIDC configuration properties.</td>
+      <td>Required when `ui.showLogin` is `true`.<br /><br />When login is enabled, the following properties must be provided:<br /><br />`clientId`<br />`authority`<br />`redirectUri`<br /><br />The remaining OIDC settings are optional.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.clientId`</td>
+      <td>Defines the client identifier assigned to the application by the OIDC provider.</td>
+      <td>Non-empty string.</td>
+      <td>Required when `ui.showLogin` is `true`.<br /><br />The value must match the client identifier registered with the identity provider.<br /><br />Example:<br /><br />`"clientId": "your-registered-client-id"`<br /><br />A Client ID identifies an application and is not the same as a Client Secret.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.authority`</td>
+      <td>Defines the authority URL of the OIDC identity provider.</td>
+      <td>Valid HTTPS URL.</td>
+      <td>Required when `ui.showLogin` is `true`.<br /><br />The URL must use HTTPS.<br /><br />Example:<br /><br />`"authority": "https://login.aai.lifescience-ri.eu/oidc"`<br /><br />Deployers can use Life Science Login or another compatible OIDC provider.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.redirectUri`</td>
+      <td>Defines the URL to which the identity provider redirects the browser after authentication.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Required when `ui.showLogin` is `true`.<br /><br />The URL must match a redirect URI registered with the identity provider.<br /><br />HTTP is accepted by the schema for local development. HTTPS should be used in production.<br /><br />Example:<br /><br />`"redirectUri": "http://localhost:3000"`</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.autoSignIn`</td>
+      <td>Controls the automatic sign-in setting passed to the OIDC authentication provider.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />The validation schema does not assign a default. However, the application defaults this setting to `false` when it is omitted.<br /><br />Set to `true` to enable the OIDC provider's automatic sign-in behavior.<br /><br />Independently of this setting, visiting the `/login` page automatically starts the authentication process when the user is not already authenticated.<br /><br />Example:<br /><br />`"autoSignIn": false`</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.scope`</td>
+      <td>Defines the OIDC scopes requested during authentication.</td>
+      <td>Non-empty string containing space-separated scope identifiers.</td>
+      <td>Optional.<br /><br />If omitted, the following default is used:<br /><br />`"openid profile email ga4gh_passport_v1 offline_access"`<br /><br />Deployers can customize the requested scopes according to those supported by their identity provider.<br /><br />The schema validates the value as a non-empty string but does not verify individual scope names.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.automaticSilentRenew`</td>
+      <td>Controls whether the authentication client attempts to renew tokens automatically.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />When `true`, automatic token renewal is enabled through the authentication client.<br /><br />Successful renewal depends on the authentication provider and the supported renewal mechanism.<br /><br />The schema does not assign a default value.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.silentRedirectUri`</td>
+      <td>Defines an optional callback URL used for silent authentication renewal.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Optional.<br /><br />This property can be configured when the selected OIDC integration requires a dedicated silent renewal callback.<br /><br />The URL should be registered with the provider when required by its configuration.<br /><br />No default is defined by the schema.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.postLogoutRedirectUri`</td>
+      <td>Defines the URL to which users may be redirected after signing out.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Optional.<br /><br />The redirect destination should be compatible with the logout configuration of the identity provider.<br /><br />Example:<br /><br />`"postLogoutRedirectUri": "https://your-beacon.org/"`<br /><br />No default is defined by the schema.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.loadUserInfo`</td>
+      <td>Controls whether the authentication client requests additional identity information from the provider's UserInfo endpoint.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Availability of additional user information depends on the identity provider, its supported claims, and the requested scopes.<br /><br />No default is defined by the schema.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.autoSignOut`</td>
+      <td>Controls whether the authentication client automatically redirects users to the identity provider when silent renewal fails.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />The schema accepts either Boolean value but does not assign a default.<br /><br />The resulting behavior depends on the authentication library and provider.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.popupRedirectUri`</td>
+      <td>Defines an optional callback URL for authentication initiated through a popup window.</td>
+      <td>Valid HTTP or HTTPS URL.</td>
+      <td>Optional.<br /><br />This setting is relevant when popup-based authentication is used.<br /><br />No default is defined by the schema.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.popupWindowTarget`</td>
+      <td>Defines the window target used for popup-based authentication.</td>
+      <td>Non-empty string.</td>
+      <td>Optional.<br /><br />The schema requires a non-empty string when this property is provided, without restricting it to a fixed list of values.<br /><br />No default is defined by the schema.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.extraQueryParams`</td>
+      <td>Defines additional query parameters supplied to the OIDC authorization endpoint.</td>
+      <td>Object containing string keys and string values.</td>
+      <td>Optional.<br /><br />Property names must be non-empty strings. Every value must be a string.<br /><br />The supported parameter names and their effects depend on the selected identity provider.<br /><br />No default is defined by the schema.</td>
+    </tr>
+    <tr>
+      <td>`ui.auth.oidc.metadata`</td>
+      <td>Allows additional OIDC provider metadata to be supplied through the configuration.</td>
+      <td>Object.</td>
+      <td>Optional.<br /><br />The schema allows additional properties inside this object without validating their individual structure.<br /><br />Deployers should ensure that any supplied metadata is compatible with the selected OIDC provider and authentication library.<br /><br />No default is defined by the schema.</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout>
+
+**Note on OIDC Configuration:**
+
+The Beacon Template UI uses OIDC configuration properties under `ui.auth.oidc`.
+
+When login is enabled, deployers must provide a registered Client ID, an HTTPS authority URL, and an HTTP or HTTPS redirect URI.
+
+The OIDC client configuration does not define a Client Secret property. Client Secrets must not be exposed through publicly accessible frontend configuration or browser code.
+
+The validation schema checks configuration formats and required fields. It does not verify that credentials are registered with the provider, that callback URLs are authorized, or that the provider supports every configured option.
+
+</Callout>
+
+<Example title="Example OIDC Configuration" open>
+
+The following example shows the minimum required authentication properties when login is enabled, along with an optional setting for automatic sign-in.
+
+```json
+"showLogin": true,
+"auth": {
+  "oidc": {
+    "clientId": "your-registered-client-id",
+    "authority": "https://login.aai.lifescience-ri.eu/oidc",
+    "redirectUri": "http://localhost:3000",
+    "autoSignIn": false
+  }
+}
+```
+
+The example represents the contents of the `ui` object in `config.json`. For production deployments, use the appropriate registered redirect URI, normally with HTTPS.
+
+</Example>
+
+![Login functionality in the Beacon Template UI](/images/template-ui/ui-login.png)
+
+<SectionHeading icon="entry-types-filters" id="entry-types-common-filters-and-genomic-annotations-settings">Entry Types, Common Filters and Genomic Annotations</SectionHeading>
+
+This section describes how deployers can configure the preferred order of Beacon entry types and customize the Common Filters and Genomic Annotations sections in the Beacon Template UI.
+
+Entry type identifiers must be compatible with the connected Beacon. Common Filters allow deployers to organize predefined filtering terms into categories, while Genomic Annotations allow configurable genomic query examples to be grouped into categories.
+
+The validation schema defines the accepted formats, maximum numbers of configurable entries, and relationships between these settings.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.entryTypesOrder`</td>
+      <td>Defines the preferred display order of Beacon entry types in the user interface.</td>
+      <td>Array of unique, non-empty strings.</td>
+      <td>Optional.<br /><br />If omitted, the following preferred order is used:<br /><br />`["g_variants", "individuals", "biosamples", "analyses", "cohorts", "datasets", "runs"]`<br /><br />Deployers can customize the list using entry type identifiers supported by their Beacon implementation.<br /><br />The schema does not impose a fixed list of identifiers or a maximum number of entries. Duplicate values are not allowed, but an empty array is accepted.<br /><br />Entry type identifiers are defined by the backend. The schema does not verify them against the Beacon's `/map` response.<br /><br />When a recognized genomic variation entry type, such as `"g_variants"`, is configured, `ui.genomicQueries` becomes required, with at least one genomic query type enabled.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters`</td>
+      <td>Configures the predefined filtering terms and their categories in the Common Filters section.</td>
+      <td>Object containing:<br /><br />`filterCategories`<br />`filterLabels`</td>
+      <td>Optional.<br /><br />When this object is provided, both properties are required.<br /><br />At least one actual filtering term must be configured across all categories.<br /><br />Filtering term identifiers, types, and scopes should be compatible with the connected Beacon.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterCategories`</td>
+      <td>Defines the names and preferred order of categories containing predefined filtering terms.</td>
+      <td>Array containing 1 to 3 unique, non-empty strings.<br /><br />Each category name may contain a maximum of 20 characters.</td>
+      <td>Required when `ui.commonFilters` is configured.<br /><br />A maximum of **3 categories** is supported.<br /><br />Example:<br /><br />`["Demographics", "Metabolic Diseases", "Mental Diseases"]`<br /><br />Category names are customizable, but they must be unique. Every key in `filterLabels` must match a name declared in this array.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterLabels`</td>
+      <td>Associates each configured filter category with its predefined filtering terms.</td>
+      <td>Object mapping category names to arrays of filter objects.<br /><br />Each filter object contains:<br />`id`<br />`type`<br />`key`<br />`label`<br />`scopes` (optional)</td>
+      <td>Required when `ui.commonFilters` is configured.<br /><br />A maximum of **6 filters per category** is supported.<br /><br />Every category key must also appear in `filterCategories`. Not every declared category needs its own entry in `filterLabels`.<br /><br />An individual category may contain an empty array, but at least one category must contain a filtering term.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterLabels[category][].id`</td>
+      <td>Defines the identifier of a configured filtering term.</td>
+      <td>Non-empty string.</td>
+      <td>Required for every filter object.<br /><br />The identifier should correspond to a filtering term supported by the connected Beacon.<br /><br />Example:<br /><br />`"NCIT:C16576"`</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterLabels[category][].type`</td>
+      <td>Defines the type of filtering term.</td>
+      <td>One of:<br /><br />`"ontology"`<br />`"alphanumeric"`<br />`"ontologyTerm"`<br />`"customTerm"`<br />`"custom"`</td>
+      <td>Required for every filter object.<br /><br />Only the five listed values are accepted by the schema.<br /><br />The configured value should match the filtering term type supported by the connected Beacon.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterLabels[category][].key`</td>
+      <td>Defines the key used to identify a filtering term in the UI configuration.</td>
+      <td>Non-empty string, maximum 100 characters.</td>
+      <td>Required for every filter object.<br /><br />Example:<br /><br />`"female"`<br /><br />The value cannot be empty or contain only whitespace.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterLabels[category][].label`</td>
+      <td>Defines the user-friendly label associated with a predefined filtering term.</td>
+      <td>Non-empty string, maximum 100 characters.</td>
+      <td>Required for every filter object.<br /><br />Example:<br /><br />`"female"`<br /><br />The label may differ from the technical `id`, but it must be explicitly provided.</td>
+    </tr>
+    <tr>
+      <td>`ui.commonFilters.filterLabels[category][].scopes`</td>
+      <td>Defines the scopes associated with a filtering term.</td>
+      <td>Array of non-empty strings.</td>
+      <td>Optional.<br /><br />An empty array is accepted.<br /><br />Example:<br /><br />`["individual", "cohort", "individuals"]`<br /><br />When provided, scope values should correspond to those supported by the connected Beacon. The schema does not validate the values against the Beacon API.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicAnnotations`</td>
+      <td>Configures the categories and genomic query examples available in the Genomic Annotations section.</td>
+      <td>Object containing:<br /><br />`annotationCategories`<br />`annotationLabels`</td>
+      <td>Optional.<br /><br />When this object is provided, `annotationCategories` is required.<br /><br />The `annotationLabels` property contains deployer-defined genomic query examples.<br /><br />The special `"Molecular Effects"` category is populated through application/backend logic rather than manually configured examples.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicAnnotations.annotationCategories`</td>
+      <td>Defines the names and preferred order of genomic annotation categories.</td>
+      <td>Array containing 1 to 4 unique, non-empty strings.<br /><br />Each category name may contain a maximum of 50 characters.</td>
+      <td>Required when `ui.genomicAnnotations` is configured.<br /><br />A maximum of **3 user-configurable categories** is supported, plus the optional `"Molecular Effects"` category.<br /><br />Example:<br /><br />`["SNP Examples", "Genomic Variant Examples", "Protein Examples", "Molecular Effects"]`<br /><br />Category names are customizable, except that `"Molecular Effects"` has special behavior.<br /><br />Every user-configurable category must have a corresponding entry in `annotationLabels`.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicAnnotations.annotationLabels`</td>
+      <td>Defines the genomic query examples associated with each user-configurable annotation category.</td>
+      <td>Object mapping category names to arrays of genomic annotation examples.</td>
+      <td>Optional as a schema property, but required in practice when user-configurable categories are declared.<br /><br />Each user-configurable category must contain between **1 and 6 examples**.<br /><br />Every category key must appear in `annotationCategories`.<br /><br />The reserved category `"Molecular Effects"` must not be included as a key in this object.<br /><br />Duplicate examples within the same category are not allowed when they have the same query type and equivalent serialized query parameters.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicAnnotations.annotationLabels[category][].label`</td>
+      <td>Defines an optional custom display label for an individual genomic annotation example.</td>
+      <td>Non-empty string.</td>
+      <td>Optional.<br /><br />When provided, the custom label can be used to identify the example in the interface.<br /><br />The configuration design also supports examples without a custom label, allowing the application to derive a label from the query parameters.<br /><br />Example:<br /><br />`"BRCA1 example"`</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicAnnotations.annotationLabels[category][].queryType`</td>
+      <td>Identifies the genomic query type used by an individual annotation example.</td>
+      <td>One of:<br /><br />`"Gene ID"`<br />`"Sequence Query"`<br />`"Range Query"`<br />`"Bracket Query"`<br />`"Genomic Allele Query (HGVS)"`</td>
+      <td>Required for every annotation example.<br /><br />The selected query type must also be enabled in `ui.genomicQueries.genomicQueryTypes`.<br /><br />Each supported query type has its own required `queryParams` structure.<br /><br />The query type labels must match the supported values exactly.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicAnnotations.annotationLabels[category][].queryParams`</td>
+      <td>Contains the parameters used to construct a genomic annotation query example.</td>
+      <td>Object with fields determined by the selected `queryType`.</td>
+      <td>Required for every annotation example.<br /><br />The supported structures are:<br /><br />**Gene ID:** requires `geneId`. Optional amino-acid change information consists of `refAa`, `aaPosition`, and `altAa`, which must be provided together. The amino-acid position must be a positive integer or a string of digits representing a positive integer.<br /><br />**Sequence Query:** requires `assemblyId`, `referenceName`, `start` (an array containing one non-negative integer), `referenceBases`, and `alternateBases`.<br /><br />**Range Query:** requires `assemblyId`, `referenceName`, `start` (one non-negative integer), and `end` (one positive integer). The start coordinate cannot exceed the end coordinate.<br /><br />**Bracket Query:** requires `assemblyId`, `referenceName`, `start` (two non-negative integers), and `end` (two positive integers). Each pair must be ordered from minimum to maximum.<br /><br />**Genomic Allele Query (HGVS):** requires `genomicAlleleShortForm` as a non-empty string.</td>
+    </tr>
+  </tbody>
+</table>
+
+**Molecular Effects**
+
+Molecular effects describe the **functional consequences of genomic variations** at the molecular level, such as missense, synonymous, frameshift or splice-site variants. In the Beacon v2 data model, these annotations are represented by the `molecularEffects` property within `molecularAttributes`.\
+The Molecular Effects category allows users to search for genomic variants based on these annotations, which are applied as **ontology filters**.
+
+Unlike other Genomic Annotations categories, which contain predefined genomic query examples configured by the deployer, Molecular Effects is **populated dynamically** using the filtering terms retrieved from the `/filtering_terms` endpoint of the connected Beacon API.\
+The Beacon Template UI maintains an **internal list of supported molecular effect identifiers** and prioritizes predefined molecular effects when they are available from the backend. If fewer than two predefined effects are available, the application selects additional supported effects, when available.\
+If no supported molecular effects are returned by the API, **the category is automatically hidden**.
+
+**Enabling Molecular Effects**
+
+To enable this category, **include** `"Molecular Effects"` in `ui.genomicAnnotations.annotationCategories` in the `config.json` file.\
+As this is a **reserved category** handled internally by the application, its name must not be modified and no corresponding entry should be defined in `annotationLabels`.
+
+```json
+"genomicAnnotations": {
+  "annotationCategories": ["Molecular Effects"]
+}
+```
+
+**Disabling Molecular Effects**
+
+To disable the category, remove `"Molecular Effects"` from the `annotationCategories` array. If no other genomic annotation categories are configured, the entire `genomicAnnotations` object can be omitted.
+
+<Callout>
+
+**Note on Genomic Annotation Validation:**
+
+Genomic annotation examples must be compatible with the genomic query configuration.
+
+The following relationships are checked by the validation schema:
+
+- `ui.genomicQueries` is required whenever deployer-defined genomic annotation examples are configured.
+- Each example's `queryType` must be enabled in `ui.genomicQueries.genomicQueryTypes`.
+- Configured `assemblyId` values must exist in the top-level `assemblyId` array.
+- Configured `referenceName` values must match an entry in `ui.genomicQueries.chromosomeLibrary`. This comparison ignores case and an optional `chr` prefix.
+- Amino-acid change examples require `ui.genomicQueries.queryByAminoacidChange` to be enabled. The reference and alternate amino-acid values must exist in `ui.genomicQueries.aminoAcidNotation`.
+- Sequence query bases must use uppercase IUPAC nucleotide codes, excluding U. A standalone period or hyphen is also accepted.
+
+The schema validates the configuration structure and the relationships above. It does not guarantee that a particular query will return results from the connected Beacon.
+
+</Callout>
+
+<Example title="Example: Common Filters Configuration" open>
+
+The following example defines one category containing an ontology filtering term.
+
+```json
+"commonFilters": {
+  "filterCategories": ["Demographics"],
+  "filterLabels": {
+    "Demographics": [
+      {
+        "key": "female",
+        "id": "NCIT:C16576",
+        "label": "female",
+        "type": "ontology",
+        "scopes": ["individuals"]
+      }
+    ]
+  }
+}
+```
+
+</Example>
+
+<Example title="Example: Genomic Annotations Configuration">
+
+The following example defines a custom genomic annotation category and includes the special `"Molecular Effects"` category.
+
+```json
+"genomicAnnotations": {
+  "annotationCategories": [
+    "Genomic Variant Examples",
+    "Molecular Effects"
+  ],
+  "annotationLabels": {
+    "Genomic Variant Examples": [
+      {
+        "queryType": "Gene ID",
+        "queryParams": {
+          "geneId": "BRCA1"
+        }
+      }
+    ]
+  }
+}
+```
+
+</Example>
+
+These examples represent the relevant properties inside the `ui` object in `config.json`. The Genomic Annotations example also requires a compatible `ui.genomicQueries` configuration with the Gene ID query type enabled.
+
+![Beacon Template UI entry type ordering](/images/template-ui/ui-entry-types-order.png)
+
+<Columns>
+<Column>
+
+![Common Filters categories and filtering terms](/images/template-ui/ui-common-filters.png)
+
+</Column>
+<Column>
+
+![Genomic Annotations categories and examples](/images/template-ui/ui-genomic-categories.png)
+
+</Column>
+</Columns>
+
+<SectionHeading icon="genomic-query-builder" id="genomic-query-builder-settings">Genomic Query Builder Settings</SectionHeading>
+
+This section describes the configuration options for genomic queries in the Beacon Template UI, including the Genomic Query Builder, genomic search input, and genomic annotation examples.
+
+Deployers can configure which genomic query types are available, define supported chromosome identifiers, enable or disable amino-acid change queries, and customize the accepted amino-acid notation values.
+
+These settings are defined directly under `ui.genomicQueries` in `config.json`. They should be configured according to the genomic query capabilities supported by the connected Beacon.
+
+<table>
+  <thead>
+    <tr>
+      <th>Config Field</th>
+      <th>Description</th>
+      <th>Valid Formatting</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`ui.genomicQueries`</td>
+      <td>Contains the configuration settings shared across genomic-query features in the Beacon Template UI.</td>
+      <td>Object supporting:<br /><br />`chromosomeLibrary`<br />`queryByAminoacidChange`<br />`aminoAcidNotation`<br />`genomicQueryTypes`<br />`searchInputExample`</td>
+      <td>Conditionally required.<br /><br />This object is required when `ui.entryTypesOrder` contains a recognized genomic variation entry type, including `"g_variants"`, `"genomicVariations"`, or `"genomicVariation"`.<br /><br />It is also required when configurable genomic annotation examples are provided under `ui.genomicAnnotations.annotationLabels`.<br /><br />When the object is configured, `chromosomeLibrary` and `genomicQueryTypes` are required.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.chromosomeLibrary`</td>
+      <td>Defines the supported chromosome or reference-name identifiers used by genomic-query features.</td>
+      <td>Array containing at least one unique, non-empty string.</td>
+      <td>Required whenever `ui.genomicQueries` is configured.<br /><br />The array must contain at least one value. Duplicate values are not accepted.<br /><br />Example: below the table.<br /><br />The complete list can be customized according to the connected Beacon implementation.<br /><br />Reference names used in genomic annotation examples and the genomic search input example must match a value in this library.<br /><br />For this cross-field validation, comparison is case-insensitive and an optional `chr` prefix is ignored.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.queryByAminoacidChange`</td>
+      <td>Controls whether amino-acid change query inputs are enabled.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional.<br /><br />Defaults to `true`.<br /><br />This setting is shared by the Genomic Query Builder and genomic annotation examples.<br /><br />When `false`, genomic annotation examples cannot include amino-acid change parameters such as `refAa` and `altAa`.<br /><br />When `true`, the supported amino-acid values are determined by `ui.genomicQueries.aminoAcidNotation`.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.aminoAcidNotation`</td>
+      <td>Defines the amino-acid notation values supported by the Genomic Query Builder and genomic annotation examples.</td>
+      <td>Array of unique, non-empty strings.</td>
+      <td>Optional.<br /><br />When amino-acid change queries are enabled and this property is omitted, the schema provides a default list.<br /><br />The default includes standard one-letter and three-letter amino-acid codes, as well as `"Ter"` and `"*"` for stop codons.<br /><br />Example of a customized list: below the table.<br /><br />Deployers can customize the list according to the amino-acid annotations supported by their data. The schema also permits custom notation values.<br /><br />If provided, the array must contain at least one value and must not contain duplicates.<br /><br />When `queryByAminoacidChange` is `false`, this property is optional and no default notation list is applied by this conditional schema rule.<br /><br />Amino-acid values used in configured annotation examples must be present in this array.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryTypes`</td>
+      <td>Defines which genomic query types are enabled in the Beacon Template UI.</td>
+      <td>Object containing Boolean properties:<br /><br />`sequenceQuery`<br />`geneId`<br />`rangeQuery`<br />`bracketQuery`<br />`hgvsQuery`</td>
+      <td>Required whenever `ui.genomicQueries` is configured.<br /><br />All five properties are optional within the object and individually default to `true`.<br /><br />Example: below the table.<br /><br />When a recognized genomic variation entry type is configured in `ui.entryTypesOrder`, at least one query type must be enabled.<br /><br />Genomic annotation examples may only use query types enabled in this object.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryTypes.sequenceQuery`</td>
+      <td>Controls the availability of Sequence Query functionality.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional. Defaults to `true`.<br /><br />This setting also determines whether configured annotation examples of type `"Sequence Query"` are permitted.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryTypes.geneId`</td>
+      <td>Controls the availability of Gene ID query functionality.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional. Defaults to `true`.<br /><br />This setting also determines whether configured annotation examples of type `"Gene ID"` are permitted.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryTypes.rangeQuery`</td>
+      <td>Controls the availability of Range Query functionality.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional. Defaults to `true`.<br /><br />This setting also determines whether configured annotation examples of type `"Range Query"` are permitted.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryTypes.bracketQuery`</td>
+      <td>Controls the availability of Bracket Query functionality.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional. Defaults to `true`.<br /><br />This setting also determines whether configured annotation examples of type `"Bracket Query"` are permitted.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryTypes.hgvsQuery`</td>
+      <td>Controls the availability of genomic allele queries using HGVS notation.</td>
+      <td>Boolean:<br />`true` or `false`</td>
+      <td>Optional. Defaults to `true`.<br /><br />This setting also determines whether configured annotation examples of type `"Genomic Allele Query (HGVS)"` are permitted.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.searchInputExample`</td>
+      <td>Defines an example genomic variant for the genomic search input.</td>
+      <td>Object containing:<br /><br />`referenceName`<br />`position`<br />`referenceBases`<br />`alternateBases`</td>
+      <td>Optional.<br /><br />When provided, all four properties are required. Partial example objects are not accepted.<br /><br />Example: below the table.<br /><br />The example must use a reference name configured in `chromosomeLibrary` and valid nucleotide values.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.searchInputExample.referenceName`</td>
+      <td>Defines the chromosome or reference identifier used by the example variant.</td>
+      <td>Non-empty string.</td>
+      <td>Required when `searchInputExample` is provided.<br /><br />The value must match an entry in `ui.genomicQueries.chromosomeLibrary`.<br /><br />The cross-field comparison is case-insensitive and ignores an optional `chr` prefix.<br /><br />Example: `"22"`</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.searchInputExample.position`</td>
+      <td>Defines the genomic position used by the example variant.</td>
+      <td>Non-negative integer, greater than or equal to 0.</td>
+      <td>Required when `searchInputExample` is provided.<br /><br />Decimal and negative values are not accepted.<br /><br />Example:<br /><br />`16050527`<br /><br />Coordinate indexing for genomic queries is separately configured through the top-level `enableZeroBasedQueryInput` setting.</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.searchInputExample.referenceBases`</td>
+      <td>Defines the reference nucleotide sequence used by the example variant.</td>
+      <td>Uppercase IUPAC nucleotide sequence, excluding U.<br /><br />A standalone `"."` or `"-"` is also accepted.</td>
+      <td>Required when `searchInputExample` is provided.<br /><br />Lowercase nucleotide characters are not accepted by the schema.<br /><br />The supported sequence characters are:<br /><br />`ACGTRYSWKMBDHVN`<br /><br />Example: `"C"`</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.searchInputExample.alternateBases`</td>
+      <td>Defines the alternate nucleotide sequence used by the example variant.</td>
+      <td>Uppercase IUPAC nucleotide sequence, excluding U.<br /><br />A standalone `"."` or `"-"` is also accepted.</td>
+      <td>Required when `searchInputExample` is provided.<br /><br />The same nucleotide validation rules used for `referenceBases` apply.<br /><br />Example: `"A"`</td>
+    </tr>
+  </tbody>
+</table>
+
+<Example title="Example: ui.genomicQueries.chromosomeLibrary" open>
+
+```json
+"chromosomeLibrary": [
+  "1", "2", "3", "X", "Y", "MT"
+]
+```
+
+</Example>
+
+<Example title="Example: ui.genomicQueries.aminoAcidNotation">
+
+```json
+"aminoAcidNotation": [
+  "Ala", "Gly", "Ser", "Ter",
+  "A", "G", "S", "*"
+]
+```
+
+</Example>
+
+<Example title="Example: ui.genomicQueries.genomicQueryTypes">
+
+```json
+"genomicQueryTypes": {
+  "sequenceQuery": true,
+  "geneId": true,
+  "rangeQuery": true,
+  "bracketQuery": true,
+  "hgvsQuery": true
+}
+```
+
+</Example>
+
+<Example title="Example: ui.genomicQueries.searchInputExample">
+
+```json
+"searchInputExample": {
+  "referenceName": "22",
+  "position": 16050527,
+  "referenceBases": "C",
+  "alternateBases": "A"
+}
+```
+
+</Example>
+
+<Callout>
+
+**Note on Genomic Query Configuration:**
+
+The chromosome library, amino-acid notation values, and genomic query type settings are shared across related genomic-query features.
+
+When configuring these settings, ensure that they are compatible with the connected Beacon implementation.
+
+**Important validation rules:**
+
+- `chromosomeLibrary` is required whenever `ui.genomicQueries` is configured.
+- At least one genomic query type must be enabled when a recognized genomic variation entry type is configured.
+- Genomic annotation examples cannot use query types that are disabled.
+- Amino-acid change examples require `queryByAminoacidChange` to be enabled.
+- Amino-acid values used in annotation examples must be included in `aminoAcidNotation`.
+- Reference names and assembly identifiers used by genomic annotation examples must match the corresponding configuration values.
+
+These validation rules check configuration consistency. They do not guarantee that every configured query is supported by the backend or will return results.
+
+</Callout>
+
+<Example title="Example: Genomic Query Configuration" open>
+
+The following example shows the structure of the `genomicQueries` object inside `ui` in `config.json`.
+
+```json
+"genomicQueries": {
+  "chromosomeLibrary": [
+    "1", "2", "3", "22", "X", "Y", "MT"
+  ],
+  "queryByAminoacidChange": true,
+  "aminoAcidNotation": [
+    "Ala", "Gly", "Ser", "Ter",
+    "A", "G", "S", "*"
+  ],
+  "genomicQueryTypes": {
+    "sequenceQuery": true,
+    "geneId": true,
+    "rangeQuery": true,
+    "bracketQuery": true,
+    "hgvsQuery": true
+  },
+  "searchInputExample": {
+    "referenceName": "22",
+    "position": 16050527,
+    "referenceBases": "C",
+    "alternateBases": "A"
+  }
+}
+```
+
+The example uses a shortened chromosome library and amino-acid notation list for readability. Deployers can provide a more complete list according to their Beacon implementation.
+
+</Example>
+
+![Genomic Query Builder input fields](/images/template-ui/ui-show-base-change.png)
+
+![Amino-acid notation configuration](/images/template-ui/ui-aminoacid-notation.png)
+
+![Chromosome library configuration](/images/template-ui/ui-chromosome-library.png)

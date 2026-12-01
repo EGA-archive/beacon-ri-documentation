@@ -3,11 +3,16 @@ import { useLocation } from "react-router-dom";
 import { queryWords } from "./query";
 
 const NAME = "search-hit";
+/** How long the matches stay fully coloured, then how long they take to fade away. */
+const HOLD_MS = 5000;
+const FADE_MS = 2000;
 
 /**
  * After choosing a search result (the address has ?q=words), highlights every
  * match on the page in the product's colour and brings the first match in
  * the chosen section into view, opening its example bar if it's closed.
+ * The colour stays for a few seconds so the match is easy to spot, then fades
+ * away so it doesn't get in the way of reading.
  *
  * It uses the browser's CSS Custom Highlight API, so the page's HTML isn't
  * touched; browsers without it still get the scrolling, without colour.
@@ -51,8 +56,27 @@ export function useSearchHighlight(articleRef: RefObject<HTMLElement | null>, pa
       style.id = NAME;
       document.head.append(style);
     }
-    style.textContent = `::highlight(${NAME}) { background-color: ${colour}; color: inherit; }`;
+    const paint = (strength: number) => {
+      style!.textContent = `::highlight(${NAME}) { background-color: color-mix(in srgb, ${colour} ${Math.round(strength * 100)}%, transparent); color: inherit; }`;
+    };
+    paint(1);
     highlights?.set(NAME, new Highlight(...ranges));
+
+    // Hold, then fade (::highlight can't be animated with CSS, so it's done
+    // frame by frame). With reduced motion, it simply goes after the hold.
+    let frame = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => {
+      if (reduced) return highlights?.delete(NAME);
+      const start = performance.now();
+      const step = (now: number) => {
+        const strength = 1 - (now - start) / FADE_MS;
+        if (strength <= 0) return highlights?.delete(NAME);
+        paint(strength);
+        frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, HOLD_MS);
 
     // The first match at or after the chosen section.
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
@@ -77,6 +101,8 @@ export function useSearchHighlight(articleRef: RefObject<HTMLElement | null>, pa
     );
 
     return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
       highlights?.delete(NAME);
     };
   }, [articleRef, path, search, hash]);

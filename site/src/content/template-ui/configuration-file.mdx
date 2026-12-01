@@ -1,0 +1,127 @@
+---
+title: Configuration File
+section: template-ui
+order: 3
+resources:
+  - label: Github
+    href: https://github.com/EGA-archive/beacon-template-ui
+  - label: Tutorial
+    href: https://www.youtube.com/watch?v=nXMr_DXtzI8
+---
+
+{/* The design opens with this text, without a heading; the old anchor stays. */}
+<span id="configuration-file" />
+
+The `config.json` file is the main configuration file for the Beacon Template UI. It allows deployers to customize the application's appearance, available features, and genomic query settings without modifying the frontend source code.
+
+The configuration also defines deployment-specific information, including the Beacon API endpoint, supported genome assemblies, and authentication settings.
+
+Configuration file locations:
+
+- Runtime configuration: `client/public/config/config.json`
+- Example configuration: `client/config/config.example.json`
+
+It is recommended to keep `config.example.json` unchanged and use it as a reference when creating or updating the runtime configuration.\
+The example file illustrates the configuration structure. The authoritative validation rules and default values are defined in the application's validation schema.
+
+<JumpCards title="Config File Actions">
+  <JumpCard icon="edit-config-file" to="#editing-the-configuration-file">Editing the Config File</JumpCard>
+  <JumpCard icon="validate-config-file" to="#configuration-validation">Validation of the Config File</JumpCard>
+  <JumpCard icon="config-parameters" to="#config-files-parameters">Config Files Parameters</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="edit-config-file" id="editing-the-configuration-file">Editing the Config File</SectionHeading>
+
+The Beacon Template UI loads its configuration at runtime from `/config/config.json`. This allows deployers to update configuration values without rebuilding the frontend application.
+
+The configuration is loaded when the application initializes. Changes to the configuration file are therefore picked up when the application is loaded again, provided the updated file is available at the configured location.
+
+Before modifying the configuration, it is recommended to:
+
+- Keep a backup or versioned copy of the configuration file.
+- Ensure that configured URLs and asset paths are accessible in the deployed environment.
+- Use the correct JSON structure and data types.
+- Check that configuration values are compatible with the connected Beacon implementation.
+
+The available properties and their validation requirements are described in the [configuration tables](/ui-parameter-tables) below.
+
+<SectionHeading icon="validate-config-file" id="configuration-validation">Validation of the Config File</SectionHeading>
+
+Before the Beacon Template UI starts, the application loads `config.json` and validates its contents against a predefined Joi validation schema.\
+The schema checks configuration structure, data types, required properties, accepted values, and conditional dependencies between configuration fields.\
+During validation, the application also applies the default values defined by the schema where applicable.
+
+Validation uses strict data types. For example, a Boolean property must contain `true` or `false`, rather than the strings `"true"` or `"false"`.\
+The initial validation collects all detected schema errors rather than stopping at the first error.
+
+If the configuration is valid, the application initializes its authentication settings, stores the validated configuration, and loads the React application.\
+If configuration loading, validation, or another startup operation fails, the application does not start normally. The error is logged in the browser console, and the following message is displayed:
+
+<Callout>
+
+The application could not start because its configuration is invalid or could not be loaded.
+
+</Callout>
+
+When troubleshooting a startup error, open the browser's developer console for additional information.\
+The validation schema verifies configuration consistency. It does not verify that external services are reachable or that every configured feature is supported by the connected Beacon backend.
+
+<SectionHeading icon="config-parameters" id="config-files-parameters">Config Files Parameters</SectionHeading>
+
+<Capabilities align="center">
+<Capability title="Core Settings" to="/ui-parameter-tables#core-beacon-and-configuration-setting">
+
+- Beacon Type
+- Assembly Ids
+- Variation Types
+
+</Capability>
+<Capability title="Styling" to="/ui-parameter-tables#styling-and-branding-settings">
+
+- Branding
+- Colours
+- Logos
+
+</Capability>
+<Capability title="Entry Types & Filters" to="/ui-parameter-tables#entry-types-common-filters-and-genomic-annotations-settings">
+
+- ET order
+- Helper Panel
+- Filtering Terms
+
+</Capability>
+<Capability title="Navigation Bar" to="/ui-parameter-tables#navigation-about-and-contact-settings">
+
+- About page
+- Contact page
+- External Links
+
+</Capability>
+<Capability title="Login" to="/ui-parameter-tables#login-settings">
+
+- Authentication parameters
+
+</Capability>
+<Capability title="Genomic Query Builder" to="/ui-parameter-tables#genomic-query-builder-settings">
+
+- Genomic parameters
+
+</Capability>
+<Capability title="Cookies" to="/ui-parameter-tables#cookie-banner-settings">
+
+- Adapt cookies to your policies
+
+</Capability>
+<Capability title="Download Records" to="/ui-parameter-tables#download-settings">
+
+- Allow records download
+- Limit the maximum records download
+
+</Capability>
+</Capabilities>
+
+<ExploreLinks>
+
+- [Check the parameter tables](/ui-parameter-tables)
+
+</ExploreLinks>

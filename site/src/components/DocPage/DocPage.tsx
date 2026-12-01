@@ -6,6 +6,7 @@ import Breadcrumb from "../Breadcrumb/Breadcrumb";
 import IntroBanner, { DOCUMENTATION_ANCHOR } from "../IntroBanner/IntroBanner";
 import OnThisPage, { type TocHeading } from "../OnThisPage/OnThisPage";
 import { useSearchHighlight } from "../../search/useSearchHighlight";
+import { useMovedAnchor } from "../Redirect/Redirect";
 import styles from "./DocPage.module.css";
 
 /**
@@ -28,6 +29,8 @@ export default function DocPage({ page }: { page: Page }) {
   const [headings, setHeadings] = useState<TocHeading[]>([]);
   // Words from a search result (?q=…) are highlighted in the product colour.
   useSearchHighlight(articleRef, path);
+  // An old #section that moved to another page sends the reader there.
+  useMovedAnchor();
 
   useEffect(() => {
     // "Introduction" exists in every section, so the tab also names the section.
@@ -61,14 +64,18 @@ export default function DocPage({ page }: { page: Page }) {
     );
   }, [path, title, section.name, numbered, tocDepth]);
 
-  const resources =
-    banner?.buttons ??
-    (page.resources === true ? sectionResources(section.id) : page.resources || []);
+  // A page's own Resources list wins (e.g. Template UI Introduction lists the
+  // video); otherwise an introduction lists its banner buttons.
+  const resources = Array.isArray(page.resources)
+    ? page.resources
+    : banner?.buttons ?? (page.resources === true ? sectionResources(section.id) : []);
   const hasToc = headings.length > 0 || resources.length > 0;
 
   return (
     <Layout section={section.id} hero={banner && <IntroBanner page={page} />} fullWidth>
-      <div className={`${styles.page} ${hasToc ? styles.withToc : ""}`}>
+      {/* Every page keeps the text column, so all pages line up, with or
+          without "On this page"; only card pages (wide: true) use the full width. */}
+      <div className={`${styles.page} ${page.wide ? "" : styles.withToc}`}>
         <article
           className={`${styles.article} ${banner ? styles.intro : ""} ${numbered ? styles.numbered : ""}`}
           id={DOCUMENTATION_ANCHOR}

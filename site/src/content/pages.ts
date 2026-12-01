@@ -18,6 +18,8 @@ import { sections, type Section, type SectionId } from "./sections";
  *   heading  (optional) the page's main heading when it differs from the
  *            menu title (e.g. menu "CSV to BFF", heading "Conversion from CSV to BFF")
  *   badge    (optional) a small label beside the main heading, e.g. "Beta version"
+ *   wide     (optional) true: full width, centred, for pages of cards (Resources);
+ *            other pages keep the text column, with or without "On this page"
  *   resources (optional) "Resources" links beside the page, under "On this page":
  *            true for the section's (from its Introduction banner), or the
  *            page's own list of { label, href, group? }. Links with the same
@@ -62,6 +64,7 @@ export type Page = {
   tocDepth: 2 | 3;
   heading?: string;
   badge?: string;
+  wide: boolean;
   /** true: the section's Resources; a list: the page's own. */
   resources: boolean | BannerButton[];
   banner?: IntroBannerData;
@@ -95,9 +98,10 @@ function toPage(file: string, mod: MdxModule): Page {
 
   const heading = typeof fm.heading === "string" ? fm.heading : undefined;
   const badge = typeof fm.badge === "string" ? fm.badge : undefined;
+  const wide = fm.wide === true;
   const resources = toResources(fm.resources, fail);
 
-  return { path, title, section, order, numbered, tocDepth, heading, badge, resources, banner, Content: mod.default };
+  return { path, title, section, order, numbered, tocDepth, heading, badge, wide, resources, banner, Content: mod.default };
 }
 
 function toResources(raw: unknown, fail: (msg: string) => never): boolean | BannerButton[] {

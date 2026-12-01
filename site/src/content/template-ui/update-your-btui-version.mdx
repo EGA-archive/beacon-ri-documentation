@@ -1,0 +1,73 @@
+---
+title: Update your BTUI version
+section: template-ui
+order: 2
+numbered: true
+resources:
+  - label: Configuration File
+    href: /ui-configuration-file
+---
+
+{/* The old section anchor (/ui-deployment#updating-to-a-new-version redirects here). */}
+<span id="updating-to-a-new-version" />
+
+The runtime configuration file (`client/public/config/config.json`) can be reused across Beacon Template UI releases, as long as it remains compatible with the new version.
+
+When a new version is published, follow these steps:
+
+<StepsOverview title="Updating Process">
+<Step title="Back Up Your Custom Files" to="#back-up-your-custom-files" />
+<Step title="Update the Template UI Code" to="#update-the-template-ui-code" />
+<Step title="Review Configuration Changes" to="#review-configuration-changes" />
+<Step title="Rebuild and Restart the UI" to="#rebuild-and-restart-the-ui" />
+</StepsOverview>
+
+## Back Up Your Custom Files
+
+Save a copy of the following files and any other customizations outside the repository:
+
+- `client/public/config/config.json`
+- Custom logo files from `client/public/assets/logos`
+- Any additional local customizations
+
+## Update the Template UI Code
+
+Pull the latest changes using Git, check out the desired release, or clone the new version into a separate directory.
+
+**Important:** Since `config.json` is tracked by Git, local modifications may conflict with `git pull`. Keep a backup and resolve any Git conflicts before continuing.
+
+Alternatively, clone the new version into a separate directory and restore your existing configuration after reviewing it for compatibility with the new release.
+
+## Review Configuration Changes
+
+Compare your saved `config.json` with `client/config/config.example.json` and the validation schema from the new release.
+
+Add or update configuration fields if required, and restore any custom logo files.
+
+## Rebuild and Restart the UI
+
+If you cloned the new version into a separate directory, first stop the existing application from the old project directory:
+
+```bash
+docker compose down
+```
+
+Then, from the updated repository directory, run:
+
+```bash
+docker compose up -d --build
+```
+
+<Callout>
+
+**Note:**
+
+A rebuild is required whenever the application source code or bundled local assets change.
+
+Changes to only the runtime `config.json` file do not require a rebuild or container restart when the runtime configuration directory is mounted as described in this guide. Refresh the browser to apply the updated settings.
+
+</Callout>
+
+As long as your existing `config.json` remains compatible with the new release, it can be reused without modification.
+
+For further information, see the [Configuration File](/ui-configuration-file) section.

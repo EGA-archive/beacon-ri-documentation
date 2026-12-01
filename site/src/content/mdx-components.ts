@@ -20,6 +20,8 @@ import SectionHeading from "../components/SectionHeading/SectionHeading";
 import { Pipeline, PipelineColumn, PipelineStack, PipelineItem, PipelineJoin, PipelineNote } from "../components/Pipeline/Pipeline";
 import Ticks from "../components/Ticks/Ticks";
 import Example from "../components/Example/Example";
+import Video from "../components/Video/Video";
+import { ModeCards, ModeCard, ModeLabel } from "../components/ModeCards/ModeCards";
 import MethodBadge from "../components/MethodBadge/MethodBadge";
 import { MethodCards, MethodCard } from "../components/MethodCards/MethodCards";
 import { EndpointDirectory, EndpointGroup, Endpoints, Endpoint } from "../components/EndpointDirectory/EndpointDirectory";
@@ -60,6 +62,10 @@ export const mdxComponents: MDXComponents = {
   JumpCard,
   SectionHeading,
   Example,
+  Video,
+  ModeCards,
+  ModeCard,
+  ModeLabel,
   Ticks,
   Pipeline,
   PipelineColumn,

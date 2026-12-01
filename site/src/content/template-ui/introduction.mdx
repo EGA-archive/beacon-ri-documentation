@@ -4,15 +4,80 @@ section: template-ui
 order: 0
 banner:
   title: Beacon Template UI
+  subtitle: A modular and configurable interface for exploring data across Beacon v2 implementations.
+  description: Adapt the interface to your Beacon setup through a simple configuration file, without extensive code changes or advanced technical expertise.
   logo: /images/products/template-ui.png
   logoAlt: Beacon TUI logo
   buttons:
     - label: View on GitHub
-      resource: BTUI Github
+      resource: Github
       href: https://github.com/EGA-archive/beacon-template-ui
     - label: Open demo
       resource: BTUI Single Beacon Demo
       href: https://elixir-single-beacon-demo.ega-archive.org/
+  features:
+    - text: Ready to deploy
+      icon: /images/products/template-ui/ready-to-deploy.svg
+    - text: Configurable UI
+      icon: /images/products/template-ui/configurable-ui.svg
+    - text: Single Beacon & Beacon Networks
+      icon: /images/products/template-ui/single-beacon-and-networks.svg
+    - text: GA4GH Beacon v2 standard-compliant
+      icon: /images/products/template-ui/standard-compliant.svg
+resources:
+  - label: YT video
+    href: https://www.youtube.com/watch?v=nXMr_DXtzI8
+  - label: Github
+    href: https://github.com/EGA-archive/beacon-template-ui
 ---
 
-The introduction to Beacon Template UI is coming soon.
+{/* The design's "On this page" leaves out "Introduction": a plain <h2> has no anchor, so it isn't listed. */}
+<h2>Introduction</h2>
+
+The **Beacon Template UI** is a modular and configurable web interface designed for **Beacon v2 implementations**. It can be used with both **Single Beacon** and **Beacon Network** deployments, depending on the connected API and runtime configuration.
+
+The UI enables deployers to customize its appearance, functionality and connection to the Beacon API through a **runtime configuration file**, without requiring changes to the application source code for supported settings.
+
+The Beacon Template UI is designed to work with implementations conforming to the [GA4GH **Beacon v2 specification**](https://github.com/ga4gh-beacon/beacon-v2/) (Framework and default Models). It can be deployed with the [Beacon Production Implementation](https://github.com/EGA-archive/beacon2-pi-api), but is not dependent on it.
+
+## Development and Collaboration
+
+The Beacon Template UI has been developed by the **European Genome-phenome Archive (EGA)** team at the **Centre for Genomic Regulation (CRG)**, building on the framework developed in collaboration with the **Barcelona Supercomputing Center (BSC)**.
+
+## Important notes
+
+- The recommended deployment method requires **Docker, Docker Compose and Git**. A code editor, such as [Visual Studio Code](https://code.visualstudio.com/download), is recommended for editing the runtime configuration file.
+- A valid and accessible **Beacon API endpoint** is required to retrieve data and perform queries. The API connection is defined in the runtime configuration file.
+- A Beacon instance does not need to contain datasets for the UI to be deployed. An empty Beacon can be used for testing and customization purposes, although no matching records will be returned when performing queries against an empty dataset collection.
+- Changes to the runtime `config.json` file do not require rebuilding or restarting the application when the configuration directory is mounted using the provided Docker Compose setup. Reload the application in your browser to apply the updated settings.
+
+## BTUI walkthrough video
+
+This documentation describes the [configuration](/ui-configuration-file), [deployment](/ui-deployment) and customization of the Beacon Template UI, as well as its [query logic and results](/ui-functionality).
+
+Before exploring the available configuration options, we recommend watching the following **walkthrough video** to gain a general overview of the interface and its functionality.
+
+<Video youtube="nXMr_DXtzI8" title="Beacon Template UI walkthrough" />
+
+Video timestamps:
+
+- [0:00 - Introduction to the Beacon Template UI](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=0s)
+- [0:45 - Result types](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=45s)
+- [1:21 - Query definition](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=81s)
+- [1:45 - Genomic Query Builder](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=105s)
+- [1:58 - All Filtering Terms](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=118s)
+- [2:06 - Common Filters](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=126s)
+- [2:21 - Genomic Annotations](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=141s)
+- [3:00 - Results table](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=180s)
+- [3:37 - Final notes](https://www.youtube.com/watch?v=nXMr_DXtzI8&t=217s)
+
+## Explore Beacon Template UI
+
+<ExploreLinks>
+
+- [Configuration File](/ui-configuration-file)
+- [Deployment](/ui-deployment)
+- [Features & Functionality](/ui-functionality)
+- [Versioning](/ui-versioning)
+
+</ExploreLinks>

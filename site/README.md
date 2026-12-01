@@ -61,6 +61,13 @@ banner:
     href: "#key-features"
 ```
 
+Old addresses that moved are redirected in the browser: add them to
+`src/content/redirects.ts` (`movedPages`, `movedAnchors`).
+
+Docker (same setup as the old docu-app): `docker compose up --build` at the
+repository root builds `site/Dockerfile` and serves the site at
+http://localhost:3002 (`yarn start --host` inside the container, port 3000).
+
 Search (`src/components/Search/`, `src/search/`) needs no setup: the first
 time someone uses it, each page is rendered to text in the browser and cut
 into sections (no extra library, loaded only when used). A result opens with
@@ -102,7 +109,7 @@ optional, see `src/content/admin-ui/introduction.mdx`), `<ExploreLinks>`, `<Chec
 `columns={3}` for three per row),
 `<StepsOverview>`/`<Step>`, `<JumpCards>`/`<JumpCard>`, `<SectionHeading>`
 (heading with an icon), `<Heading level id>` (keeps an old anchor),
-`<Ticks>` (ticked list without a box), `<Example title>` (a titled code example or output, closed until opened:
+`<Video youtube title>` (embedded YouTube video), `<ModeCards stack?>`/`<ModeCard mode>` (Single Beacon vs Beacon Network cards; `stack` puts them one under the other), `<ModeLabel mode>` (the coloured mode pill on its own), `<Ticks>` (ticked list without a box), `<Example title>` (a titled code example or output, closed until opened:
 use it for every such example; `icon` adds an image before the title), `<MethodBadge>` (GET/POST pill), `<MethodCards>`/`<MethodCard>` and
 `<EndpointDirectory>`/`<EndpointGroup>`/`<Endpoints>`/`<Endpoint>` (both in
 `src/content/pi-api/querying-the-api.mdx`).
@@ -110,6 +117,8 @@ use it for every such example; `icon` adds an image before the title), `<MethodB
 
 - Inline code (`` `x` ``) is bold dark green, like the old site.
 - `numbered: true` in the frontmatter numbers the page's `##` sections.
+`wide: true` gives a page of cards the full width (Resources); every other
+page keeps the text column.
 - `tocDepth: 3` in the frontmatter also lists the `###` headings in
   "On this page", indented under their section.
 - `heading:` sets the page's main heading when it differs from its menu

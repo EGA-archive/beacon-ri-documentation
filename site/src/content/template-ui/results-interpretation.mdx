@@ -1,0 +1,252 @@
+---
+title: Results Interpretation
+section: template-ui
+order: 8
+resources:
+  - label: Configuration File
+    href: /ui-configuration-file
+  - label: Parameter Tables
+    href: /ui-parameter-tables#download-settings
+---
+
+{/* The design opens with this text, without a heading; the old anchor stays. */}
+<span id="understanding-the-results-table" />
+
+After submitting a query, users are presented with a Results Table summarizing the responses returned by the connected Single Beacon or Beacon Network.
+
+## Results Table Columns Summary
+
+<span id="understanding-the-table-columns" />
+
+The Results Table provides information about the responding Beacons and datasets.
+
+<ModeCards>
+<ModeCard mode="single">
+
+In a **Single Beacon**, the main columns include:
+
+- **Dataset**: Identifies the dataset associated with the response.
+- **Data Visibility**: Indicates the level of information available for that dataset.
+- **Search Results**: Displays whether matching data exists or the number of matching results, depending on the response.
+- **Contact**: Allows users to contact the Beacon owner for further information or data access.
+
+</ModeCard>
+<ModeCard mode="network">
+
+In a **Beacon Network**, the Dataset column is replaced by the Beacon / Dataset column. The table also retains the **Data Visibility**, **Search Results**, and **Contact** columns, and provides the following network-specific columns:
+
+- **Beacon / Dataset**: Identifies each responding Beacon and its associated datasets.
+- **Beacon Maturity**: Indicates whether the Beacon instance is in Production or Non-production.
+- **Number of Datasets**: Displays the number of datasets associated with the Beacon response.
+
+</ModeCard>
+</ModeCards>
+
+<Callout>
+
+Some secondary columns are automatically hidden on smaller screens to keep the table readable.
+
+</Callout>
+
+<JumpCards title="Results exploration" columns={2}>
+  <JumpCard icon="data-visibility-maturity" to="#data-visibility-beacon-maturity">Data Visibility & Beacon Maturity</JumpCard>
+  <JumpCard icon="response-granularity" to="#understanding-data-visibility-and-response-granularity">Beacon Response Granularity</JumpCard>
+  <JumpCard icon="dataset-detailed-table" to="#dataset-details-and-expanded-results">Dataset Detailed Table</JumpCard>
+  <JumpCard icon="allele-frequency-results" to="#allele-frequency-results">Allele Frequency Results _(When Available)_</JumpCard>
+</JumpCards>
+
+<SectionHeading icon="data-visibility-maturity" id="data-visibility-beacon-maturity">Data Visibility & Beacon Maturity</SectionHeading>
+
+The **Beacon Maturity** column distinguishes between:
+
+- **Production**: A Beacon instance identified as being in production.
+- **Non-production**: A Beacon instance identified as not being in production, for example an instance used for development, testing, or demonstration purposes.
+
+The **Search Results** column also displays the queried Entry Type beneath its heading, helping users identify the type of data returned.
+
+The **Data Visibility** column indicates the level of information available:
+
+- **Presence only (Boolean)**: Indicates whether matching data exists without revealing the number of matching records.
+- **Count**: Provides the number of matching results.
+- **Detailed Records**: Provides access to individual matching records returned by the API.
+
+<ModeCards>
+<ModeCard mode="single">
+
+In a Single Beacon deployment, Data Visibility is displayed for each dataset.
+
+</ModeCard>
+<ModeCard mode="network">
+
+In a Beacon Network, the main Beacon row summarizes the available response types, while expanded dataset rows provide more specific information.
+
+</ModeCard>
+</ModeCards>
+
+<SectionHeading icon="response-granularity" id="understanding-data-visibility-and-response-granularity">Beacon Response Granularity</SectionHeading>
+
+Beacon responses are provided at different levels of detail, depending on the data-sharing permissions and capabilities of the connected Beacon.
+
+The level of detail available depends on the connected Beacon, the submitted query, and the applicable access permissions.
+
+Dataset-level information may not always be available, depending on the configuration and response provided by the connected Beacon.
+
+<SectionHeading icon="dataset-detailed-table" id="dataset-details-and-expanded-results">Dataset Detailed Table</SectionHeading>
+
+<span id="exploring-the-results" />
+
+Users can explore the returned information directly from the Results Table. In Beacon Network deployments, they can expand or collapse Beacon rows to inspect individual dataset responses.
+
+When Detailed Records are available, users can open the corresponding **Dataset Detailed Table** to examine the returned records in greater detail.
+
+The table also provides contact options for users who wish to request additional information or access to data.
+
+For certain Entry Types, such as datasets and cohorts, the interface provides dedicated table layouts adapted to the information returned by the API.
+
+For more information about navigating and exploring individual records, refer to **Dataset Details and Expanded Results**.
+
+<video
+  src="/images/template-ui/beacon-dataset-details.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of expanding a Beacon row to display dataset-level results and opening the Dataset Detailed Table using the Details button."
+  style={{ maxWidth: "100%" }}
+></video>
+
+The Beacon Template UI allows users to explore query results beyond the initial Results Table when more detailed information is available.
+
+<ModeCards>
+<ModeCard mode="single">
+
+In **Single Beacon** deployments, dataset information is presented directly in the main Results Table.
+
+</ModeCard>
+<ModeCard mode="network">
+
+In **Beacon Network** deployments, users can expand individual Beacon rows to inspect their associated datasets.
+
+</ModeCard>
+</ModeCards>
+
+When a dataset returns **Detailed Records**, users can open a dedicated **Dataset Detailed Table** page to explore the available records.
+
+### Understanding the Dataset Detailed Table
+
+**The Dataset Detailed Table** presents the returned records in a structured format. The available columns depend on the selected Entry Type and the information provided by the connected Beacon API.
+
+At the top of the page, users can review information about the associated Beacon, the selected dataset, and the **Applied Query**. When contact information is available, the **Contact Owner** button allows users to contact the corresponding owner.
+
+The table provides several features to help users explore the results:
+
+- **Pagination**: Navigate through the loaded records, with the option to display 5, 10, or 20 rows per page.
+- **Column selection**: Choose which attributes to display using the **Select Columns** dropdown, including options to select or deselect all columns.
+- **Keyword search**: Use the **Search Keywords** field to search within the loaded records. Only matching rows are displayed, and matching text is highlighted to make relevant information easier to identify.
+- **Sorting**: Sort records in ascending or descending order by clicking the sorting icon next to a column heading.
+- **Downloads**: Export results in CSV format using the available download options, subject to the configured limits.
+
+<Callout>
+
+**Note**: Column selection, keyword search, sorting, and pagination are applied locally to the data currently loaded into the Dataset Detailed Table. These operations do not modify the original Beacon query or trigger additional requests to the Beacon API.
+
+</Callout>
+
+<video
+  src="/images/template-ui/dataset-detailed-table-features.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of column selection, keyword search with highlighted matches, and rows-per-page selection in the Dataset Detailed Table."
+  style={{ maxWidth: "100%" }}
+></video>
+
+For more information about the number of records displayed, pagination, and available export options, refer to [Results Display Limits and Downloads](#results-display-limits-and-downloads).
+
+<Heading level={3} id="results-display-limits-and-downloads">Results Display Limits and Downloads</Heading>
+
+The Beacon Template UI provides functionality for navigating and exporting detailed query results.
+
+#### Results Display and Pagination
+
+The **Dataset Detailed Table** displays a limited number of detailed records returned by the connected Beacon API.
+
+It is important to distinguish between the **total number of matching results** reported by the Beacon and the **number of detailed records currently loaded** into the table.
+
+Users can navigate through the loaded records using pagination and choose how many rows to display per page, without automatically requesting all remaining records from the API.
+
+![Dataset Detailed Table showing the total number of matching results, the number of loaded detailed records, and pagination controls](/images/template-ui/dataset-detailed-table-pagination.png)
+
+#### Download Options
+
+When downloads are enabled, users can export detailed records in **CSV format** using the **Download Table** button.
+
+The interface provides two download options:
+
+- **Download View**: Exports the records currently loaded into the table, taking into account the applied keyword search and selected columns. The export is not limited to the rows displayed on the current pagination page.
+- **Download All**: Requests additional matching records from the connected Beacon API, subject to the configured download limit, and exports all available table columns, including those not currently selected for display. Unlike Download View, this option is not affected by the table's keyword search or column selection.
+
+#### Download Limits and Progress
+
+To manage large exports, **Download All** is subject to a configurable maximum number of records, set to **10,000 by default**.
+
+Deployers can adjust this limit through the `ui.download.maxRecordsDownloadableLimit` parameter in the runtime configuration. The download functionality can also be enabled or disabled through `ui.download.enabled`.
+
+If the total number of matching results exceeds the configured limit, the interface informs users that only the first records up to that limit will be downloaded.
+
+During the download process, a percentage-based progress indicator keeps users informed about the export.
+
+<Callout>
+
+**Note:** Download All may take longer to complete, depending on the number of records to be retrieved and the response time of the connected Beacon API.
+
+</Callout>
+
+<video
+  src="/images/template-ui/dataset-detailed-table-download-options.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of the Download All workflow, including the download limit notification, progress indicator and CSV export completion"
+  style={{ maxWidth: "100%" }}
+></video>
+
+_Download progress accelerated for demonstration purposes._
+
+The number of records available for export ultimately depends on the connected Beacon API, the submitted query, and any applicable access permissions.
+
+For more information about configuring download options, refer to the [UI Configuration File documentation](/ui-configuration-file#configuration-file).
+
+<SectionHeading icon="allele-frequency-results" id="allele-frequency-results">Allele Frequency Results (When Available)</SectionHeading>
+
+For supported genomic variant queries, the Beacon Template UI can provide additional information about **allele frequencies**, when this information is available in the returned data.
+
+Allele frequency describes the proportion of observed alleles at a given genomic locus that correspond to a particular allele within a population. This information can help users explore the distribution of genetic variation across different population groups and datasets.
+
+When allele frequency information is available, users can access the dedicated **Allele Frequency** view through the corresponding button in the Results Table or Dataset Detailed Table, where available. This view presents the returned frequency information through tables and graphical visualizations.
+
+The tables present the available frequency information, while the charts provide a visual representation that makes it easier to compare frequencies across populations and datasets.
+
+<video
+  src="/images/template-ui/allele-frequency-table-chart.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  controls
+  preload="metadata"
+  aria-label="Demonstration of accessing the Allele Frequency view, exploring the population-level chart and table, and selecting the displayed columns."
+  style={{ maxWidth: "100%" }}
+></video>
+
+Users can interact with the visualizations to explore the available information and examine the frequency values associated with individual populations.
+
+It is important to distinguish between the presence of genomic variant data and the availability of allele frequency information. **A Beacon returning genomic variant records does not necessarily provide allele frequencies.** This functionality is therefore available only when the relevant frequency data is supported and returned by the connected Beacon.
