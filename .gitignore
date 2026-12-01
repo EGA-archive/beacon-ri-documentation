@@ -1,2 +1,5 @@
 node_modules
 .DS_Store
+
+# Internal docs (notes, decisions, design exports): kept locally only, not published
+docs/
