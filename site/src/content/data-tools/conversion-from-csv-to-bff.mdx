@@ -79,7 +79,7 @@ Each row corresponds to a different biosample, and both the id and label must ma
 
 <Heading level={2} id="filling-in-data">Fill the CSV files</Heading>
 
-To convert metadata or phenotypic/clinical data into BFF (Beacon File Format), you need to create one CSV file per collection type (e.g., individuals, biosamples, analyses, etc.). Each file should contain records formatted according to the column headers, which map directly to fields in the Beacon v2 schema.
+To convert metadata or phenotypic/clinical data into BFF (Beacon Friendly Format), you need to create one CSV file per collection type (e.g., individuals, biosamples, analyses, etc.). Each file should contain records formatted according to the column headers, which map directly to fields in the Beacon v2 schema.
 
 Each row in a CSV file represents a new and independent document in the final output. Templates and examples for each collection type can be found in the [csv folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/examples) of the repository.
 
@@ -209,6 +209,6 @@ The available parameters for converting a single collection are:
 
 Each script will generate a corresponding JSON file (e.g., cohorts.json) inside the [output_docs](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs) folder.
 
-These JSON documents follow the Beacon File Format (BFF) and are ready to be imported into a MongoDB database for use with a GA4GH Beacon v2 instance.
+These JSON documents follow the Beacon Friendly Format (BFF) and are ready to be imported into a MongoDB database for use with a GA4GH Beacon v2 instance.
 
 To learn how to load these JSON files into your Beacon, refer to the documentation for the [Beacon v2 RI API](https://github.com/EGA-archive/beacon2-ri-api) and the [Beacon v2 PI API](https://github.com/EGA-archive/beacon2-pi-api).

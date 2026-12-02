@@ -7,7 +7,7 @@ numbered: true
 
 This guide will walk you through setting up a GA4GH Beacon v2 instance using the **Production Implementation API**. You’ll deploy your own Beacon, load example data in **Beacon Friendly Format (BFF)**, and explore how to query it through the API.
 
-As defined by the Global Alliance for Genomics and Health (GA4GH), a Beacon v2 is an open standard for the discovery of genomic (and phenotypic and clinical) data in biomedical research and clinical applications. Its main goal is to facilitate the discovery - and potential retrieval - of genomic variants and biomedical data from different organisational and geographic locations.
+As defined by the Global Alliance for Genomics and Health (GA4GH), a Beacon v2 is an open standard for the discovery of genomic (and phenotypic and clinical) data in biomedical research and clinical applications. Its main goal is to facilitate the discovery - and potential retrieval - of genomic variants and biomedical data from different organizational and geographic locations.
 
 If you are here it means you are interested in creating your own beacon!
 
@@ -172,7 +172,7 @@ Beacon v2 aims to be a flexible tool, thus, again not all the fields are mandato
 Here are some things to consider during your CSV creation:
 
 - Only “correctly spelled” fields (aka columns) will be inserted into the beacon. You can delete unused columns of your CSV, but don’t modify the headers of the used ones.
-- Every new row will be appended to the final output as a new and independent document. e.g. If in dataset.csv you have two rows, you will be creating two independent datasets.
+- Every new row will be appended to the final output as a new and independent document. e.g. If in datasets.csv you have two rows, you will be creating two independent datasets.
 - To add multiple information in the same row separate it by a pipe '|'. For instance, in genomicVariations, if several samples have the same variant you will need to fill in caseLevelData properties as below. Note that you can leave the pipe empty or write the condition multiple times. e.g:
 
   ```text

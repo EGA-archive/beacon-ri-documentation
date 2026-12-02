@@ -1,0 +1,95 @@
+/* Design: Template UI Versioning (2026-12-02). Sizes measured from the
+   design screenshot, to be confirmed. */
+.list {
+  --badge-column: 3rem;
+  --gap: var(--space-4);
+  display: grid;
+  gap: var(--gap);
+  margin: var(--space-5) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--badge-column) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* The line joining the badges: each item draws its own stretch plus the gap
+   below it; it starts at the first badge and stops at the last one, whatever
+   the cards' heights. */
+.item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: calc(-1 * var(--gap));
+  left: calc(var(--badge-column) / 2);
+  border-left: 1px solid var(--accent-border);
+}
+
+.item:first-child::before {
+  top: 50%;
+}
+
+.item:last-child::before {
+  bottom: 50%;
+}
+
+.item:only-child::before {
+  content: none;
+}
+
+.badge {
+  position: relative; /* above the line */
+  justify-self: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+  color: var(--accent-strong);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.latest {
+  background: var(--accent-strong);
+  color: var(--color-white);
+}
+
+.card {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--box-border, var(--accent-border));
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--font-size-xs);
+}
+
+.title {
+  margin: 0;
+}
+
+.notes {
+  margin-top: var(--space-2);
+}
+
+.notes p {
+  margin: 0;
+}
+
+.missing {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Phones: a narrower badge column */
+@media (max-width: 36rem) {
+  .list {
+    --badge-column: 2.75rem;
+  }
+
+  .item {
+    gap: var(--space-3);
+  }
+}

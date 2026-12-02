@@ -30,7 +30,7 @@ banner:
 
 Beacon Data Tools is a collection of Python-based tools designed to transform genomic, phenotypic and clinical research data into structured JSON documents compliant with the GA4GH Beacon v2 data model.
 
-By supporting CSV, VCF and Phenopackets as input formats, the tools help users organise their data, map it to Beacon-compatible structures, validate required information and prepare it for ingestion into a Beacon database.
+By supporting CSV, VCF and Phenopackets as input formats, the tools help users organize their data, map it to Beacon-compatible structures, validate required information and prepare it for ingestion into a Beacon database.
 
 ## How Beacon Data Tools work
 
@@ -76,7 +76,7 @@ By supporting CSV, VCF and Phenopackets as input formats, the tools help users o
 </PipelineNote>
 </Pipeline>
 
-The process begins with the research data available to the organisation. Depending on the input format, Beacon Data Tools applies the corresponding conversion pipeline to transform the information into Beacon-compatible structures.
+The process begins with the research data available to the organization. Depending on the input format, Beacon Data Tools applies the corresponding conversion pipeline to transform the information into Beacon-compatible structures.
 
 During this process, the tools map source fields to the Beacon v2 data model, check required information and report errors that need to be corrected. For genomic data, additional processing can interpret VCF annotations, reference assemblies and population allele frequencies.
 
@@ -96,7 +96,7 @@ The Beacon data model consists of 7 collections:
 
 Therefore the Beacon Data Tools allow the user to create the different 7 BFF options.
 
-The 6 metadata BFF files are created populating a CSV file with a defined structure that follows the Beacon data model. However, the genomicVariations collection can be created either from a CSV or from a VCF file, minimising conversion time.
+The 6 metadata BFF files are created populating a CSV file with a defined structure that follows the Beacon data model. However, the genomicVariations collection can be created either from a CSV or from a VCF file, minimizing conversion time.
 
 The initial step, since Beacon Data Tools cannot convert the data from any source, is to populate the CSV templates that are built following the 7 collections of the Beacon data model. This enables the Beacon Data Tools to convert from CSV to BFF. Note that you can find the CSV templates in the [templates folder](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/csv/templates) of the repository.
 

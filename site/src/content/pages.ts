@@ -22,7 +22,7 @@ import { sections, type Section, type SectionId } from "./sections";
  *            other pages keep the text column, with or without "On this page"
  *   resources (optional) "Resources" links beside the page, under "On this page":
  *            true for the section's (from its Introduction banner), or the
- *            page's own list of { label, href, group? }. Links with the same
+ *            page's own list of { label, href?, group? } (no href: "link needed"). Links with the same
  *            group are listed together under that label (e.g. "Dataset 1 links")
  *   banner   (optional) product introduction banner, shown above the page
  *            instead of the plain title. Fields:
@@ -110,9 +110,11 @@ function toResources(raw: unknown, fail: (msg: string) => never): boolean | Bann
   if (!Array.isArray(raw)) return fail('"resources" must be true or a list of { label, href }');
   return raw.map((r, i) => {
     const { label, href, group } = (r ?? {}) as Record<string, unknown>;
-    if (typeof label !== "string" || typeof href !== "string") fail(`resources[${i}] needs a "label" and an "href"`);
+    if (typeof label !== "string") fail(`resources[${i}] needs a "label"`);
+    // No href yet: the link shows "(link needed)", as elsewhere.
+    if (href !== undefined && typeof href !== "string") fail(`resources[${i}].href must be text`);
     if (group !== undefined && typeof group !== "string") fail(`resources[${i}].group must be text`);
-    return { label: label as string, href: href as string, resource: label as string, group: group as string | undefined };
+    return { label: label as string, href: href as string | undefined, resource: label as string, group: group as string | undefined };
   });
 }
 

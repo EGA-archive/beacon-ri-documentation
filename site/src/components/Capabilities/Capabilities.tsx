@@ -11,7 +11,15 @@ type CapabilitiesProps = {
 
 /** A row of capability cards. Use with <Capability>s. */
 export function Capabilities({ align, children }: CapabilitiesProps) {
-  return <ul className={`${styles.capabilities} ${align === "center" ? styles.center : ""}`}>{children}</ul>;
+  return (
+    <ul
+      className={`${styles.capabilities} ${
+        align === "center" ? styles.center : ""
+      }`}
+    >
+      {children}
+    </ul>
+  );
 }
 
 type CapabilityProps = {

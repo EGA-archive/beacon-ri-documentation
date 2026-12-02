@@ -26,6 +26,7 @@ import MethodBadge from "../components/MethodBadge/MethodBadge";
 import { MethodCards, MethodCard } from "../components/MethodCards/MethodCards";
 import SignupDialog from "../components/SignupForm/SignupDialog";
 import LogoGrid from "../components/LogoGrid/LogoGrid";
+import { Releases, Release } from "../components/Releases/Releases";
 import ProductTeaser from "../components/ProductTeaser/ProductTeaser";
 import { EndpointDirectory, EndpointGroup, Endpoints, Endpoint } from "../components/EndpointDirectory/EndpointDirectory";
 
@@ -84,6 +85,8 @@ export const mdxComponents: MDXComponents = {
   Endpoints,
   Endpoint,
   ProductTeaser,
+  Releases,
+  Release,
   LogoGrid,
   SignupDialog,
 };

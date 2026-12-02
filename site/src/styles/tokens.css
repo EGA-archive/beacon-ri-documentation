@@ -242,6 +242,12 @@
   --accent-border: var(--color-blue-pale);
 }
 
+/* Tutorials: overview and card boxes get a darker blue border than the pale
+   default (decided 2026-12-02). Other sections use their --accent-border. */
+[data-section="tutorials"] {
+  --box-border: var(--color-blue-icon);
+}
+
 /* Search matches (in results and on the page): the product's border colour;
    sections without product colours get a stronger tint of their blue, as
    their border colour is almost white. */

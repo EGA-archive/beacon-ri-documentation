@@ -17,7 +17,7 @@
   display: flex;
   flex-direction: column;
   padding: var(--space-4) var(--space-4) var(--space-3);
-  border: 1px solid var(--accent-light);
+  border: 1px solid var(--box-border, var(--accent-border)); /* the product's border colour (decided 2026-12-02); Tutorials: darker blue */
   border-radius: var(--radius-md);
 }
 

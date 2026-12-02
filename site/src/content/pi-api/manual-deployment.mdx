@@ -9,7 +9,7 @@ numbered: true
 <Step title="Clone the repository" to="#cloning-repository">Get the source code</Step>
 <Step title="Create containers" to="#creating-the-containers">Build and start the services</Step>
 <Step title="Inject data" to="#data-injection">Load your BFF data into MongoDB</Step>
-<Step title="Create database indexes" to="#data-indexing">Optimise query performance</Step>
+<Step title="Create database indexes" to="#data-indexing">Optimize query performance</Step>
 <Step title="Update containers" to="#updating-the-containers" note="maintenance">Rebuild and recreate services</Step>
 </StepsOverview>
 
@@ -44,7 +44,7 @@ docker compose up -d --build
 If you wish to light up only some of the services, not all, just write the name of the services in the **`docker-compose.yml`** file right after the command (e.g. for having the mandatory services only):
 
 ```bash
-docker compose up -d –build beaconprod db
+docker compose up -d --build beaconprod db
 ```
 
 If the containers are built correctly:

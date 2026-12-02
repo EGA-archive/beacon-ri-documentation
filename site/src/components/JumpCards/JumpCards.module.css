@@ -24,7 +24,7 @@
   gap: var(--space-2);
   height: 100%;
   padding: var(--space-3);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--box-border, var(--accent-border)); /* the product's border colour (decided 2026-12-02); Tutorials: darker blue */
   border-radius: var(--radius-sm);
   color: var(--color-text);
   font-size: var(--font-size-xs);
