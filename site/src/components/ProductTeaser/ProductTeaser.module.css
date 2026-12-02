@@ -1,0 +1,90 @@
+/* Size from the design (2026-12-02): 806 × 114, padding 10/16, gap 23, radius 8.
+   The width is a maximum (narrower screens shrink it) and the height a minimum
+   (longer text grows it). */
+.teaser {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 806px;
+  min-height: 114px;
+  margin: var(--space-6) 0;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  /* Products without their own teaser colours fall back to their light colour. */
+  background: var(--accent-teaser-bg, var(--accent-light));
+}
+
+.logoLink {
+  flex: none;
+  display: block;
+  padding-right: 23px; /* the same gap on both sides of the line */
+  border-right: 1px solid var(--accent-border);
+}
+
+.logo {
+  display: block;
+  width: 4rem;
+  height: auto;
+}
+
+.text {
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-1);
+}
+
+.title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-badge-bg, var(--accent-border));
+  color: var(--accent-badge-text, var(--accent-strong));
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.body,
+.link {
+  font-size: var(--font-size-sm);
+}
+
+.body p {
+  margin: 0;
+}
+
+.link {
+  color: inherit;
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+}
+
+/* Phones: logo above the text, no divider. */
+@media (max-width: 36rem) {
+  .teaser {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-4);
+  }
+
+  .logoLink {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .logo {
+    width: 3.5rem;
+  }
+}

@@ -44,3 +44,11 @@
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
 }
+
+/* Links in a titled callout look like the Admin UI box's "Stay tuned for
+   updates!" (PI Introduction): text colour, bold, underlined. */
+.titled .body a {
+  color: inherit;
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+}

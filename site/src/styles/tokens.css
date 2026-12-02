@@ -51,6 +51,21 @@
   /* Key Features card borders, three strengths (Figma specs, 2026-12-01) */
   --color-admin-ui-border-faint: #f9f2e3;
   --color-admin-ui-border-strong: #f39714;
+  --color-admin-ui-teaser-bg: #fdf9f0; /* PI Introduction Admin UI box (team, 2026-12-02) */
+  --color-admin-ui-badge-bg: #f8dfaf; /* "Coming Soon!" pill */
+  --color-admin-ui-badge-text: #d37d06;
+
+  /* "Stay updated with Beacon" sign-up pop-up (team's form and colours, 2026-12-02) */
+  --color-signup: #004665; /* title, Subscribe button */
+  --color-signup-dark: #003149; /* button hover */
+  --color-signup-focus: #79d8fe; /* keyboard focus ring */
+  --color-signup-bg: #f8f9fa;
+  --color-signup-border: #d5d9de; /* email box */
+  --color-signup-rule: #e3e6ea;
+  --color-signup-ring: #b8bec6; /* empty round checkbox */
+  --color-signup-text: #1d1d1f; /* text, ticked checkbox */
+  --color-signup-muted: #555b63; /* footnote */
+  --color-signup-placeholder: #8a9098;
 
   /* "How Beacon Data Tools works" diagram: per column, the accent (titles),
      the column background, and the header band / item background. Measured
@@ -275,6 +290,9 @@
   --accent-strong: var(--color-admin-ui-dark);
   --accent-border-faint: var(--color-admin-ui-border-faint);
   --accent-border-strong: var(--color-admin-ui-border-strong);
+  --accent-teaser-bg: var(--color-admin-ui-teaser-bg);
+  --accent-badge-bg: var(--color-admin-ui-badge-bg);
+  --accent-badge-text: var(--color-admin-ui-badge-text);
 }
 
 /* Sections without product colours keep the blue defaults: introduction,

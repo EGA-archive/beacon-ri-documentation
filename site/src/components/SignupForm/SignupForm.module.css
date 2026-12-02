@@ -1,0 +1,186 @@
+/* "Stay updated with Beacon": the team's form (2026-12-02). Colours from
+   tokens.css (--color-signup-*); sizes from the team's form CSS. It keeps its
+   own Beacon look, not the product colours of the page it opens on. */
+.form {
+  color: var(--color-signup-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.intro {
+  margin: 0 0 1.375rem;
+}
+
+.topics {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.step {
+  display: block;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  font-weight: 600;
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 0.875rem;
+  cursor: pointer;
+}
+
+/* Round checkboxes: an empty ring, filled with a white tick when chosen. */
+.topic input {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  border: 1.5px solid var(--color-signup-ring);
+  border-radius: 50%;
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.topic input:checked {
+  border-color: var(--color-signup-text);
+  background: var(--color-signup-text);
+}
+
+.topic input:checked::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid var(--color-white);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.rule {
+  margin: 10px 0 1.375rem;
+  border: 0;
+  border-top: 1px solid var(--color-signup-rule);
+}
+
+.email {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-signup-border);
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-signup-text);
+  font: inherit;
+}
+
+.email::placeholder {
+  color: var(--color-signup-placeholder);
+}
+
+.topic input:focus-visible,
+.email:focus-visible,
+.submit:focus-visible,
+.closeButton:focus-visible {
+  outline: 3px solid var(--color-signup-focus);
+  outline-offset: 2px;
+}
+
+/* Mailchimp's bot trap: off screen, never focused. */
+.trap {
+  position: absolute;
+  left: -5000px;
+}
+
+.submit {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: var(--space-3);
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-signup);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.submit:hover,
+.submit:active {
+  background: var(--color-signup-dark);
+}
+
+.footnote {
+  margin: var(--space-3) 0 0;
+  color: var(--color-signup-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* The pop-up (SignupDialog) */
+.dialog {
+  box-sizing: border-box;
+  width: min(36rem, calc(100vw - 2 * var(--space-4)));
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-signup-bg);
+  color: var(--color-signup-text);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+.dialogBox {
+  padding: 28px 28px 20px;
+}
+
+.dialogHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: 6px;
+}
+
+.dialogTitle {
+  margin: 0;
+  outline: none;
+  color: var(--color-signup);
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.closeButton {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-signup-muted);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: var(--color-signup);
+}
+
+@media (max-width: 30rem) {
+  .dialogBox {
+    padding: 22px var(--space-4) var(--space-4);
+  }
+
+  .dialogTitle {
+    font-size: 1.25rem;
+  }
+}

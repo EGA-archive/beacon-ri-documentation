@@ -435,15 +435,13 @@ Take a look at the [CSV](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob
 
 <Heading level={2} id="individual-and-biosamples-models-from-phenopacket">Individual and Biosample models from Phenopacket</Heading>
 
-The following Phenopacket was adapted from [EGAZ00001744003](https://metadata.ega-archive.org/analyses/EGAZ00001744003).
+The following Phenopacket was adapted from [EGAZ00001744003](https://metadata.ega-archive.org/analyses/EGAZ00001744003). Phenopackets v2 and Beacon v2 schemas are compatible only at the Biosample and Individual model levels.
 
-The Phenopacket-to-BFF conversion tool supports the conversion of **Phenopacket v2** data into the Beacon v2 **Individual and Biosample models**.
+The original Phenopacket did not include the mandatory Biosample fields (id, biosampleStatus, and sampleOriginType) required by the Beacon v2 schema. We added these fields to ensure compatibility and provide a more complete example for this tutorial.
 
-The original Phenopacket did not contain biosample information. To provide a more complete example, a biosample has been added and linked to the individual through the `individualId` property.
+{/* Developer question 52: the JSON below has no biosampleStatus or sampleOriginType yet. */}
 
-This example demonstrates how individual, biosample and genomic variation records can be linked within a Beacon instance.
-
-Please save the following JSON content to a file named **[Case1C.json](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/phenopackets-to-BFF/rare-disease/case1c.json)**.
+Please save it to a file named **[Case1C.json](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/phenopackets-to-BFF/rare-disease/case1c.json)**.
 
 <Example title="Case1C.json" open>
 

@@ -57,6 +57,12 @@ export default function OnThisPage({ headings, resources = [] }: OnThisPageProps
                       {r.resource}
                       <Icon name="arrow-right" size={14} />
                     </Link>
+                  ) : r.href?.startsWith("#") ? (
+                    // Something on this page, e.g. the Admin UI sign-up pop-up (#get-notified)
+                    <a className={styles.resource} href={r.href}>
+                      <Icon name="external-link" />
+                      {r.resource}
+                    </a>
                   ) : r.href ? (
                     <a className={styles.resource} href={r.href} target="_blank" rel="noopener noreferrer">
                       <Icon name="external-link" />

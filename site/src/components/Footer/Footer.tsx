@@ -16,15 +16,15 @@ const SPEC: FooterLink[] = [
 const EXPLORE: FooterLink[] = [
   { label: "EGA website", href: "https://ega-archive.org/" },
   { label: "Single Beacon Demo", href: "https://elixir-single-beacon-demo.ega-archive.org/" },
-  { label: "Beacon Network Demo" },
+  { label: "Beacon Network Demo", href: "https://impact-beacon-network-demo.ega-archive.org/" },
   { label: "EGA Github", href: "https://github.com/EGA-archive" },
 ];
 
 const SOCIAL: (FooterLink & { icon: IconName })[] = [
   { label: "Website", icon: "website" },
-  { label: "LinkedIn", icon: "linkedin" },
-  { label: "YouTube", icon: "youtube" },
-  { label: "X", icon: "x" },
+  { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/european-genome-phenome-archive-ega" },
+  { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@EGAarchive" },
+  { label: "X", icon: "x", href: "https://x.com/EGAarchive" },
 ];
 
 /**
@@ -134,7 +134,7 @@ export default function Footer() {
             <FooterAnchor label="Resources" href="/resources" className={styles.legalLink} />
           </li>
           <li>
-            <FooterAnchor label="Terms & Conditions" className={styles.legalLink} />
+            <FooterAnchor label="Terms & Conditions" href="https://ega-archive.org/legal-notice/" className={styles.legalLink} />
           </li>
         </ul>
       </div>

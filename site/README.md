@@ -109,7 +109,7 @@ optional, see `src/content/admin-ui/introduction.mdx`), `<ExploreLinks>`, `<Chec
 `columns={3}` for three per row),
 `<StepsOverview>`/`<Step>`, `<JumpCards>`/`<JumpCard>`, `<SectionHeading>`
 (heading with an icon), `<Heading level id>` (keeps an old anchor),
-`<Video youtube title>` (embedded YouTube video), `<ModeCards stack?>`/`<ModeCard mode>` (Single Beacon vs Beacon Network cards; `stack` puts them one under the other), `<ModeLabel mode>` (the coloured mode pill on its own), `<Ticks>` (ticked list without a box), `<Example title>` (a titled code example or output, closed until opened:
+`<Video youtube title>` (embedded YouTube video), `<ModeCards stack?>`/`<ModeCard mode>` (Single Beacon vs Beacon Network cards; `stack` puts them one under the other), `<ModeLabel mode>` (the coloured mode pill on its own), `<ProductTeaser section logo logoAlt title badge? href linkLabel>` (a box pointing to a related product, in that product's colours; e.g. the Admin UI "Coming Soon!" box at the end of the PI Introduction; `linkHref` sends the text link elsewhere, e.g. the sign-up form), `<SignupDialog />` (the "Stay updated with Beacon" Mailchimp form in a pop-up that opens from any link to `#get-notified`; list settings and topics in `src/content/signup.ts`), `<Ticks>` (ticked list without a box), `<Example title>` (a titled code example or output, closed until opened:
 use it for every such example; `icon` adds an image before the title), `<MethodBadge>` (GET/POST pill), `<MethodCards>`/`<MethodCard>` and
 `<EndpointDirectory>`/`<EndpointGroup>`/`<Endpoints>`/`<Endpoint>` (both in
 `src/content/pi-api/querying-the-api.mdx`).
