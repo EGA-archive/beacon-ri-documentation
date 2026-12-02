@@ -25,6 +25,7 @@ import { ModeCards, ModeCard, ModeLabel } from "../components/ModeCards/ModeCard
 import MethodBadge from "../components/MethodBadge/MethodBadge";
 import { MethodCards, MethodCard } from "../components/MethodCards/MethodCards";
 import SignupDialog from "../components/SignupForm/SignupDialog";
+import LogoGrid from "../components/LogoGrid/LogoGrid";
 import ProductTeaser from "../components/ProductTeaser/ProductTeaser";
 import { EndpointDirectory, EndpointGroup, Endpoints, Endpoint } from "../components/EndpointDirectory/EndpointDirectory";
 
@@ -83,5 +84,6 @@ export const mdxComponents: MDXComponents = {
   Endpoints,
   Endpoint,
   ProductTeaser,
+  LogoGrid,
   SignupDialog,
 };

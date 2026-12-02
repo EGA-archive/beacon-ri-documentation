@@ -1,0 +1,18 @@
+/* Sizes from the old site (LandingPage.css .collaborators-img): 50px high,
+   20px apart. No design yet. */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) 20px;
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.grid p {
+  display: contents; /* MDX wraps the images in a paragraph */
+}
+
+.grid img {
+  width: auto;
+  height: 50px;
+}

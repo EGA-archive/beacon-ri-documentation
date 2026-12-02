@@ -10,7 +10,7 @@
  *   design's SVG exists).
  */
 export const sections = [
-  { id: "introduction", name: "Introduction", prefix: "", icon: "beacon-project" },
+  { id: "introduction", name: "Home", prefix: "", icon: "beacon-project" },
   { id: "pi-api", name: "Beacon PI API", prefix: "pi", icon: "pi-api" },
   { id: "data-tools", name: "Beacon Data Tools", prefix: "data-tools", icon: "data-tools" },
   { id: "template-ui", name: "Beacon Template UI", prefix: "ui", icon: "template-ui" },
