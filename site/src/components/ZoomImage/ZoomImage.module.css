@@ -1,0 +1,182 @@
+/* The image as a button: same size and place as a plain image. */
+.trigger {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  vertical-align: top;
+  cursor: zoom-in;
+}
+
+/* The picture and its markers: markers are placed in % of this box */
+.frame {
+  position: relative;
+  display: block;
+}
+
+.trigger img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Hover and keyboard focus: a little bigger, lifted with a shadow */
+.trigger:hover img,
+.trigger:focus-visible img {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-zoom);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* "Click to enlarge": a small, light line under the image, right-aligned, so
+   it never covers the picture; it turns the product colour on hover. */
+.hint {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-grey-500); /* light grey: there, but quiet */
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.trigger:hover .hint,
+.trigger:focus-visible .hint {
+  color: var(--accent);
+}
+
+.hintTouch {
+  display: none;
+}
+
+/* Phones and tablets: "Tap to enlarge" */
+@media (hover: none) {
+  .hintPointer {
+    display: none;
+  }
+
+  .hintTouch {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger img,
+  .hint {
+    transition: none;
+  }
+
+  .trigger:hover img,
+  .trigger:focus-visible img {
+    transform: none;
+  }
+}
+
+/* The pop-up: the picture fitted to the screen, its description below */
+.dialog {
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.figure {
+  margin: 0;
+  text-align: center;
+  cursor: default;
+}
+
+/* Shrinks to the enlarged picture, so markers stay on target */
+.largeFrame {
+  display: inline-block;
+}
+
+.large {
+  display: block;
+  max-width: 92vw;
+  max-height: calc(94vh - 8rem);
+  width: auto;
+  height: auto;
+}
+
+.caption {
+  max-width: 60rem;
+  margin: var(--space-3) auto 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: flex;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--accent);
+}
+
+/* Numbered markers (results-interpretation: "mark both concepts"), in the
+   section's colour: an area of the image highlighted and underlined, and the
+   same number in the text next to the concept. */
+.mark {
+  position: absolute;
+  box-sizing: border-box;
+  border-bottom: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent); /* like a highlighter */
+  pointer-events: none;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  vertical-align: 0.1em;
+}
+
+/* On the image: the number sits just under the highlight's left end, so it
+   doesn't cover what it points at */
+.markerOnImage {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+}

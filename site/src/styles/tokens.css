@@ -37,6 +37,7 @@
   --color-template-ui: #3176b1;
   --color-template-ui-light: #d9ecf5;
   --color-template-ui-border: #99c9e1;
+  --color-template-ui-box-border: #d3eafa; /* card and box borders (team, 2026-12-03) */
   --color-template-ui-dark: #185177;
 
   --color-verifier: #02706b;
@@ -140,6 +141,7 @@
   --color-grey-300: #c4c4c4; /* "On this page" line; measured from the design, to be confirmed */
   --color-grey-500: #9facb5;
   --color-backdrop: rgb(0 0 0 / 50%); /* behind the mobile menu, as on the old site */
+  --shadow-zoom: 0 6px 18px rgb(0 0 0 / 18%); /* image lifted on hover */
 
   /* Roles: what the colours are used for */
   --bg-page: var(--color-white);
@@ -246,6 +248,11 @@
    default (decided 2026-12-02). Other sections use their --accent-border. */
 [data-section="tutorials"] {
   --box-border: var(--color-blue-icon);
+}
+
+/* Template UI boxes and cards: #D3EAFA (team, 2026-12-03) */
+[data-section="template-ui"] {
+  --box-border: var(--color-template-ui-box-border);
 }
 
 /* Search matches (in results and on the page): the product's border colour;

@@ -21,3 +21,15 @@
   background: var(--color-warning-bg);
   color: var(--color-warning-icon);
 }
+
+/* A label pill in place of the icon ("Example"), like the jump card's */
+.badge {
+  flex: none;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-blue-light); /* #4A88B1, as on the jump card */
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+}

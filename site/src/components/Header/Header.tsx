@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import Search from "../Search/Search";
@@ -12,8 +12,23 @@ type HeaderProps = {
 
 /** Top bar with the menu button (small screens only), the site title and the search (see Search). */
 export default function Header({ menuOpen, onMenuToggle, menuButtonRef }: HeaderProps) {
+  const headerRef = useRef<HTMLElement>(null);
+
+  // The bar is sticky, and taller on phones (the search wraps under the title):
+  // publish its real height so jumps to #anchors land below it (global.css).
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty("--sticky-header-height", `${header.offsetHeight}px`);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <button
         type="button"
         ref={menuButtonRef}

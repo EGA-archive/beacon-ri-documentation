@@ -1,10 +1,19 @@
 ---
-title: Installation
-heading: Installation Guide with Docker
+title: Installation Guide with Docker
 section: verifier
 order: 1
 numbered: true
+resources: true
 ---
+
+{/* Updated to the design (2026-12-03): four steps. The old section anchors stay. */}
+
+<StepsOverview title="Process Overview">
+<Step title="Clone or download the repository" to="#clone-or-download-the-repository" />
+<Step title="Create the environment file" to="#create-the-environment-file" />
+<Step title="Generate a secure Django secret key" to="#generate-a-secure-django-secret-key" />
+<Step title="Start the containers" to="#start-the-containers" />
+</StepsOverview>
 
 <Callout>
 
@@ -12,19 +21,17 @@ Remember that you have an instance of Beacon verifier v2 in this official [link]
 
 </Callout>
 
-<StepsOverview title="Process Overview">
-<Step title="Clone the repository" to="#clone-the-repository" />
-<Step title="Add an .env file" to="#add-an-env-file" />
-<Step title="Light up the containers" to="#light-up-the-containers" />
-</StepsOverview>
+## Clone or download the repository
 
-## Clone the repository
+<span id="clone-the-repository" />
 
 First of all, clone or download the repository to your computer:
 
 <CodeBlock><code>git clone <a href="https://github.com/EGA-archive/beacon-verifier-v2.git" target="_blank" rel="noopener noreferrer">https://github.com/EGA-archive/beacon-verifier-v2.git</a></code></CodeBlock>
 
-## Add an .env file
+## Create the environment file
+
+<span id="add-an-env-file" />
 
 Add an .env file inside the folder [verifierweb](https://github.com/EGA-archive/beacon-verifier-v2/blob/main/ui_image.png), with the next variables:
 
@@ -34,8 +41,9 @@ OIDC_RP_CLIENT_ID='your_client_id'
 OIDC_RP_CLIENT_SECRET='your_client_secret'
 ```
 
-We **strongly recommend** to modify the variable SECRET_KEY.
+## Generate a secure Django secret key
 
+We **strongly recommend** to modify the variable SECRET_KEY.\
 To generate a safe Django SECRET_KEY and copy it to `.env` file, you can install python django package with pip install Django and generate yours with a script like this:
 
 ```python
@@ -43,7 +51,9 @@ from django.core.management.utils import get_random_secret_key
 get_random_secret_key()
 ```
 
-## Light up the containers
+## Start the containers
+
+<span id="light-up-the-containers" />
 
 To light up the containers with beacon verifier v2 for development environment, execute the next command inside the root folder (where docker-compose is located at):
 

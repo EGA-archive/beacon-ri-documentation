@@ -4,6 +4,8 @@ import styles from "./StepsOverview.module.css";
 type StepsOverviewProps = {
   /** Small title above the row, e.g. "Process Overview" (not listed in "On this page"). */
   title: string;
+  /** A word before each number, e.g. "Step" → "Step 1. Settings" (design: Verifier, Using the Verifier). */
+  numberPrefix?: string;
   children: ReactNode;
 };
 
@@ -15,14 +17,17 @@ const MAX_PER_ROW = 5;
  * its section. Use with <Step>s. More than five steps wrap into even rows,
  * with no arrow before the first card of a row.
  */
-export function StepsOverview({ title, children }: StepsOverviewProps) {
+export function StepsOverview({ title, numberPrefix, children }: StepsOverviewProps) {
   const steps = Children.toArray(children).filter(isValidElement) as ReactElement<StepProps>[];
   const rows = Math.ceil(steps.length / MAX_PER_ROW);
   const perRow = Math.ceil(steps.length / rows);
   return (
     <div className={styles.overview}>
       <p className={styles.heading}>{title}</p>
-      <ol className={styles.steps} style={{ "--steps-per-row": perRow } as CSSProperties}>
+      <ol
+        className={styles.steps}
+        style={{ "--steps-per-row": perRow, ...(numberPrefix && { "--step-prefix": JSON.stringify(numberPrefix + " ") }) } as CSSProperties}
+      >
         {steps.map((step, i) => cloneElement(step, { rowStart: i % perRow === 0 }))}
       </ol>
     </div>

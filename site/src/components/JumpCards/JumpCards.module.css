@@ -18,14 +18,19 @@
   list-style: none;
 }
 
+/* Card spec from the team (2026-12-03): 50px high (a minimum, so two-line
+   labels fit), 8px padding, 16px between icon, label and arrow, 8px corners.
+   The 1.16px border of the spec draws as 1px on screen. */
 .card {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-4);
+  box-sizing: border-box;
   height: 100%;
-  padding: var(--space-3);
-  border: 1px solid var(--box-border, var(--accent-border)); /* the product's border colour (decided 2026-12-02); Tutorials: darker blue */
-  border-radius: var(--radius-sm);
+  min-height: 50px;
+  padding: var(--space-2);
+  border: 1px solid var(--box-border, var(--accent-border)); /* the product's border colour (decided 2026-12-02); Tutorials: darker blue; Template UI: #D3EAFA */
+  border-radius: var(--radius-md);
   color: var(--color-text);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
@@ -45,9 +50,10 @@
   color: var(--accent);
 }
 
+/* Left-aligned beside the icon (design: Template UI Functionality, 2026-12-03) */
 .label {
   flex: 1;
-  text-align: center;
+  text-align: left;
 }
 
 /* Three per row (Template UI Parameter Tables); one per row on phones */
@@ -71,7 +77,7 @@
   flex: none;
   padding: 1px var(--space-2);
   border-radius: var(--radius-pill);
-  background: var(--accent);
+  background: var(--color-blue-light); /* #4A88B1 (team, 2026-12-03) */
   color: var(--color-white);
   font-size: var(--font-size-xs);
   font-style: italic;

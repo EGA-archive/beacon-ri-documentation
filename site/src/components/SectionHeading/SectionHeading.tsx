@@ -13,6 +13,8 @@ type SectionHeadingProps = {
   toc?: string;
   /** "warning": the icon circle in the warning colours (security sections). */
   tone?: "warning";
+  /** A label pill in place of the icon circle, e.g. "Example" (design: Template UI Functionality). */
+  badge?: string;
   children: ReactNode;
 };
 
@@ -20,12 +22,16 @@ type SectionHeadingProps = {
 const MAX_ICON = 24;
 
 /** A ## section heading with an icon in a circle (designs: PI Configuration, Filtering Terms). */
-export default function SectionHeading({ icon = "placeholder", id, toc, tone, children }: SectionHeadingProps) {
+export default function SectionHeading({ icon = "placeholder", id, toc, tone, badge, children }: SectionHeadingProps) {
   return (
     <h2 className={styles.heading} id={id ?? slugify(textOf(children))} data-toc={toc}>
-      <span className={`${styles.icon} ${tone === "warning" ? styles.warning : ""}`}>
-        <Icon name={icon} size={icon === "placeholder" ? 18 : Math.min(icons[icon].width, MAX_ICON)} />
-      </span>
+      {badge ? (
+        <span className={styles.badge}>{badge}</span>
+      ) : (
+        <span className={`${styles.icon} ${tone === "warning" ? styles.warning : ""}`}>
+          <Icon name={icon} size={icon === "placeholder" ? 18 : Math.min(icons[icon].width, MAX_ICON)} />
+        </span>
+      )}
       <span>{children}</span>
     </h2>
   );

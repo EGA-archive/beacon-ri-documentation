@@ -4,7 +4,15 @@
   min-height: 100vh;
 }
 
+/* The menu stays in view while the page scrolls; when it's longer than the
+   window (a section opened), it scrolls on its own (2026-12-03). */
 .sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-sidebar);
 }
 

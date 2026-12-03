@@ -63,3 +63,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A screenshot inside a card (Single Beacon vs Beacon Network): full card
+   width, with a thin frame so its white edges don't melt into the card. */
+/* Only Markdown images (inside a paragraph), not the code blocks' copy icon */
+.body p img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}

@@ -2,12 +2,6 @@
 title: Single Beacon vs Beacon Network
 section: template-ui
 order: 6
-tocDepth: 3
-resources:
-  - label: Configuration File
-    href: /ui-configuration-file
-  - label: Parameter Tables
-    href: /ui-parameter-tables#core-beacon-and-configuration-setting
 ---
 
 {/* Old anchors of the two sections this page replaces (former Configuration and Features & Functionality pages). */}
@@ -43,8 +37,6 @@ For example:
 <ModeCards stack>
 <ModeCard mode="single">
 
-A Single Beacon deployment uses:
-
 ```json
 {
   "beaconType": "singleBeacon",
@@ -54,8 +46,6 @@ A Single Beacon deployment uses:
 
 </ModeCard>
 <ModeCard mode="network">
-
-A Beacon Network deployment uses:
 
 ```json
 {
@@ -75,44 +65,57 @@ Once these parameters are configured, the UI automatically adapts its content an
 
 When you access the Beacon Browser, the main page displays key information about the Beacon(s) available to you.
 
-<ModeCards>
+<ModeCards stack>
 <ModeCard mode="single">
 
 If you are browsing a **single Beacon**, you will see details specific to that Beacon, such as the organization name and URL, as well as the description of the datasets it contains.
+
+![Single Beacon main page: the Beacon Information tab (organization, organization and Beacon URLs, maturity, types of information) and the Datasets Information tab (list of datasets and the selected dataset's name and description)](/images/template-ui/ui-banner-single-vs-network-single-beacon.png)
 
 </ModeCard>
 <ModeCard mode="network">
 
 If you are browsing a **Beacon Network**, the page highlights the participating organizations by displaying their logos. This provides a quick visual overview of which institutions are part of the network.
 
+![Beacon Network main page: the Beacon Network Members panel with the logos of the participating organizations](/images/template-ui/ui-banner-single-vs-network-network-beacon.png)
+
 </ModeCard>
 </ModeCards>
 
-![Comparison of the Single Beacon and Beacon Network home pages](/images/template-ui/ui-banner-single-vs-network.png)
-
 ### Beacon Network Tab
-
-<ModeLabel mode="network" />
 
 When accessing a **Beacon Network**, an additional tab appears in the navigation bar. Selecting this tab opens a dedicated page with detailed information about each Beacon within the network.
 
-![Navigation bar comparison between Single Beacon and Beacon Network](/images/template-ui/ui-navigation-bar-single-vs-network.png)
+<ModeCards stack>
+<ModeCard mode="single">
+
+![Single Beacon navigation bar: the demo title with the AF Browser and About links, without a Network Members tab](/images/template-ui/ui-navigation-bar-single-vs-network-single-beacon.png)
+
+</ModeCard>
+<ModeCard mode="network">
+
+![Beacon Network navigation bar with the additional Network Members tab, and the page it opens: one card per Beacon with its API version, environment, organization, description and Website, Beacon API and Contact links](/images/template-ui/ui-navigation-bar-single-vs-network-network-beacon.png)
+
+</ModeCard>
+</ModeCards>
 
 ### Results Table
 
 The most significant changes are reflected in the results table.
 
-<ModeCards>
+<ModeCards stack>
 <ModeCard mode="single">
 
 In the **Single Beacon interface**, results are presented in a flat, dataset-centered table.
+
+![Single Beacon results table: one row per dataset, with its data visibility, number of results, a Details button and a contact link](/images/template-ui/ui-results-table-single-vs-network-single.png)
 
 </ModeCard>
 <ModeCard mode="network">
 
 In the **Beacon Network interface**, results are displayed in a hierarchical, expandable table. The table first presents summary information at the Beacon level (such as maturity level and number of datasets). Users can then expand each Beacon to view detailed information about the datasets it contains. This structure provides a clearer overview at the network level while maintaining access to dataset-level detail when needed.
 
+![Beacon Network results table: one row per Beacon with its maturity, data visibility, number of datasets and results; expanded Beacons list their datasets underneath, each with a Details button](/images/template-ui/ui-results-table-single-vs-network-network.png)
+
 </ModeCard>
 </ModeCards>
-
-![Results table comparison between Single Beacon and Beacon Network](/images/template-ui/ui-results-table-single-vs-network.png)

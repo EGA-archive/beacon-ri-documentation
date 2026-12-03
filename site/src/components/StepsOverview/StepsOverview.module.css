@@ -65,7 +65,7 @@
 }
 
 .title::before {
-  content: counter(step) ". ";
+  content: var(--step-prefix, "") counter(step) ". ";
 }
 
 .note {

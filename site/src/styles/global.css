@@ -49,6 +49,12 @@ code {
   white-space: nowrap;
 }
 
+/* Jumps to #anchors (On this page, links, search) land below the sticky top
+   bar instead of under it. */
+html {
+  scroll-padding-top: var(--sticky-header-height, var(--header-height));
+}
+
 /* Space above a heading when "On this page" jumps to it */
 h2[id],
 h3[id] {

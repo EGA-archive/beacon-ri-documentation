@@ -22,6 +22,9 @@ export const movedPages: Record<string, string> = {
   "/ri-tools-managing-data": "/data-tools-managing-data",
   // Beacon Template UI: "Features & Functionality" split in two (2026-12-01)
   "/ui-features-&-functionality": "/ui-functionality",
+  // Beacon Verifier: the two usage pages merged into "Using the Verifier" (2026-12-03)
+  "/verifier-using-the-ui": "/verifier-using-the-verifier",
+  "/verifier-using-from-command-line": "/verifier-using-the-verifier#using-the-verifier-from-the-command-line",
 };
 
 const PARAMETER_TABLES = "/ui-parameter-tables";

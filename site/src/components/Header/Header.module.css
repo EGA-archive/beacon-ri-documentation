@@ -1,4 +1,8 @@
+/* Stays at the top while the page scrolls (all screen sizes, 2026-12-03) */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -32,11 +36,7 @@
 }
 
 @media (max-width: 816px) {
-  /* Stays at the top so the burger button is always reachable */
   .header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
     flex-wrap: wrap;
     justify-content: flex-start;
     height: auto;
