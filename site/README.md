@@ -135,6 +135,13 @@ page keeps the text column.
 - Every colour, size and spacing comes from `src/styles/tokens.css`. Never
   hard-code a hex value in a component.
 
+## Google Search Console
+
+`public/google4ed23f51e4252872.html` verifies the site in Google Search Console
+(added 2026-12-03, for https://beacon-documentation-demo.ega-archive.org/).
+Don't delete, rename or edit it: Google re-checks it, and the site becomes
+unverified without it.
+
 ## Hosting note for DevOps
 
 `yarn build` produces static files in `build/`. Until pages are pre-rendered,

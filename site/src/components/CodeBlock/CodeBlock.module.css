@@ -24,7 +24,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text-success);
+  color: var(--accent); /* "Copied!" in the product colour (2026-12-03) */
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
