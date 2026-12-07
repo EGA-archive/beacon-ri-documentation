@@ -11,7 +11,10 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* a short row stretches to the full width, as in the design */
+  /* At least 11rem per card (2026-12-03): four per row in the text column,
+     three on a laptop, so labels and arrows have room. A short row still
+     stretches to the full width, as in the design. */
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--space-3);
   margin: 0;
   padding: 0;
@@ -28,7 +31,7 @@
   box-sizing: border-box;
   height: 100%;
   min-height: 50px;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3); /* 8px top/bottom as in the spec; 12px sides so the arrow isn't on the edge */
   border: 1px solid var(--box-border, var(--accent-border)); /* the product's border colour (decided 2026-12-02); Tutorials: darker blue; Template UI: #D3EAFA */
   border-radius: var(--radius-md);
   color: var(--color-text);
@@ -44,9 +47,12 @@
   background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
 }
 
+/* Every icon in the same 24px slot, so all labels start at the same place */
 .icon {
   display: flex;
   flex: none;
+  justify-content: center;
+  width: 24px;
   color: var(--accent);
 }
 
@@ -82,4 +88,9 @@
   font-size: var(--font-size-xs);
   font-style: italic;
   font-weight: var(--font-weight-regular);
+}
+
+/* The arrow keeps its size; the label wraps instead */
+.card > [aria-hidden="true"]:last-child {
+  flex: none;
 }

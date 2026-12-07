@@ -672,66 +672,96 @@ curl \
 
 ### List of endpoints
 
-#### Endpoints that accept all query parameters
+{/* Same endpoints as the PI (checked 2026-12-03: 52, same order), shown the
+    same way. The old sub-heading anchors stay. */}
+<span id="endpoints-that-accept-all-query-parameters" />
+<span id="endpoints-that-only-accept-filters-and-generic-parameters" />
+<span id="endpoints-that-only-accept-generic-parameters" />
+<span id="endpoints-that-don-t-accept-query-parameters" />
 
-- /api/g_variants
-- /api/individuals
+Beacon RI exposes multiple endpoints, organized by the type of supported query parameters.
 
-#### Endpoints that only accept filters and generic parameters
-
-- /api/analyses
-- /api/biosamples
-- /api/cohorts
-- /api/datasets
-- /api/runs
-
-#### Endpoints that only accept generic parameters
-
-- /api/filtering_terms
-- /api/analyses/\{id\}
-- /api/analyses/\{id\}/g_variants
-- /api/analyses/filtering_terms
-- /api/biosamples/\{id\}
-- /api/biosamples/\{id\}/analyses
-- /api/biosamples/\{id\}/g_variants
-- /api/biosamples/\{id\}/runs
-- /api/biosamples/filtering_terms
-- /api/cohorts/\{id\}
-- /api/cohorts/\{id\}/analyses
-- /api/cohorts/\{id\}/biosamples
-- /api/cohorts/\{id\}/g_variants
-- /api/cohorts/\{id\}/individuals
-- /api/cohorts/\{id\}/runs
-- /api/cohorts/filtering_terms
-- /api/datasets/\{id\}
-- /api/datasets/\{id\}/analyses
-- /api/datasets/\{id\}/biosamples
-- /api/datasets/\{id\}/g_variants
-- /api/datasets/\{id\}/individuals
-- /api/datasets/\{id\}/runs
-- /api/datasets/filtering_terms
-- /api/g_variants/\{id\}
-- /api/g_variants/\{id\}/analyses
-- /api/g_variants/\{id\}/biosamples
-- /api/g_variants/\{id\}/individuals
-- /api/g_variants/\{id\}/runs
-- /api/g_variants/filtering_terms
-- /api/individuals/\{id\}
-- /api/individuals/\{id\}/analyses
-- /api/individuals/\{id\}/biosamples
-- /api/individuals/\{id\}/g_variants
-- /api/individuals/\{id\}/runs
-- /api/individuals/filtering_terms
-- /api/runs/\{id\}
-- /api/runs/\{id\}/analyses
-- /api/runs/\{id\}/g_variants
-- /api/runs/filtering_terms
-
-#### Endpoints that don’t accept query parameters
-
-- /api
-- /api/info
-- /api/service-info
-- /api/configuration
-- /api/entry_types
-- /api/map
+<EndpointDirectory>
+<EndpointGroup title="Endpoints accepting all query parameters" description="Support generic parameters and all filters.">
+<Endpoints>
+<Endpoint path="/api/g_variants">Genomic variant queries.</Endpoint>
+<Endpoint path="/api/individuals">Individual-level queries.</Endpoint>
+</Endpoints>
+</EndpointGroup>
+<EndpointGroup title="Endpoints accepting filters and generic parameters" description="Support generic parameters and relevant filters.">
+<Endpoints>
+<Endpoint path="/api/analyses">Analysis queries.</Endpoint>
+<Endpoint path="/api/biosamples">Biosample queries.</Endpoint>
+<Endpoint path="/api/cohorts">Cohort queries.</Endpoint>
+<Endpoint path="/api/datasets">Dataset queries.</Endpoint>
+<Endpoint path="/api/runs">Run queries.</Endpoint>
+</Endpoints>
+</EndpointGroup>
+<EndpointGroup title="Endpoints accepting only generic parameters" description="Support only the five generic parameters (e.g. pagination, schema, granularity)." wide>
+<Endpoints>
+<Endpoint path="/api/filtering_terms">Retrieve available filtering terms.</Endpoint>
+</Endpoints>
+<Endpoints name="Analyses">
+<Endpoint path="/api/analyses/{id}" />
+<Endpoint path="/api/analyses/{id}/g_variants" />
+<Endpoint path="/api/analyses/filtering_terms" />
+</Endpoints>
+<Endpoints name="Biosamples">
+<Endpoint path="/api/biosamples/{id}" />
+<Endpoint path="/api/biosamples/{id}/analyses" />
+<Endpoint path="/api/biosamples/{id}/g_variants" />
+<Endpoint path="/api/biosamples/{id}/runs" />
+<Endpoint path="/api/biosamples/filtering_terms" />
+</Endpoints>
+<Endpoints name="Cohorts">
+<Endpoint path="/api/cohorts/{id}" />
+<Endpoint path="/api/cohorts/{id}/analyses" />
+<Endpoint path="/api/cohorts/{id}/biosamples" />
+<Endpoint path="/api/cohorts/{id}/g_variants" />
+<Endpoint path="/api/cohorts/{id}/individuals" />
+<Endpoint path="/api/cohorts/{id}/runs" />
+<Endpoint path="/api/cohorts/filtering_terms" />
+</Endpoints>
+<Endpoints name="Datasets">
+<Endpoint path="/api/datasets/{id}" />
+<Endpoint path="/api/datasets/{id}/analyses" />
+<Endpoint path="/api/datasets/{id}/biosamples" />
+<Endpoint path="/api/datasets/{id}/g_variants" />
+<Endpoint path="/api/datasets/{id}/individuals" />
+<Endpoint path="/api/datasets/{id}/runs" />
+<Endpoint path="/api/datasets/filtering_terms" />
+</Endpoints>
+<Endpoints name="Genomic variants">
+<Endpoint path="/api/g_variants/{id}" />
+<Endpoint path="/api/g_variants/{id}/analyses" />
+<Endpoint path="/api/g_variants/{id}/biosamples" />
+<Endpoint path="/api/g_variants/{id}/individuals" />
+<Endpoint path="/api/g_variants/{id}/runs" />
+<Endpoint path="/api/g_variants/filtering_terms" />
+</Endpoints>
+<Endpoints name="Individuals">
+<Endpoint path="/api/individuals/{id}" />
+<Endpoint path="/api/individuals/{id}/analyses" />
+<Endpoint path="/api/individuals/{id}/biosamples" />
+<Endpoint path="/api/individuals/{id}/g_variants" />
+<Endpoint path="/api/individuals/{id}/runs" />
+<Endpoint path="/api/individuals/filtering_terms" />
+</Endpoints>
+<Endpoints name="Runs">
+<Endpoint path="/api/runs/{id}" />
+<Endpoint path="/api/runs/{id}/analyses" />
+<Endpoint path="/api/runs/{id}/g_variants" />
+<Endpoint path="/api/runs/filtering_terms" />
+</Endpoints>
+</EndpointGroup>
+<EndpointGroup title="Endpoints accepting no query parameters" description="Do not support query parameters." wide>
+<Endpoints>
+<Endpoint path="/api">API root.</Endpoint>
+<Endpoint path="/api/info">Beacon information.</Endpoint>
+<Endpoint path="/api/service-info">Service status and details.</Endpoint>
+<Endpoint path="/api/configuration">Beacon configuration.</Endpoint>
+<Endpoint path="/api/entry_types">Available entry types.</Endpoint>
+<Endpoint path="/api/map">Endpoint directory (map).</Endpoint>
+</Endpoints>
+</EndpointGroup>
+</EndpointDirectory>

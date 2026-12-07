@@ -14,6 +14,12 @@ type ExampleProps = {
    * follows a link to it (e.g. an old #value-error link).
    */
   id?: string;
+  /**
+   * The anchor of the section this example belongs to (its heading's id): the
+   * bar opens when someone jumps to that section, e.g. from a jump card or
+   * "On this page", so they land on the open example (Phenopacket Examples).
+   */
+  openWith?: string;
   /** "error": a bar about an error, with the warning icon and the error colours. */
   tone?: "error";
   /** Markdown: usually one code block, plus any note about it. */
@@ -33,7 +39,7 @@ type ExampleProps = {
  *
  * </Example>
  */
-export default function Example({ title, open, icon, id, tone, children }: ExampleProps) {
+export default function Example({ title, open, icon, id, openWith, tone, children }: ExampleProps) {
   const ref = useRef<HTMLDetailsElement>(null);
 
   // Open the bar when the page is opened at its anchor (the page then
@@ -51,6 +57,28 @@ export default function Example({ title, open, icon, id, tone, children }: Examp
     window.addEventListener("hashchange", onJump);
     return () => window.removeEventListener("hashchange", onJump);
   }, [id]);
+
+  // Open the bar when its section is jumped to. Clicks are watched too, so a
+  // second click on the same link reopens it after the reader closed it (the
+  // address doesn't change then, so there's no hashchange).
+  useEffect(() => {
+    if (!openWith) return;
+    const openBar = () => {
+      if (ref.current) ref.current.open = true;
+    };
+    if (decodeURIComponent(location.hash.slice(1)) === openWith) openBar();
+    const onHash = () => decodeURIComponent(location.hash.slice(1)) === openWith && openBar();
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.("a[href^='#']");
+      if (link && decodeURIComponent(link.getAttribute("href")!.slice(1)) === openWith) openBar();
+    };
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
+  }, [openWith]);
 
   return (
     <details

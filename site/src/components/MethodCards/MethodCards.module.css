@@ -32,13 +32,6 @@
   padding-left: var(--space-5);
 }
 
-/* A highlighted word in the list (the design's "filters") */
-.body strong {
-  padding: 0 0.125rem;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
-}
-
 /* Narrow card: less room kept free for the copy button */
 .body pre {
   padding-right: var(--space-6);

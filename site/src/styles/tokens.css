@@ -38,6 +38,21 @@
   --color-template-ui-light: #d9ecf5;
   --color-template-ui-border: #99c9e1;
   --color-template-ui-box-border: #d3eafa; /* card and box borders (team, 2026-12-03) */
+  /* Menu: a section's pages on hover (team, 2026-12-07) */
+  --color-pi-menu-hover-bg: #ffdeda;
+  --color-pi-menu-hover-text: #be4207;
+  --color-data-tools-menu-hover-bg: #bfcee0;
+  --color-data-tools-menu-hover-text: #000000;
+  --color-template-ui-menu-hover-bg: #b3defd;
+  --color-template-ui-menu-hover-text: #185177;
+  --color-data-models-menu-bg: #e3ecf4; /* Data Models menu (team, 2026-12-07) */
+  --color-data-models-menu-text: #3089b5;
+  --color-data-models-menu-selected-text: #00527a;
+  --color-data-models-menu-hover-bg: #c8ddea; /* derived: the normal background with 15% of the text blue */
+  --color-verifier-menu-hover-bg: #caebe7;
+  --color-verifier-menu-hover-text: #02706b;
+  --color-admin-ui-menu-hover-bg: #fbe7c4;
+  --color-admin-ui-menu-hover-text: #b96c02;
   --color-template-ui-dark: #185177;
 
   --color-verifier: #02706b;
@@ -238,10 +253,34 @@
    never borrows them from the page around it, e.g. its menu while a
    Verifier page is open. The products below then set their own. */
 [data-section] {
+  /* no menu-hover colours unless the section sets them (falls back to white) */
+  --menu-hover-bg: initial;
+  --menu-hover-text: initial;
   --accent: var(--color-navy);
   --accent-light: var(--color-blue-wash);
   --accent-strong: var(--color-navy);
   --accent-border: var(--color-blue-pale);
+}
+
+/* Data Models: menu colours only (team, 2026-12-07); its pages keep the
+   default blue. Selected page: white with the darker blue text. */
+#site-menu [data-section="data-models"] {
+  --accent: var(--color-data-models-menu-text);
+  --accent-light: var(--color-data-models-menu-bg);
+  --accent-strong: var(--color-data-models-menu-selected-text);
+  --menu-hover-bg: var(--color-data-models-menu-hover-bg);
+  --menu-hover-text: var(--color-data-models-menu-selected-text);
+}
+
+/* In the menu only, Tutorials and Reference Implementation use the Data Tools
+   colours (team, 2026-12-07). Their pages keep the default blue. */
+#site-menu [data-section="tutorials"],
+#site-menu [data-section="reference-implementation"] {
+  --accent: var(--color-data-tools);
+  --accent-light: var(--color-data-tools-light);
+  --accent-strong: var(--color-data-tools-dark);
+  --menu-hover-bg: var(--color-data-tools-menu-hover-bg);
+  --menu-hover-text: var(--color-data-tools-menu-hover-text);
 }
 
 /* Tutorials: overview and card boxes get a darker blue border than the pale
@@ -265,6 +304,8 @@
 
 [data-section="pi-api"] {
   --accent: var(--color-pi);
+  --menu-hover-bg: var(--color-pi-menu-hover-bg);
+  --menu-hover-text: var(--color-pi-menu-hover-text);
   --accent-light: var(--color-pi-light);
   --accent-border: var(--color-pi-border);
   --search-highlight: var(--accent-border);
@@ -273,6 +314,8 @@
 
 [data-section="data-tools"] {
   --accent: var(--color-data-tools);
+  --menu-hover-bg: var(--color-data-tools-menu-hover-bg);
+  --menu-hover-text: var(--color-data-tools-menu-hover-text);
   --accent-light: var(--color-data-tools-light);
   --accent-border: var(--color-data-tools-border);
   --search-highlight: var(--accent-border);
@@ -281,6 +324,8 @@
 
 [data-section="template-ui"] {
   --accent: var(--color-template-ui);
+  --menu-hover-bg: var(--color-template-ui-menu-hover-bg);
+  --menu-hover-text: var(--color-template-ui-menu-hover-text);
   --accent-light: var(--color-template-ui-light);
   --accent-border: var(--color-template-ui-border);
   --search-highlight: var(--accent-border);
@@ -289,6 +334,8 @@
 
 [data-section="verifier"] {
   --accent: var(--color-verifier);
+  --menu-hover-bg: var(--color-verifier-menu-hover-bg);
+  --menu-hover-text: var(--color-verifier-menu-hover-text);
   --accent-light: var(--color-verifier-light);
   --accent-border: var(--color-verifier-border);
   --search-highlight: var(--accent-border);
@@ -297,6 +344,8 @@
 
 [data-section="admin-ui"] {
   --accent: var(--color-admin-ui);
+  --menu-hover-bg: var(--color-admin-ui-menu-hover-bg);
+  --menu-hover-text: var(--color-admin-ui-menu-hover-text);
   --accent-light: var(--color-admin-ui-light);
   --accent-border: var(--color-admin-ui-border);
   --search-highlight: var(--accent-border);

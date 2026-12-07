@@ -11,7 +11,11 @@ type HeaderProps = {
 };
 
 /** Top bar with the menu button (small screens only), the site title and the search (see Search). */
-export default function Header({ menuOpen, onMenuToggle, menuButtonRef }: HeaderProps) {
+export default function Header({
+  menuOpen,
+  onMenuToggle,
+  menuButtonRef,
+}: HeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
 
   // The bar is sticky, and taller on phones (the search wraps under the title):
@@ -21,7 +25,10 @@ export default function Header({ menuOpen, onMenuToggle, menuButtonRef }: Header
     if (!header) return;
     const root = document.documentElement;
     const observer = new ResizeObserver(() => {
-      root.style.setProperty("--sticky-header-height", `${header.offsetHeight}px`);
+      root.style.setProperty(
+        "--sticky-header-height",
+        `${header.offsetHeight}px`
+      );
     });
     observer.observe(header);
     return () => observer.disconnect();
@@ -41,7 +48,7 @@ export default function Header({ menuOpen, onMenuToggle, menuButtonRef }: Header
         <span className="visually-hidden">Open menu</span>
       </button>
       <Link to="/" className={styles.title}>
-        Beacon v2 PI / RI documentation
+        CRG Beacon Documentation
       </Link>
       <Search />
     </header>

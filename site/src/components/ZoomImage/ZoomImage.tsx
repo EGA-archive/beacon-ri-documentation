@@ -1,9 +1,14 @@
-import { createContext, useContext, useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ImgHTMLAttributes, type ReactNode } from "react";
 import Icon from "../Icon/Icon";
 import styles from "./ZoomImage.module.css";
 
 /** Turned off inside components whose images aren't worth enlarging (LogoGrid). */
 export const ZoomContext = createContext(true);
+
+/** Images inside are shown as they are: not clickable, not enlargeable (MDX: <NoZoom>…</NoZoom>). */
+export function NoZoom({ children }: { children: ReactNode }) {
+  return <ZoomContext.Provider value={false}>{children}</ZoomContext.Provider>;
+}
 
 /** An area of the image to point out, in % of the image's width and height. */
 export type ImageMark = { n: number; x: number; y: number; w: number; h: number };
@@ -51,13 +56,13 @@ export default function ZoomImage({ src, alt = "", marks = [], ...rest }: ZoomIm
     if (open) dialogRef.current?.showModal();
   }, [open]);
 
-  if (!zoomable || !src) return <img src={src} alt={alt} {...rest} />;
+  if (!zoomable || !src) return <img src={src} alt={alt} loading="lazy" {...rest} />;
 
   return (
     <>
       <button type="button" className={styles.trigger} onClick={() => setOpen(true)} aria-label={`Enlarge image: ${alt}`}>
         <span className={styles.frame}>
-          <img src={src} alt={alt} {...rest} />
+          <img src={src} alt={alt} loading="lazy" {...rest} />
           <Marks marks={marks} />
         </span>
         <span className={styles.hint} aria-hidden="true">

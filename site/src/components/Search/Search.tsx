@@ -112,6 +112,22 @@ export default function Search() {
           }}
           onKeyDown={onKeyDown}
         />
+        {/* Our own clear button, in the site's icon style (the browser's is hidden) */}
+        {query && (
+          <button
+            type="button"
+            className={styles.clear}
+            // mousedown: keep the focus in the field, so the list stays open
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
+              setQuery("");
+              inputRef.current?.focus();
+            }}
+          >
+            <Icon name="close" size={14} />
+            <span className="visually-hidden">Clear search</span>
+          </button>
+        )}
       </label>
 
       {showList && (

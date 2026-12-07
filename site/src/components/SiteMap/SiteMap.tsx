@@ -15,7 +15,7 @@ import styles from "./SiteMap.module.css";
  */
 export default function SiteMap() {
   useEffect(() => {
-    document.title = "Sitemap | Beacon documentation";
+    document.title = "Sitemap | CRG Beacon Documentation";
   }, []);
 
   return (

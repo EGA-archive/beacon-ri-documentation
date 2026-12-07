@@ -25,6 +25,29 @@
   font-size: var(--font-size-sm);
 }
 
+/* Hide the browser's own × (it doesn't match the site's icons) */
+.field input::-webkit-search-cancel-button,
+.field input::-webkit-search-decoration {
+  appearance: none;
+}
+
+/* Our clear button: the site's thin "close" icon, in the field's grey */
+.clear {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.clear:hover,
+.clear:focus-visible {
+  color: var(--color-text);
+}
+
 .field:focus-within {
   outline: 2px solid var(--color-white);
   outline-offset: 1px;

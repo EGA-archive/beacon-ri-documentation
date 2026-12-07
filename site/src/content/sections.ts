@@ -11,6 +11,8 @@
  */
 export const sections = [
   { id: "introduction", name: "Home", prefix: "", icon: "beacon-project" },
+  // Menu colours only (tokens.css); its pages keep the default blue. Icon: none yet (2026-12-07).
+  { id: "data-models", name: "Data Models", prefix: "data-models", icon: "placeholder" },
   { id: "pi-api", name: "Beacon PI API", prefix: "pi", icon: "pi-api" },
   { id: "data-tools", name: "Beacon Data Tools", prefix: "data-tools", icon: "data-tools" },
   { id: "template-ui", name: "Beacon Template UI", prefix: "ui", icon: "template-ui" },

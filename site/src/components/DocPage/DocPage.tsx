@@ -35,7 +35,7 @@ export default function DocPage({ page }: { page: Page }) {
   useEffect(() => {
     // "Introduction" exists in every section, so the tab also names the section.
     const parts = title === section.name ? [title] : [title, section.name];
-    document.title = [...parts, "Beacon documentation"].join(" | ");
+    document.title = [...parts, "CRG Beacon Documentation"].join(" | ");
     // A new page starts at the top, unless the address points to a section
     // (e.g. an old link to /pi-configuration#test-mode): then go there.
     // Collapsible bars with that anchor have opened themselves by now.

@@ -1,6 +1,7 @@
 # Beacon documentation site (new)
 
-The rebuilt documentation site. It replaces `docu-app/` page by page.
+The rebuilt documentation site. It replaced the old `docu-app/`, which was
+removed on 2026-12-07 once every page had moved (the old site is in git history).
 
 ## Commands
 
