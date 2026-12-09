@@ -176,6 +176,8 @@ Local logo files can be placed in `client/public/assets/logos/`.
 
 To replace an existing logo without modifying `config.json`, deployers can replace the corresponding image file while retaining the filename and path already referenced in the configuration.
 
+After replacing a local logo file, rebuild the UI (see [Deployment](/ui-deployment)), because logo files are included in the built application.
+
 Alternatively, logo fields can reference an external HTTP or HTTPS URL.
 
 Ensure that local files and external URLs are accessible from the deployed application.
@@ -659,7 +661,7 @@ The example represents the contents of the `ui` object in `config.json`. For pro
 
 <SectionHeading icon="entry-types-filters" id="entry-types-common-filters-and-genomic-annotations-settings">Entry Types, Common Filters and Genomic Annotations</SectionHeading>
 
-This section describes how deployers can configure the preferred order of Beacon entry types and customize the Common Filters and Genomic Annotations sections in the Beacon Template UI.
+This section describes how deployers can configure the preferred order of Beacon entry types and customize the Common Filters and Genomic Annotations sections of the Helper Panel in the Beacon Template UI.
 
 Entry type identifiers must be compatible with the connected Beacon. Common Filters allow deployers to organize predefined filtering terms into categories, while Genomic Annotations allow configurable genomic query examples to be grouped into categories.
 
@@ -727,7 +729,7 @@ The validation schema defines the accepted formats, maximum numbers of configura
       <td>`ui.commonFilters.filterLabels[category][].scopes`</td>
       <td>Defines the scopes associated with a filtering term.</td>
       <td>Array of non-empty strings.</td>
-      <td>Optional.<br /><br />An empty array is accepted.<br /><br />Example:<br /><br />`["individual", "cohort", "individuals"]`<br /><br />When provided, scope values should correspond to those supported by the connected Beacon. The schema does not validate the values against the Beacon API.</td>
+      <td>Optional.<br /><br />An empty array is accepted.<br /><br />Example:<br /><br />`["individual", "cohort"]`<br /><br />When provided, scope values should correspond to those supported by the connected Beacon: they depend on the entry types of its API, which may use singular or plural names. The schema does not validate the values against the Beacon API.</td>
     </tr>
     <tr>
       <td>`ui.genomicAnnotations`</td>

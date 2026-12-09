@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import SmartLink from "../components/SmartLink/SmartLink";
+import EntryTypesSchema from "../components/EntryTypesSchema/EntryTypesSchema";
 import InlineCode from "../components/InlineCode/InlineCode";
 import ZoomImage, { MarkedImage, Marker, NoZoom } from "../components/ZoomImage/ZoomImage";
 import CodeBlock from "../components/CodeBlock/CodeBlock";
@@ -40,6 +41,7 @@ import { EndpointDirectory, EndpointGroup, Endpoints, Endpoint } from "../compon
 export const mdxComponents: MDXComponents = {
   a: SmartLink,
   img: ZoomImage,
+  EntryTypesSchema,
   code: InlineCode,
   MarkedImage,
   NoZoom,

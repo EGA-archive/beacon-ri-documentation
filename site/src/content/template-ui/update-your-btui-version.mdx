@@ -36,13 +36,64 @@ Pull the latest changes using Git, check out the desired release, or clone the n
 
 **Important:** Since `config.json` is tracked by Git, local modifications may conflict with `git pull`. Keep a backup and resolve any Git conflicts before continuing.
 
-Alternatively, clone the new version into a separate directory and restore your existing configuration after reviewing it for compatibility with the new release.
-
 ## Review Configuration Changes
 
 Compare your saved `config.json` with `client/config/config.example.json` and the validation schema from the new release.
 
 Add or update configuration fields if required, and restore any custom logo files.
+
+### If the Configuration File Changed Between Versions
+
+A new version can rename, add or remove settings in `config.json`. When your saved `config.json` no longer matches the new version:
+
+- The UI doesn't start. The page only shows: "The application could not start because its configuration is invalid or could not be loaded."
+- The browser console (developer tools) lists every setting the new version doesn't accept, after "Invalid runtime configuration", e.g. `"variationType" is not allowed`.
+- Check the release notes and `client/config/config.example.json` of the new version, update `config.json`, and refresh the browser. To check the file without starting the UI, see [Validation of the Config File](/ui-configuration-file#configuration-validation).
+
+For example, from version 1.1.1 to version 2.0.0 these settings changed:
+
+<table>
+  <thead>
+    <tr>
+      <th>Version 1.1.1</th>
+      <th>Version 2.0.0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`variationType`: a list of objects with `jsonName` and `displayName`</td>
+      <td>`variantType`: a list of strings, e.g. `["SNP", "DEL"]`</td>
+    </tr>
+    <tr>
+      <td>`queryCoordinatesAre0Based`, default `true`</td>
+      <td>`enableZeroBasedQueryInput`, default `false`</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.showAminoacidChange`</td>
+      <td>`ui.genomicQueries.queryByAminoacidChange`</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.aminoAcidNotation`: required when amino-acid change queries are enabled (the example file lists the three-letter codes, `Ter` and `Xaa`)</td>
+      <td>Optional: when it's left out, a default list is used with the three-letter codes, the one-letter codes, `Ter` and `*` (no `Xaa`)</td>
+    </tr>
+    <tr>
+      <td>`ui.genomicQueries.genomicQueryBuilder` (with `showAlternateBases`): required</td>
+      <td>Removed: delete `genomicQueryBuilder`</td>
+    </tr>
+    <tr>
+      <td>`ui.logos.founders`: at most 3 logos</td>
+      <td>At most 6 logos</td>
+    </tr>
+  </tbody>
+</table>
+
+<Callout tone="warning">
+
+**Check the default:** the 0-based setting changed its default as well as its name. If you used 0-based coordinates in version 1.1.1 (the default then), set `"enableZeroBasedQueryInput": true` in version 2.0.0. If you leave it out, the UI uses 1-based coordinates.
+
+</Callout>
+
+See [Parameter Tables](/ui-parameter-tables) for every setting of the current version.
 
 ## Rebuild and Restart the UI
 

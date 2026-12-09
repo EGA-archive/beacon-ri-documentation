@@ -32,7 +32,7 @@ docker exec beaconprod python -m beacon.connections.mongo.extract_filtering_term
 
 If you want to enable filtering for fields that aren’t auto-detected or don’t use ontologies (e.g., simple alphanumeric fields like `libraryStrategy`), you can add them manually.
 
-Execute the following command:
+First open the MongoDB shell and log in, as shown in steps 1 and 2 of [Add Synonyms to Ontologies Manually](#manually-add-synonyms-to-ontologies). Then execute the following command:
 
 ```javascript
 db.filtering_terms.insertMany([

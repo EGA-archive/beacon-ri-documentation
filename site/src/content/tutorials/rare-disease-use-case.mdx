@@ -193,7 +193,7 @@ The mapping between our data and the beacon model would look like:
   </tbody>
 </table>
 
-The first thing we should check it’s if we have the mandatory information for the Dataset model, which is id and name. As we have, we can now [fill in the CSV](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/datasets.csv) with all the information.
+The first thing we should check is whether we have the mandatory information for the Dataset model, which is id and name. As we have it, we can now [fill in the CSV](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/templates/datasets.csv) with all the information.
 
 We can see that most of the metadata and properties have a direct match, except the dataUseConditions property.\
 In our metadata we have string but the property type is [duoDataUse](https://docs.genomebeacons.org/schemas-md/obj/duoDataUse/), so we’ll have to find the [DUO code](https://ega-archive.org/access/data-access-committee/data-use-ontology/) that means Data may be used freely for non-commercial research and educational activities. We’ll choose:
@@ -221,7 +221,6 @@ In the beacon model the term duoDataUse has four different properties:
 
 - id
 - label
-- description
 - modifiers
 - version
 
@@ -229,10 +228,10 @@ To correctly include our information to the CSV we’ll need to use the columns:
 
 - dataUseConditions|duoDataUse|id
 - dataUseConditions|duoDataUse|label
-- dataUseConditions|duoDataUse|description
+- dataUseConditions|duoDataUse|modifiers|id
 - dataUseConditions|duoDataUse|version
 
-Take a look to our final [CSV](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/examples/Rare-diseases/datasets.csv).
+Take a look at our final [CSV](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/csv/examples/Rare-diseases/datasets.csv).
 
 <Heading level={2} id="Analysis-model-creation">Analysis model creation</Heading>
 
@@ -290,7 +289,7 @@ And let’s try to match as much as possible to the [analysis model](https://doc
 <table>
   <thead>
     <tr>
-      <th>Dataset Beacon<br />Model Term</th>
+      <th>Analysis Beacon<br />Model Term</th>
       <th>Property <br />Type</th>
       <th>EGA Metadata <br />field</th>
       <th>Content</th>
@@ -370,7 +369,7 @@ It seems we’ll have enough data to include Runs into our beacon instance:
 <table>
   <thead>
     <tr>
-      <th>Dataset Beacon<br />Model Term</th>
+      <th>Run Beacon<br />Model Term</th>
       <th>Property <br />Type</th>
       <th>EGA Metadata <br />field</th>
       <th>Content</th>
@@ -392,7 +391,7 @@ It seems we’ll have enough data to include Runs into our beacon instance:
     <tr>
       <td>runDate</td>
       <td>string</td>
-      <td>run creation</td>
+      <td>run creation date</td>
       <td>2021-10-22</td>
     </tr>
     <tr>
@@ -409,7 +408,7 @@ But there are other terms from Runs that we can fill with the metadata we have a
 <table>
   <thead>
     <tr>
-      <th>Dataset Beacon<br />Model Term</th>
+      <th>Run Beacon<br />Model Term</th>
       <th>Property <br />Type</th>
       <th>EGA Metadata <br />field</th>
       <th>Content</th>
@@ -419,13 +418,13 @@ But there are other terms from Runs that we can fill with the metadata we have a
     <tr>
       <td>platform</td>
       <td>string</td>
-      <td>Technology</td>
+      <td>Technologies</td>
       <td>Illumina</td>
     </tr>
     <tr>
       <td>platformModel</td>
       <td>id,label</td>
-      <td>Technology</td>
+      <td>Technologies</td>
       <td>Illumina HiSeq 2000</td>
     </tr>
   </tbody>
@@ -439,7 +438,7 @@ The following Phenopacket was adapted from [EGAZ00001744003](https://metadata.eg
 
 The original Phenopacket did not include the mandatory Biosample fields (id, biosampleStatus, and sampleOriginType) required by the Beacon v2 schema. We added these fields to ensure compatibility and provide a more complete example for this tutorial.
 
-{/* Developer question 52: the JSON below has no biosampleStatus or sampleOriginType yet. */}
+{/* Developer question 44: the JSON below has no biosampleStatus or sampleOriginType yet. */}
 
 Please save it to a file named **[Case1C.json](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/phenopackets-to-BFF/rare-disease/case1c.json)**.
 
@@ -787,7 +786,7 @@ As we have already moved our CSVs to the *./csv/use_case_RD/* we only need to ru
 docker exec -it ri-tools python csv_to_bff.py
 ```
 
-In the folder *./output_docs/use_case_RD_output/* will find two json. These files contain our run and dataset information in Beacon Friendly Format.
+In the folder *./output_docs/use_case_RD_output/* you will find two JSON files. These files contain our run and dataset information in Beacon Friendly Format.
 
 ### Conversion from Phenopacket
 

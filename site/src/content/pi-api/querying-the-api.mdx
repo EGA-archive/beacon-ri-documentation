@@ -54,7 +54,7 @@ You can find further introduction to Beacon parameters in [Beacon v2 Documentati
 
 <Heading level={2} id="pi-get-method"><MethodBadge method="GET" decorative /> GET Method</Heading>
 
-GET method is a bit more limited, as this method only accepts request parameters, five generic parameters and ontology filters.
+GET method is a bit more limited, as this method only accepts request parameters, six generic parameters and ontology filters.
 
 <Heading level={3} id="get-query-parameters">Query parameters</Heading>
 
@@ -93,6 +93,11 @@ These are the defined set of parameters (key-value pair) attached to the end of 
       <td><code>limit</code></td>
       <td>integer (Limit) ≥ 0<br /><br />Default: <code>10</code><br /><br />Max: <code>100</code></td>
       <td><code>limit=10</code></td>
+    </tr>
+    <tr>
+      <td><code>testMode</code></td>
+      <td>boolean (TestMode)<br /><br />Default: <code>false</code></td>
+      <td><code>testMode=false</code></td>
     </tr>
   </tbody>
 </table>
@@ -311,7 +316,7 @@ http://localhost:5050/api/g_variants?geneId=KRAS&aminoacidChange=Thr130Met
 
 <Heading level={2} id="pi-post-method"><MethodBadge method="POST" decorative /> POST Method</Heading>
 
-In POST method requests, the endpoints accept all generic parameters and all the filters, apart from the request parameters.
+In POST method requests, the endpoints accept all generic parameters and all the filters, in addition to the request parameters.
 
 <Heading level={3} id="post-query-parameters">Query parameters</Heading>
 
@@ -332,21 +337,21 @@ In POST method requests, the endpoints accept all generic parameters and all the
     <tr>
       <td rowSpan={2}><code>pagination</code> object (Pagination)<br /><br />Items:<ul><li><code>skip</code></li><li><code>limit</code></li></ul></td>
       <td>integer (Skip) ≥ 0<br />Default: 0</td>
-      <td><code>skip=0</code></td>
+      <td><code>"skip": 0</code></td>
     </tr>
     <tr>
       <td>integer (Limit) ≥ 0<br />Default: 10<br />Max: 100</td>
-      <td><code>limit=10</code></td>
+      <td><code>"limit": 10</code></td>
     </tr>
     <tr>
       <td><code>requestedGranularity *</code></td>
       <td>string (Granularity)<br />Default: "boolean"<br />Enum: "boolean" "count" "record"</td>
-      <td><code>requestedGranularity="record"</code></td>
+      <td><code>"requestedGranularity": "record"</code></td>
     </tr>
     <tr>
       <td><code>testMode</code></td>
       <td>boolean (TestMode)<br />Default: false</td>
-      <td><code>testMode=false</code></td>
+      <td><code>"testMode": false</code></td>
     </tr>
   </tbody>
 </table>
@@ -365,67 +370,67 @@ In POST method requests, the endpoints accept all generic parameters and all the
     <tr>
       <td><code>start</code></td>
       <td>integer &lt;int64&gt; ≥ 0<br /><br />(or comma-separated integers)</td>
-      <td><code>start=16050074</code></td>
+      <td><code>"start": [16050074]</code></td>
     </tr>
     <tr>
       <td><code>end</code></td>
       <td>integer &lt;int64&gt; ≥ 0<br /><br />(or comma-separated integers)</td>
-      <td><code>end=16052080</code></td>
+      <td><code>"end": [16052080]</code></td>
     </tr>
     <tr>
       <td><code>assemblyId</code></td>
       <td>string</td>
-      <td><code>assemblyId=GRCh38</code></td>
+      <td><code>"assemblyId": "GRCh38"</code></td>
     </tr>
     <tr>
       <td><code>referenceName</code></td>
       <td>integer &lt;int64&gt; ≥ 0</td>
-      <td><code>referenceName=22</code></td>
+      <td><code>"referenceName": "22"</code></td>
     </tr>
     <tr>
       <td><code>referenceBases</code></td>
       <td>string</td>
-      <td><code>referenceBases=G</code></td>
+      <td><code>"referenceBases": "G"</code></td>
     </tr>
     <tr>
       <td><code>alternateBases</code></td>
       <td>string</td>
-      <td><code>alternateBases=A</code></td>
+      <td><code>"alternateBases": "A"</code></td>
     </tr>
     <tr>
       <td><code>variantMinLength</code></td>
       <td>integer &lt;int64&gt; ≥ 0</td>
-      <td><code>variantMinLength=5</code></td>
+      <td><code>"variantMinLength": 5</code></td>
     </tr>
     <tr>
       <td><code>variantMaxLength</code></td>
       <td>integer &lt;int64&gt; ≥ 0</td>
-      <td><code>variantMaxLength=2</code></td>
+      <td><code>"variantMaxLength": 2</code></td>
     </tr>
     <tr>
       <td><code>geneId</code></td>
       <td>string</td>
-      <td><code>geneId=CCNL2</code></td>
+      <td><code>"geneId": "CCNL2"</code></td>
     </tr>
     <tr>
       <td><code>aminoacidChange</code></td>
       <td>string</td>
-      <td><code>aminoacidChange=p.Thr130Met</code></td>
+      <td><code>"aminoacidChange": "p.Thr130Met"</code></td>
     </tr>
     <tr>
       <td><code>variantType</code></td>
       <td>string</td>
-      <td><code>variantType=SNP</code></td>
+      <td><code>"variantType": "SNP"</code></td>
     </tr>
     <tr>
       <td><code>genomicAlleleShortForm</code></td>
       <td>string</td>
-      <td><code>genomicAlleleShortForm=NC_000022.11:g.16050075A&gt;G</code></td>
+      <td><code>"genomicAlleleShortForm": "NC_000022.11:g.16050075A&gt;G"</code></td>
     </tr>
     <tr>
       <td><code>clinicalRelevance</code></td>
       <td>string</td>
-      <td><code>clinicalRelevance=pathogenic</code></td>
+      <td><code>"clinicalRelevance": "pathogenic"</code></td>
     </tr>
   </tbody>
 </table>
@@ -463,7 +468,7 @@ filters: [
 
 <Callout>
 
-You can either make a query with a scope field for each of the filters or just not insert the scope in the filter object. If scope is not stated, then, the scope of the filter will be the same than the endpoint being queried.
+You can either make a query with a scope field for each of the filters or just not insert the scope in the filter object. If scope is not stated, then, the scope of the filter will be the same as the endpoint being queried.
 
 </Callout>
 
@@ -807,7 +812,7 @@ Beacon PI exposes multiple endpoints, organized by the type of supported query p
 <Endpoint path="/api/runs">Run queries.</Endpoint>
 </Endpoints>
 </EndpointGroup>
-<EndpointGroup title="Endpoints accepting only generic parameters" description="Support only the five generic parameters (e.g. pagination, schema, granularity)." wide>
+<EndpointGroup title="Endpoints accepting only generic parameters" description="Support only the six generic parameters (e.g. pagination, schema, granularity)." wide>
 <Endpoints>
 <Endpoint path="/api/filtering_terms">Retrieve available filtering terms.</Endpoint>
 </Endpoints>

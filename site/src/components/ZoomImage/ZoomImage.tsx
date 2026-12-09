@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type ImgHTMLAttributes, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type ReactNode } from "react";
 import Icon from "../Icon/Icon";
 import styles from "./ZoomImage.module.css";
 
@@ -39,7 +39,14 @@ function Marks({ marks }: { marks: ImageMark[] }) {
   );
 }
 
-type ZoomImageProps = ImgHTMLAttributes<HTMLImageElement> & { marks?: ImageMark[] };
+type ZoomImageProps = ImgHTMLAttributes<HTMLImageElement> & {
+  marks?: ImageMark[];
+  /** false: no "Click to enlarge" line (when one hint covers several images). */
+  hint?: boolean;
+  /** The enlarged image is still fitted to the screen, but never wider than
+   * this (CSS length), so short, wide images don't open huge (EntryTypesSchema). */
+  zoomMaxWidth?: string;
+};
 
 /**
  * Every Markdown image in the content (screenshots, diagrams): it grows a
@@ -47,7 +54,7 @@ type ZoomImageProps = ImgHTMLAttributes<HTMLImageElement> & { marks?: ImageMark[
  * pop-up when clicked, with its description underneath (decided 2026-12-03).
  * In MDX, `<MarkedImage src alt marks={[…]} />` adds numbered areas.
  */
-export default function ZoomImage({ src, alt = "", marks = [], ...rest }: ZoomImageProps) {
+export default function ZoomImage({ src, alt = "", marks = [], hint = true, zoomMaxWidth, ...rest }: ZoomImageProps) {
   const zoomable = useContext(ZoomContext);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -65,15 +72,18 @@ export default function ZoomImage({ src, alt = "", marks = [], ...rest }: ZoomIm
           <img src={src} alt={alt} loading="lazy" {...rest} />
           <Marks marks={marks} />
         </span>
-        <span className={styles.hint} aria-hidden="true">
-          <span className={styles.hintPointer}>Click to enlarge</span>
-          <span className={styles.hintTouch}>Tap to enlarge</span>
-        </span>
+        {hint && (
+          <span className={styles.hint} aria-hidden="true">
+            <span className={styles.hintPointer}>Click to enlarge</span>
+            <span className={styles.hintTouch}>Tap to enlarge</span>
+          </span>
+        )}
       </button>
       {open && (
         <dialog
           ref={dialogRef}
-          className={styles.dialog}
+          className={`${styles.dialog} ${zoomMaxWidth ? styles.capped : ""}`}
+          style={zoomMaxWidth ? ({ "--zoom-max-width": zoomMaxWidth } as CSSProperties) : undefined}
           aria-label={alt || "Enlarged image"}
           onClose={() => setOpen(false)}
           // A click outside the picture (on the dimmed backdrop) closes it.

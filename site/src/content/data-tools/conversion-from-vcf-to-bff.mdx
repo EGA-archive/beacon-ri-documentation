@@ -68,7 +68,7 @@ The **populations.json** will allow you to add how you annotated all the allele 
 
 <Example title="Example 1: Population with Genotype reads" open>
 
-For VCF files containing aggregated data (e.g., total population only), your populations.json should look like:
+For VCF files containing aggregated data (e.g., total population only) with counts per genotype, your populations.json should look like:
 
 ```json
 {
@@ -92,7 +92,7 @@ For VCF files containing aggregated data (e.g., total population only), your pop
 
 <Example title="Example 2: Population with single allele reads">
 
-For VCF files containing aggregated data (e.g., total population only), your populations.json should look like:
+For VCF files containing aggregated data (e.g., total population only) with counts per single allele, your populations.json should look like:
 
 ```json
 {
@@ -206,9 +206,9 @@ You can input some parameters with the execution of the script, to set some of t
 '-i', '--input', default="files/vcf/files_to_read/*.vcf.gz"
 ```
 
-This command will do the conversion from VCF to BFF and will load the final BFF documents into a mongoDB inside a container. This is done for memory size usage.
+This command will do the conversion from VCF to BFF and will load the final BFF documents into a MongoDB inside a container. This is done for memory size usage.
 
-After that, if needed, export your documents from the mongoDB to your machine as a BFF file (json) using this command:
+After that, if needed, export your documents from the MongoDB to your machine as a BFF file (json) using this command:
 
 ```bash
 docker exec ri-tools mongoexport --jsonArray --uri "mongodb://root:example@127.0.0.1:27017/beacon?authSource=admin" --collection genomicVariations > genomicVariations.json
@@ -218,7 +218,7 @@ This will generate the final BFF file (json) for the `genomicVariations` collect
 
 <Callout>
 
-If you are using the ri-tools image directly into Beacon PI API or Beacon v2 RI API you won’t need to mongoexport the .json files unless you specifically need them for any other purpose, as the MongoDB instance for the API will already be filled with the variants.
+If you are using the ri-tools image directly into the Beacon PI API or the Reference Implementation you won’t need to mongoexport the .json files unless you specifically need them for any other purpose, as the MongoDB instance for the API will already be filled with the variants.
 
 </Callout>
 
@@ -230,11 +230,11 @@ If you need to do more conversions and you don’t want to keep the variants ins
 docker exec ri-tools-mongo /bin/bash -c 'mongo beacon -u root -p example --authenticationDatabase admin --eval "db.genomicVariations.deleteMany({})"'
 ```
 
-At this point, you should have your data ready to be injected into the Beacon v2 RI API.
+At this point, you should have your data ready to be injected into the Reference Implementation.
 
 ### Case level data conversion
 
-If you are converting with the paramater **case_level_data** to True, this will add data into two collections: **targets** and **caseLevelData**. If you need to export the variants to insert them in another mongoDB, you will need to export these two collections as well, by executing the next commands:
+If you are converting with the parameter **case_level_data** to True, this will add data into two collections: **targets** and **caseLevelData**. If you need to export the variants to insert them in another MongoDB, you will need to export these two collections as well, by executing the next commands:
 
 ```bash
 docker exec ri-tools mongoexport --jsonArray --uri "mongodb://root:example@127.0.0.1:27017/beacon?authSource=admin" --collection caseLevelData > caseLevelData.json

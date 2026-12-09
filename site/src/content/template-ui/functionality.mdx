@@ -7,10 +7,10 @@ order: 7
 {/* The design opens with this text, without a heading; the old anchor stays. */}
 <span id="building-and-submitting-queries" />
 
-The Beacon Template UI provides different ways to search for data, depending on the Entry Types and query options supported by the connected Beacon API.
+The Beacon Template UI provides different ways to search for data, depending on the Result Types and query options supported by the connected Beacon API.
 
 <JumpCards title="UI elements to build your query" columns={3}>
-  <JumpCard icon="data-visibility-maturity" to="#select-an-entry-type">Select an Entry Type</JumpCard>
+  <JumpCard icon="data-visibility-maturity" to="#select-an-entry-type">Select a Result Type</JumpCard>
   <JumpCard icon="genomic-search-query-builder" to="#genomic-search-genomic-query-builder">Genomic Search & Genomic Query Builder</JumpCard>
   <JumpCard icon="response-granularity" to="#genomic-annotations-molecular-effects">Genomic Annotations & Molecular Effects</JumpCard>
   <JumpCard icon="dataset-detailed-table" to="#filtering-terms-common-filters-all-filtering-terms">Filtering Terms, Common Filters & All Filtering Terms</JumpCard>
@@ -21,11 +21,11 @@ The Beacon Template UI provides different ways to search for data, depending on 
   <JumpCard badge="Example" to="#example:-building-a-genomic-query">Building a Genomic Query</JumpCard>
 </JumpCards>
 
-<SectionHeading icon="data-visibility-maturity" id="select-an-entry-type">Select an Entry Type</SectionHeading>
+<SectionHeading icon="data-visibility-maturity" id="select-an-entry-type">Select a Result Type</SectionHeading>
 
-Users begin by selecting an **Entry Type (Result Type)**, which determines the type of data being queried, such as genomic variants, individuals, biosamples, or datasets. The available Entry Types are determined from the endpoints exposed through the connected Beacon API's `/map` endpoint and may vary between deployments.
+Users begin by selecting a **Result Type** (a Beacon entry type), which determines the type of data being queried, such as genomic variants, individuals, biosamples, or datasets. The available Result Types are determined from the endpoints exposed through the connected Beacon API's `/map` endpoint and may vary between deployments.
 
-**An Entry Type must always be selected before submitting a query.** Users can change the selected Result Type using the corresponding selector in the search interface.
+**A Result Type must always be selected before submitting a query.** Users can change the selected Result Type using the corresponding selector in the search interface.
 
 For more technical information about Entry Types and how data is organized in Beacon, refer to the [Understanding the Beacon Data Model](/beacon-data-model) documentation.
 
@@ -37,7 +37,7 @@ For more technical information about Entry Types and how data is organized in Be
   playsInline
   controls
   preload="metadata"
-  aria-label="Demonstration of the Beacon UI Entry Type selector"
+  aria-label="Demonstration of the Beacon UI Result Type selector"
   style={{ maxWidth: "100%" }}
 ></video>
 
@@ -124,7 +124,7 @@ Filtering Terms can be ontology-based, alphanumeric, or custom terms, depending 
 
 <SectionHeading icon="allele-frequency-results" id="alphanumeric-filters">Alphanumeric Filters</SectionHeading>
 
-Unlike ontology-based filters, which can generally be selected directly, **alphanumeric filters** require users to specify a value and an operator. Depending on the selected filter, the available operators may include greater than `(>)`, equal to `(=)`, not equal to `(≠)`, contains, or does not contain.
+Unlike ontology-based filters, which can generally be selected directly, **alphanumeric filters** require users to specify a value and an operator. The available operators are greater than `(>)`, less than `(<)`, equal to `(=)`, not equal to `(≠)`, contains and does not contain.
 
 For example, if **Medical History** is available as a text-based filter, users could select the **contains** operator and enter `cancer` to search for records containing that term in the relevant field.
 
@@ -146,7 +146,7 @@ Once the operator and value are provided, users can add the filter to their quer
 
 Filtering Terms can be associated with one or more **scopes**, which indicate the type of data to which a filter applies, such as individuals, biosamples, or genomic variations.
 
-When a Filtering Term supports multiple scopes, the interface automatically selects a default based on the currently selected Entry Type, where possible. Users can review and change the scope in the **All Filtering Terms** table.
+When a Filtering Term supports multiple scopes, the interface automatically selects a default based on the currently selected Result Type, where possible. Users can review and change the scope in the **All Filtering Terms** table.
 
 This allows users to apply the same Filtering Term to different types of data, depending on the scopes supported by the connected Beacon API.
 
@@ -178,7 +178,7 @@ Users can combine one genomic query with one or more Filtering Terms when suppor
 
 Filtering conditions follow the Beacon specification's **AND logic**, meaning that results must satisfy all the applied conditions.
 
-The **Query Applied** section displays the selected criteria, allowing users to review their query, remove individual filters, or clear the selected filters before submitting another search. The Entry Type remains selected because it is required for every query.
+The **Query Applied** section displays the selected criteria, allowing users to review their query, remove individual filters, or clear the selected filters before submitting another search. The Result Type remains selected because it is required for every query.
 
 Once the query is ready, users can submit it by clicking the **Search** button. The interface sends the request to the connected Beacon API and displays the returned results according to the available response granularity.
 
@@ -188,7 +188,7 @@ If users modify the query parameters after submitting a search, the previous res
 
 For example, a user interested in genomic variants associated with the `BRAF` gene can:
 
-- Select **Genomic Variants** as the Entry Type.
+- Select **Genomic Variants** as the Result Type.
 - Open the Genomic Query Builder, select Gene ID, and enter `BRAF`.
 - Add the genomic query to the search.
 - Optionally add one or more Filtering Terms to refine the search.

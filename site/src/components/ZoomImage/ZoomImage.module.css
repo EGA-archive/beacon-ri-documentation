@@ -119,6 +119,12 @@
   height: auto;
 }
 
+/* zoomMaxWidth: still fitted to the screen, but never wider than this, so
+   short, wide images don't open huge. */
+.capped .large {
+  max-width: min(92vw, var(--zoom-max-width));
+}
+
 .caption {
   max-width: 60rem;
   margin: var(--space-3) auto 0;

@@ -1,0 +1,61 @@
+/* The layout follows the width the schema actually has (container queries),
+   not the window, so the menu and "On this page" columns are accounted for. */
+.schema {
+  margin: var(--space-4) 0 var(--space-5);
+  container-type: inline-size;
+}
+
+/* Phones: one column, cards in reading order (the column wrappers step aside) */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.column {
+  display: contents;
+}
+
+.card :global(img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Two balanced columns (team, 2026-12-07) */
+@container (min-width: 26rem) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .card {
+    order: 0 !important; /* column order as written */
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.credits {
+  width: min(18rem, 100%);
+  height: auto;
+}
+
+.hint {
+  color: var(--color-grey-500);
+  font-size: var(--font-size-xs);
+}
