@@ -27,3 +27,8 @@
 .external:active .icon path {
   stroke-width: 1.5;
 }
+
+/* A link whose address isn't known yet: "(link needed)", as elsewhere */
+.missing {
+  color: var(--color-text-muted);
+}

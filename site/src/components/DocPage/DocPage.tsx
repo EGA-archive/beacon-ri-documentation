@@ -24,7 +24,9 @@ function visibleText(el: HTMLElement): string {
 
 export default function DocPage({ page }: { page: Page }) {
   const { Content, title, section, banner, path, numbered, tocDepth } = page;
-  const product = productName(section.id);
+  // The product's name above the heading; sections without one may show their own name.
+  const product =
+    productName(section.id) ?? ("nameAbovePages" in section && section.nameAbovePages ? section.name : undefined);
   const articleRef = useRef<HTMLElement>(null);
   const [headings, setHeadings] = useState<TocHeading[]>([]);
   // Words from a search result (?q=…) are highlighted in the product colour.

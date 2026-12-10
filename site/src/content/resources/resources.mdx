@@ -7,18 +7,34 @@ wide: true
 
 <CardGrid>
 
+{/* Order and layout from the Resources design (2026-12-10). The grid fills
+    itself: cards can be added or removed, and `wide` makes a card two columns
+    wide (Sara, 2026-12-10). Names follow the menu: "Beacon PI API" and
+    "Reference Implementation" (Sara, 2026-12-10). */}
+
 <Card icon="beacon-project" title="Beacon Project" explore="/">
 
 - [Beacon Website](https://genomebeacons.org/)
 - [Beacon V2 Spec Documentation](https://docs.genomebeacons.org/)
-- [Beacon V2 Spec Github](https://github.com/ga4gh-beacon/beacon-v2/)
+- [Beacon V2 Spec Github](https://github.com/ga4gh/beacon)
 - [GA4GH Website](https://www.ga4gh.org/product/beacon/)
+
+</Card>
+
+<Card icon="data-models" title="Data Models" explore="/beacon-data-model" wide>
+
+- [EUCAIM Website](https://cancerimage.eu/)
+- [EUCAIM Schema Github](https://github.com/EGA-archive/EUCAIM-Schema)
+- [EUCAIM Handbook](https://eucaim.gitbook.io/handbook)
+- [Data Tools Output_docs EUCAIM](https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs/EUCAIM)
+- [EUCAIM Dashboard](https://dashboard.eucaim.cancerimage.eu/)
 
 </Card>
 
 <Card icon="pi-api" title="Beacon PI API" explore="/pi-introduction">
 
 - [Beacon PI Github](https://github.com/EGA-archive/beacon2-pi-api)
+- [Beacon PI API Example]()
 
 </Card>
 
@@ -49,11 +65,18 @@ wide: true
 
 <Card icon="tutorials" title="Tutorials" explore="/create-your-beacon">
 
-- [BTUI Walkthrough Video](https://www.youtube.com/watch?v=nXMr_DXtzI8)
-- [IMPaCT Workshop Video](https://www.youtube.com/watch?v=F2eEFT00To0)\
-  _(in Spanish)_
+{/* The design's order (IMPaCT slides, BTUI video, Verifier video), plus
+    the English slides and the IMPaCT video, kept with the other IMPaCT
+    items (team, 2026-12-10). */}
+
 - [IMPaCT Workshop Slides](https://impact-data.bsc.es/files/events/Taller-4-Despliegue-de-Beacons-e-integraci%C3%B3n-de-Beacon-Network.pdf)\
   _(in Spanish)_
+- [IMPaCT Workshop Slides](/files/impact-workshop-slides-en.pdf)\
+  _(in English)_
+- [IMPaCT Workshop Video](https://www.youtube.com/watch?v=F2eEFT00To0)\
+  _(in Spanish)_
+- [BTUI Walkthrough Video](https://www.youtube.com/watch?v=nXMr_DXtzI8)
+- [Verifier Walkthrough Video]()
 
 </Card>
 
@@ -67,6 +90,9 @@ wide: true
 {/* Beacon Admin UI: no card until the Admin UI is released (decided 2026-12-09).
     Add it here then. */}
 
+{/* The design has "Explore section" here too; left out while there is no
+    Other EGA Resources section to open (team, 2026-12-10). */}
+
 <Card icon="other-resources" title="Other EGA Resources">
 
 - [EGA Allele Frequency Browser](https://af-beacon.ega-archive.org/)
@@ -74,10 +100,8 @@ wide: true
 
 </Card>
 
-</CardGrid>
-
 <Banner
-  icon="beacon-project"
+  icon="puzzle"
   title="Let us know if you have a Beacon instance and would like to join a larger Beacon Network!"
   qr="/images/qrcode.png"
   qrAlt="QR code linking to the Beacon instance registration form"
@@ -86,3 +110,5 @@ wide: true
 [Fill in this form](https://docs.google.com/forms/d/e/1FAIpQLScORwEVRAlsa8qe9SerKZLGy6qjphApjsHXC8-EcaOrUpW8tw/viewform)
 
 </Banner>
+
+</CardGrid>

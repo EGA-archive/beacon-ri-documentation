@@ -3,6 +3,7 @@ import SmartLink from "../components/SmartLink/SmartLink";
 import EntryTypesSchema from "../components/EntryTypesSchema/EntryTypesSchema";
 import InlineCode from "../components/InlineCode/InlineCode";
 import ZoomImage, { MarkedImage, Marker, NoZoom } from "../components/ZoomImage/ZoomImage";
+import MissingImage from "../components/MissingImage/MissingImage";
 import CodeBlock from "../components/CodeBlock/CodeBlock";
 import Callout from "../components/Callout/Callout";
 import Card from "../components/Card/Card";
@@ -44,6 +45,7 @@ export const mdxComponents: MDXComponents = {
   EntryTypesSchema,
   code: InlineCode,
   MarkedImage,
+  MissingImage,
   NoZoom,
   Marker,
   pre: CodeBlock,

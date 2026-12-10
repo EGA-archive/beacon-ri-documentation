@@ -1,0 +1,48 @@
+---
+title: Other Data Model Integrations
+section: data-models
+order: 1
+slug: /other-data-model-integrations
+resources:
+  - label: EUCAIM website
+    href: https://cancerimage.eu/
+  - label: EUCAIM Handbook
+    href: https://eucaim.gitbook.io/handbook
+  - label: EUCAIM Schema Github
+    href: https://github.com/EGA-archive/EUCAIM-Schema
+  - label: Data Tools output_docs EUCAIM
+    href: https://github.com/EGA-archive/beacon2-ri-tools-v2/tree/main/output_docs/EUCAIM
+  - label: European Genomic Data Infrastructure (GDI) project
+    href: https://gdi.onemilliongenomes.eu/
+---
+
+{/* New page (2026-12-10), from the design docs/.designs/data-model/
+    other-data-model-integrations.png. Text as in the design; the design's
+    "Other Data Models Integrations" is "Other Data Model Integrations" here,
+    and "specialised" is "specialized" (American English). Resources: the
+    design's four EUCAIM links (same addresses as on the Resources page) plus
+    the GDI website (given by the team 2026-12-10). Diagram: the team's SVG
+    (2026-12-10). */}
+
+## Introduction
+
+In addition to the default GA4GH Beacon v2 data model, Beacon can integrate alternative data models to support specialized domains and represent data that falls outside the scope of the default model.
+
+These integrations in the Production Implementation API extend the use of the Beacon framework to different research contexts while maintaining a common approach to data discovery and querying.
+
+This section introduces the additional data models currently supported or under development, describing their purpose, main concepts, and relationships through high-level overview diagrams.
+
+As new integrations become available, they will be documented here.
+
+<SectionHeading icon="imaging-data-model">Beacon v2 Imaging Data Model</SectionHeading>
+
+The Beacon v2 Imaging Data Model extends the use of Beacon to the discovery of medical imaging data and its associated clinical metadata.
+
+Developed in the context of the **[European Cancer Imaging Initiative (EUCAIM)](https://cancerimage.eu/)**, this model provides a structured way to represent imaging-related information, supporting the discovery of imaging resources alongside relevant clinical context.
+
+{/* More room above the diagram: it sat too close to the text (2026-12-10). */}
+<div style={{ paddingTop: "var(--space-5)" }}>
+
+![Overview of the Beacon v2 Imaging Data Model: Collections (Dataset Metadata) describe the Patients (Patient ID, Sex); each Patient links to a Disease (Disease ID, Diagnosis, Treatment, Age at Diagnosis), which leads to a Tumor (Tumor ID, Biomarkers, Cancer Stage, Assessment) and an Image Study (Image Study ID, Modality, Body Part, Manufacturer, Acquisition Date)](/images/data-model/beacon-v2-imaging-data-model.svg)
+
+</div>

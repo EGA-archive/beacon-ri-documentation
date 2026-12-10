@@ -9,10 +9,17 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Even rows of up to five cards (the count per row is set by the component) */
+/* One card under the other, with ↓ arrows, unless more fit side by side
+   (below). Rows are as even as possible: the component sets --per-row-N, the
+   cards per row when at most N fit, and data-row-starts on the first card of
+   each row. */
+.overview {
+  container: steps / inline-size;
+}
+
 .steps {
   display: grid;
-  grid-template-columns: repeat(var(--steps-per-row, 5), minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: 1fr; /* every card as tall as the tallest, across rows too */
   gap: var(--space-5);
   margin: 0;
@@ -32,22 +39,85 @@
 }
 
 .step + .step::before {
-  content: "→";
+  content: "↓";
   position: absolute;
-  top: 50%;
-  left: calc(-1 * var(--space-5) / 2);
+  top: calc(-1 * var(--space-5) / 2);
+  left: 50%;
   transform: translate(-50%, -50%);
 }
 
-/* The first card of a row has no arrow before it */
-.step.rowStart::before {
-  content: none;
+/* N cards per row once N cards of at least 7.75rem and their gaps fit:
+   N × 7.75rem + (N − 1) × 1.5rem (2026-12-09). 7.75rem (124px) is the
+   longest word in any step title, "Implementation" (98px in bold 12px), plus
+   the card's padding and border, so whole words fit. In each layout the first
+   card of a row has no arrow. */
+@container steps (min-width: 17rem) {
+  .steps {
+    grid-template-columns: repeat(var(--per-row-2), minmax(0, 1fr));
+  }
+
+  .step + .step::before {
+    content: "→";
+    top: 50%;
+    left: calc(-1 * var(--space-5) / 2);
+  }
+
+  .step[data-row-starts~="2"]::before {
+    content: none;
+  }
 }
 
-/* The whole card is a link to its section */
+@container steps (min-width: 26.25rem) {
+  .steps {
+    grid-template-columns: repeat(var(--per-row-3), minmax(0, 1fr));
+  }
+
+  .step + .step::before {
+    content: "→";
+  }
+
+  .step[data-row-starts~="3"]::before {
+    content: none;
+  }
+}
+
+@container steps (min-width: 35.5rem) {
+  .steps {
+    grid-template-columns: repeat(var(--per-row-4), minmax(0, 1fr));
+  }
+
+  .step + .step::before {
+    content: "→";
+  }
+
+  .step[data-row-starts~="4"]::before {
+    content: none;
+  }
+}
+
+@container steps (min-width: 44.75rem) {
+  .steps {
+    grid-template-columns: repeat(var(--per-row-5), minmax(0, 1fr));
+  }
+
+  .step + .step::before {
+    content: "→";
+  }
+
+  .step[data-row-starts~="5"]::before {
+    content: none;
+  }
+}
+
+/* The whole card is a link to its section. Narrow cards: long words are
+   hyphenated ("Implemen-tation"), and any word still too long breaks rather
+   than spilling out of the card (2026-12-09). */
 .link {
   flex: 1;
+  min-width: 0;
   padding: var(--space-3);
+  hyphens: auto;
+  overflow-wrap: anywhere;
   border-radius: inherit;
   color: inherit;
   text-decoration: none;
@@ -84,8 +154,7 @@
   }
 
   .step + .step::before,
-  .step.rowStart + .step::before,
-  .step + .step.rowStart::before {
+  .step + .step[data-row-starts]::before {
     content: "↓";
     top: calc(-1 * var(--space-5) / 2);
     left: 50%;

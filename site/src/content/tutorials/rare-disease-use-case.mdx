@@ -438,7 +438,7 @@ The following Phenopacket was adapted from [EGAZ00001744003](https://metadata.eg
 
 The original Phenopacket did not include the mandatory Biosample fields (id, biosampleStatus, and sampleOriginType) required by the Beacon v2 schema. We added these fields to ensure compatibility and provide a more complete example for this tutorial.
 
-{/* Developer question 44: the JSON below has no biosampleStatus or sampleOriginType yet. */}
+{/* Developer question 45: the JSON below has no biosampleStatus or sampleOriginType yet. */}
 
 Please save it to a file named **[Case1C.json](https://github.com/EGA-archive/beacon2-ri-tools-v2/blob/main/phenopackets-to-BFF/rare-disease/case1c.json)**.
 
@@ -760,7 +760,6 @@ allele_counts=False # Variable still in test, leave it as False for now.
 reference_genome='GRCh37' # Choose one between NCBI36, GRCh37, GRCh38
 datasetId='EGAD00001008392'
 case_level_data=False
-exact_heterozygosity=False
 num_rows=5
 verbosity=False # This variable, if True, will make the program run slower but give logs about all the skipped variants and the reason why.
 ```
@@ -775,7 +774,6 @@ Let’s continue with the parameters for the VCF.
 - From the header of the VCF we know that the variants belong to GRCh37.
 - *datasetId* must match the ID in the *dataset.csv* for the mapping of the variant and metadata to be correct. So, in our case we need to fill in datasetID as EGAD00001008392.
 - The *case_level_data* is a boolean parameter (True or False) which will relate your variants to the samples they belong to. As we don’t have the biosamples schema, let’s set it as False.
-- The *exact_heterozygosity* is a boolean parameter (True or False) that, in case case_level_data is True, then, it will classify the biosamples as being heterozygous for either the reference or the alternate allele. As in our case case_level_data is false, let’s set exact_heterozygosity as False too.
 - Fill in *num_rows* with a 5, as we only have 5 variants in our VCF.
 
 ### Conversion from CSV

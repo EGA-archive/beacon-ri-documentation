@@ -2,6 +2,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../Icon/Icon";
 import Search from "../Search/Search";
+import { REGISTER_BEACON } from "../../content/contact";
 import styles from "./Header.module.css";
 
 type HeaderProps = {
@@ -10,7 +11,7 @@ type HeaderProps = {
   menuButtonRef?: RefObject<HTMLButtonElement | null>;
 };
 
-/** Top bar with the menu button (small screens only), the site title and the search (see Search). */
+/** Top bar with the menu button (small screens only), the site title, the search (see Search) and the "Register your Beacon" button. */
 export default function Header({
   menuOpen,
   onMenuToggle,
@@ -50,7 +51,18 @@ export default function Header({
       <Link to="/" className={styles.title}>
         CRG Beacon Documentation
       </Link>
-      <Search />
+      <div className={styles.actions}>
+        <Search />
+        <a
+          className={styles.register}
+          href={REGISTER_BEACON.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {REGISTER_BEACON.label}
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
     </header>
   );
 }

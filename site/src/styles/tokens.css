@@ -139,6 +139,7 @@
 
   /* Neutrals */
   --color-white: #ffffff;
+  --color-icon-light: #f9f9f8; /* light pieces of the Resources "puzzle" icon (Figma, 2026-12-10) */
   /* Beacon deployment-mode labels (Template UI Results Interpretation);
      measured from a screenshot, to be confirmed */
   --color-mode-single: #1d40ba;
@@ -186,9 +187,11 @@
   --font-sans: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-jetbrains: "JetBrains Mono", var(--font-mono); /* top bar "Register your Beacon" button (2026-12-10) */
   --font-button: var(--font-mono); /* intro banner buttons: a monospace font in the design, exact font to be confirmed */
   --font-size-xs: 0.75rem; /* 12px: card links */
   --font-size-sm: 0.875rem; /* 14px: "Explore section", code */
+  --font-size-button: 0.9375rem; /* 15px: top bar "Register your Beacon" (asked 2026-12-10) */
   --font-size-md: 1rem; /* 16px: sidebar items, card titles */
   --font-size-lg: 1.125rem; /* 18px */
   --font-size-xl: 1.25rem; /* 20px: top bar title */
@@ -211,6 +214,7 @@
 
   /* Radii */
   --radius-sm: 4px;
+  --radius-button: 5px; /* top bar "Register your Beacon" button (Figma, 2026-12-10) */
   --radius-md: 8px;
   --radius-pill: 999px;
 

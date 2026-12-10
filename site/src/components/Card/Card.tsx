@@ -8,14 +8,16 @@ type CardProps = {
   title: string;
   /** Internal link for the "Explore section" footer. Omit to hide it. */
   explore?: string;
+  /** Two columns wide, its links in two columns (design: Resources, Data Models). */
+  wide?: boolean;
   /** Usually a Markdown list of links, written inside the card in MDX. */
   children: ReactNode;
 };
 
 /** A card with an icon, a title, a list of links and an optional "Explore section" link. */
-export default function Card({ icon, title, explore, children }: CardProps) {
+export default function Card({ icon, title, explore, wide, children }: CardProps) {
   return (
-    <section className={styles.card} data-link-icons>
+    <section className={`${styles.card} ${wide ? styles.wide : ""}`} data-link-icons>
       <span className={styles.icon}>
         <Icon name={icon} />
       </span>

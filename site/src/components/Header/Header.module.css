@@ -35,6 +35,69 @@
   text-decoration: none;
 }
 
+/* Search and "Register your Beacon", together on the right */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+/* "Register your Beacon": outlined on the dark bar, colours swap on hover.
+   The design's 260×40 button at 17px felt too heavy next to the title, so it is
+   smaller (as tall as the search field, 15px text), decided 2026-12-10. */
+.register {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--text-on-dark);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--text-on-dark);
+  font-family: var(--font-jetbrains);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.register:hover,
+.register:focus-visible {
+  background: var(--text-on-dark);
+  color: var(--bg-header);
+}
+
+.register:focus-visible {
+  outline: 2px solid var(--text-on-dark);
+  outline-offset: 2px;
+}
+
+/* Medium screens: less room, so the search shrinks to make space for the button */
+@media (max-width: 1100px) {
+  .actions {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+    gap: var(--space-4);
+  }
+
+  .actions > :first-child {
+    flex: 0 1 16rem;
+    min-width: 8rem;
+    width: auto;
+  }
+}
+
 @media (max-width: 816px) {
   .header {
     flex-wrap: wrap;
@@ -51,5 +114,18 @@
 
   .title {
     font-size: var(--font-size-md);
+  }
+
+  /* Under the title, full width: the search grows, the button goes on its
+     own line only when both don't fit */
+  .actions {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: var(--space-3);
+  }
+
+  .actions > :first-child {
+    flex: 1 1 12rem;
+    width: auto;
   }
 }

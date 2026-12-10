@@ -8,11 +8,14 @@
  *   An empty prefix gives /<file>.
  * - `icon` is the section's icon on the Sitemap page (placeholder until the
  *   design's SVG exists).
+ * - `nameAbovePages`: a section without an Introduction banner (so no product
+ *   name) still shows its name above each page's heading, as in its design.
  */
 export const sections = [
   { id: "introduction", name: "Home", prefix: "", icon: "beacon-project" },
   // Menu colours only (tokens.css); its pages keep the default blue. Icon from the design (2026-12-09).
-  { id: "data-models", name: "Data Models", prefix: "data-models", icon: "data-models" },
+  // "Data Models" above the page heading: design, Other Data Model Integrations (2026-12-10).
+  { id: "data-models", name: "Data Models", prefix: "data-models", icon: "data-models", nameAbovePages: true },
   { id: "pi-api", name: "Beacon PI API", prefix: "pi", icon: "pi-api" },
   { id: "data-tools", name: "Beacon Data Tools", prefix: "data-tools", icon: "data-tools" },
   { id: "template-ui", name: "Beacon Template UI", prefix: "ui", icon: "template-ui" },

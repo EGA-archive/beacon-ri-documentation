@@ -7,6 +7,31 @@
   background: var(--color-white);
 }
 
+/* Wide card: two grid columns, its links in two columns (Resources, Data
+   Models, 2026-12-10); one column again on phones. */
+.wide {
+  grid-column: span 2;
+}
+
+.wide .body ul {
+  columns: 2;
+  column-gap: var(--space-4);
+}
+
+.wide .body li {
+  break-inside: avoid;
+}
+
+@media (max-width: 560px) {
+  .wide {
+    grid-column: auto;
+  }
+
+  .wide .body ul {
+    columns: 1;
+  }
+}
+
 .icon {
   display: flex;
   color: var(--accent);
@@ -49,6 +74,12 @@
 
 .body li + li {
   margin-top: var(--space-2);
+}
+
+/* A link still without an address ("… (link needed)"), lined up with the links */
+.body li > span {
+  display: inline-block;
+  padding: var(--card-link-padding-y) var(--card-link-padding-x);
 }
 
 /* Notes under a link, e.g. "(not maintained)", aligned with the link text */

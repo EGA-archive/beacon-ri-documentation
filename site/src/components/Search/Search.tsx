@@ -39,6 +39,8 @@ export default function Search() {
   const { pathname } = useLocation();
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
+  // Set by ↑/↓ (not by the mouse), so only the keyboard scrolls the list.
+  const movedByKeyboard = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,6 +59,13 @@ export default function Search() {
     };
   }, [query]);
 
+  // ↑/↓ keep the highlighted result in view, scrolling the list if needed.
+  useEffect(() => {
+    if (!movedByKeyboard.current) return;
+    movedByKeyboard.current = false;
+    document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, listId]);
+
   // Leaving the page closes the list.
   useEffect(() => setOpen(false), [pathname]);
 
@@ -70,10 +79,12 @@ export default function Search() {
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
+      movedByKeyboard.current = true;
       setOpen(true);
       setActive((i) => Math.min(i + 1, results.length - 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
+      movedByKeyboard.current = true;
       setActive((i) => Math.max(i - 1, 0));
     } else if (e.key === "Enter") {
       e.preventDefault();
@@ -147,7 +158,10 @@ export default function Search() {
                     e.preventDefault();
                     go(r);
                   }}
-                  onMouseEnter={() => setActive(i)}
+                  onMouseEnter={() => {
+                    movedByKeyboard.current = false;
+                    setActive(i);
+                  }}
                 >
                   <span className={styles.where}>
                     {r.sectionName} › {r.pageTitle}

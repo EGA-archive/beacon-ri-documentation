@@ -31,7 +31,7 @@ Make sure the next list of ports are free of use in your system:
 
 The containers that don’t have an external port, hence you don’t need to free any external port, are:
 
-- mongo
+- db
 - beacon-ri-tools
 - phenopackets-to-bff
 
@@ -111,7 +111,7 @@ Note that you will need to run this script each time you inject new data.
 If you are **updating** the Beacon PI instance from a previous version, it is recommended to use the next commands:
 
 ```bash
-docker stop beaconprod db
+docker stop beaconprod mongoprod
 docker compose build --no-cache beaconprod db
 docker compose up -d --force-recreate beaconprod db
 ```

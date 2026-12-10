@@ -27,3 +27,12 @@
   font-display: swap;
   src: url("/fonts/inter-latin.woff2") format("woff2");
 }
+
+/* Top bar "Register your Beacon" button (design given 2026-12-10): bold only */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-bold-latin.woff2") format("woff2");
+}

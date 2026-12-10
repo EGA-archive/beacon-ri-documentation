@@ -135,6 +135,16 @@ The `client` service (container name `template-ui`) should be running.
 
 With the provided Docker Compose configuration, the application is available locally at: [http://localhost:3000](http://localhost:3000). Open this URL to verify that the application loads correctly.
 
+### Health Check
+
+From version 2.0.0, the Template UI has a health check address. Open [http://localhost:3000/health](http://localhost:3000/health): it should show:
+
+```json
+{"status":"ok"}
+```
+
+Docker also calls this address every 30 seconds, so `docker compose ps` shows the container as `healthy` once the UI is ready. For the first few seconds after starting, it shows `health: starting`.
+
 <Heading level={2} id="6.-stop-or-restart-the-application">Stop or Restart the Application</Heading>
 
 To stop the application and remove its container, run:

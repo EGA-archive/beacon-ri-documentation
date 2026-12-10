@@ -202,7 +202,6 @@ allele_counts=False
 reference_genome='GRCh37' # Choose one between NCBI36, GRCh37, GRCh38
 datasetId='beacon_tutorial'
 case_level_data=True
-exact_heterozygosity=True
 num_rows=1500000
 verbosity=False
 ```
@@ -219,8 +218,6 @@ If you’ve chosen to read variants directly from a VCF instead of filling in th
   This will add a datasetId field in every record to match the record with the dataset it belongs to.
 - The `case_level_data` is a boolean parameter (True or False) which will relate your variants to the samples they belong to.\
   In this case, as we have filled in the Biosamples schema, we can set it up to True.
-- The `exact_heterozygosity` is a boolean parameter (True or False) that, in case case_level_data is True, then it will classify the biosamples as being heterozygous for either the reference or the alternate allele.\
-  In our case, as case_level_data is True, we can set this parameter to True too.
 - The `num_rows` are the approximate calculation you expect for the total of variants in each VCF there are.\
   Make sure this is greater than the total variants expected.
 - The `verbosity` will give streaming logs with the reason why a variant has been skipped to be inserted.\

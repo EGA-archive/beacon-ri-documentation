@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { sections } from "../../content/sections";
 import { pagesInSection, productName } from "../../content/pages";
-import { CONTACT } from "../../content/contact";
+import { CONTACT, REGISTER_BEACON } from "../../content/contact";
 import Icon, { type IconName } from "../Icon/Icon";
 import styles from "./Footer.module.css";
 
@@ -21,7 +21,7 @@ const EXPLORE: FooterLink[] = [
 ];
 
 const SOCIAL: (FooterLink & { icon: IconName })[] = [
-  { label: "Website", icon: "website" },
+  { label: "Website", icon: "website", href: "https://ega-archive.org/" },
   { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/european-genome-phenome-archive-ega" },
   { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@EGAarchive" },
   { label: "X", icon: "x", href: "https://x.com/EGAarchive" },
@@ -43,6 +43,14 @@ function FooterAnchor({ label, href, className }: FooterLink & { className?: str
       <span className={`${className ?? ""} ${styles.missing}`} title="Link needed">
         {label} (link needed)
       </span>
+    );
+  }
+  // An email address opens the mail app, not a new tab.
+  if (href.startsWith("mailto:")) {
+    return (
+      <a className={className} href={href}>
+        {label}
+      </a>
     );
   }
   if (href.startsWith("/")) {
@@ -119,7 +127,7 @@ export default function Footer() {
 
         <div className={`${styles.column} ${styles.involved}`}>
           <h2 className={styles.title}>Get involved</h2>
-          <FooterAnchor label="Register your Beacon" className={`${styles.button} ${styles.primary}`} />
+          <FooterAnchor {...REGISTER_BEACON} className={`${styles.button} ${styles.primary}`} />
           <FooterAnchor {...CONTACT} className={`${styles.button} ${styles.secondary}`} />
         </div>
       </div>

@@ -49,7 +49,6 @@ These settings apply when converting VCF to BFF. They control which variants are
 ```python
 only_process_reads_with_allele_frequency=True
 populations_by_allele_counts=True # Variable to choose if allele frequencies are to be read by single allele or by the whole genotype of the individual, if True the populations.json fields of Homozygous, Heterozygous and Hemizygous counts will be alleleCount, if False, genotype.
-reference_genome='GRCh37' # Choose one between NCBI36, GRCh37, GRCh38
 datasetId='test'
 case_level_data=False
 num_rows=15000000
@@ -58,13 +57,9 @@ verbosity=False # This variable, if True, will make the program run slower but g
 
 - The **_only_process_reads_with_allele_frequency_** will only insert variants in case there is a population file with AF tags that are found in the variants, so all the variants inserted will always have at least 1 population with an allele frequency value.
 
-- The **_num_variants_** is the variable you need to write in case you are executing the VCF conversion (genomicVariations_vcf.py). This will tell the script how many variants will be read and converted from the file(s).
-
-- The **_allele_frequency_** field lets you set a threshold for the allele frequency (AF) of the variants you want to convert from the VCF file. If you set it at 0.5, all the variants with 0.5 or less AF will be converted to BFF. 1 is the default value (all variants will be converted).
-
 - The **_populations_by_allele_counts_** is a variable that, in case populations.json file is active, will read the allele frequencies per allele (if True) or per Genotype (if False).
 
-- The **_reference_genome_** is the reference genome the tool will use to map the position of the chromosomes. Make sure to select the same version as the one used to generate your data.
+- The reference genome is not set in conf.py: Beacon Data Tools detects it automatically from your VCF. To force a specific one, add the **_-rg_** (**_--referenceGenome_**) option when you run the [VCF conversion](/data-tools-conversion-from-vcf-to-bff#convert-vcf-to-bff). Accepted values: hg18, GRCh37, GRCh38 and T2T.
 
 <Callout>
 
@@ -107,7 +102,7 @@ If **_case_level_data_** is set to False, make sure to also set **_exact_zygosit
 
 - The **_verbosity_** will give streaming logs with the reason why a variant has been skipped to be inserted. Recommendation is to leave this as False.
 
-{/* The next two sections come from the repository README (2026-12-01), word for word; a developer still has to review them (questions-for-developers.md, question 21). "RI Tools" changed to "Beacon Data Tools" on 2026-12-02, to be checked. */}
+{/* The next two sections come from the repository README (2026-12-01), word for word; a developer still has to review them (questions-for-developers.md, question 22). "RI Tools" changed to "Beacon Data Tools" on 2026-12-02, to be checked. */}
 <SectionHeading icon="update-records" id="update-records-parameters">Update records parameters</SectionHeading>
 
 These settings apply when [updating records](/data-tools-managing-data#updating-records) that are already in the database.
@@ -118,7 +113,7 @@ record_type='genomicVariation' # One between analysis, biosample, cohort, datase
 collection_name='genomicVariations'
 ```
 
-- The **_record_type_** is to let the Beacon Data Tools what type of entry type you are updating, can be one of analysis, biosample, cohort, dataset, genomicVariation, individual or run.
+- The **_record_type_** is to let the Beacon Data Tools know what type of entry type you are updating, can be one of analysis, biosample, cohort, dataset, genomicVariation, individual or run.
 
 - The **_collection_name_** parameter is to let the Beacon Data Tools know what is the name of the collection in MongoDB the record you want to be updated is located at.
 

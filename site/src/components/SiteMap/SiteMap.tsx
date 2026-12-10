@@ -16,6 +16,9 @@ import styles from "./SiteMap.module.css";
 export default function SiteMap() {
   useEffect(() => {
     document.title = "Sitemap | CRG Beacon Documentation";
+    // Opened from the footer, the page would otherwise keep the scroll
+    // position of the page before (as DocPage does for content pages).
+    window.scrollTo(0, 0);
   }, []);
 
   return (
