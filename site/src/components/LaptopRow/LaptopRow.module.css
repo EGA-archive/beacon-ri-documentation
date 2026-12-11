@@ -1,0 +1,33 @@
+/* The design's frame: 1181 × 238. Laptop sizes and offsets measured from
+   the design, to be confirmed. */
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 1181px;
+  aspect-ratio: 1181 / 238;
+  margin: var(--space-7) auto 0;
+  overflow: hidden;
+}
+
+.laptop {
+  width: 21%;
+  height: auto;
+  margin-inline: -0.5%;
+}
+
+/* The 2nd and 4th sit a little higher */
+.laptop:nth-child(even) {
+  transform: translateY(-8%);
+}
+
+/* The fade to white over the laptops: the design's image (2x, 2362 × 476,
+   transparent at the top, white at the bottom), team 2026-12-10 */
+.row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/home/laptops-fade.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}

@@ -2,6 +2,32 @@
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
   min-height: 100vh;
+  /* Where the top bar title starts: the left edge of the page's text
+     (team, 2026-12-11). Used in the top bar's padding, so 100% is the width
+     beside the menu. Plain pages (Sitemap, Page not found): the content padding. */
+  --header-title-inset: var(--space-7);
+}
+
+/* Text pages (DocPage .withToc): centred page, then the banner/text indent */
+.alignText {
+  --header-title-inset: calc(max(0px, (100% - var(--page-max-width)) / 2) + var(--page-padding-left));
+}
+
+/* Card pages (DocPage .page, e.g. Resources) */
+.alignWide {
+  --header-title-inset: calc(max(0px, (100% - var(--page-max-width) + 2 * var(--space-7)) / 2) + var(--space-7));
+}
+
+/* The home page: its sections' centred content */
+.alignHome {
+  --header-title-inset: max(var(--space-6), (100% - var(--home-content-max-width)) / 2);
+}
+
+/* Narrow screens: text pages lose their indent (DocPage) */
+@media (max-width: 1100px) {
+  .alignText {
+    --header-title-inset: var(--space-7);
+  }
 }
 
 /* The menu stays in view while the page scrolls; when it's longer than the
@@ -98,4 +124,9 @@
   .fullWidth {
     padding-inline: 0;
   }
+}
+
+/* The home page: its sections bring their own spacing, edge to edge */
+.content.flush {
+  padding: 0;
 }

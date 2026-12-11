@@ -4,6 +4,15 @@ import EntryTypesSchema from "../components/EntryTypesSchema/EntryTypesSchema";
 import InlineCode from "../components/InlineCode/InlineCode";
 import ZoomImage, { MarkedImage, Marker, NoZoom } from "../components/ZoomImage/ZoomImage";
 import MissingImage from "../components/MissingImage/MissingImage";
+import HomeHero from "../components/HomeHero/HomeHero";
+import HomeSection from "../components/HomeSection/HomeSection";
+import HomeButtons from "../components/HomeButtons/HomeButtons";
+import StandardBadge from "../components/StandardBadge/StandardBadge";
+import { Pillars, Pillar } from "../components/Pillars/Pillars";
+import { Toolbox, ToolCard } from "../components/Toolbox/Toolbox";
+import Citation from "../components/Citation/Citation";
+import NewsletterBand from "../components/NewsletterBand/NewsletterBand";
+import LaptopRow from "../components/LaptopRow/LaptopRow";
 import CodeBlock from "../components/CodeBlock/CodeBlock";
 import Callout from "../components/Callout/Callout";
 import Card from "../components/Card/Card";
@@ -46,6 +55,17 @@ export const mdxComponents: MDXComponents = {
   code: InlineCode,
   MarkedImage,
   MissingImage,
+  HomeHero,
+  HomeSection,
+  HomeButtons,
+  StandardBadge,
+  Pillars,
+  Pillar,
+  Toolbox,
+  ToolCard,
+  Citation,
+  NewsletterBand,
+  LaptopRow,
   NoZoom,
   Marker,
   pre: CodeBlock,

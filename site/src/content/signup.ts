@@ -11,7 +11,7 @@ export const SIGNUP = {
   /** Mailchimp interest group: what the reader wants to receive. */
   topics: [
     { name: "group[50864][1]", value: "1", label: "Security & Critical Updates — As needed" },
-    { name: "group[50864][2]", value: "2", label: "Product Updates & Releases — Monthly" },
+    { name: "group[50864][2]", value: "2", label: "Product Updates & Releases — Up to monthly" },
   ],
   /** Mailchimp tags given to everyone who signs up here. */
   tags: "10494979,10494978",

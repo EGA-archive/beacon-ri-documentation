@@ -1,0 +1,48 @@
+.hero {
+  padding: var(--hero-padding-top) var(--space-4) 0;
+  text-align: center;
+}
+
+/* Space between the text and the buttons */
+.hero > :last-child {
+  margin-top: var(--hero-gap-text-buttons);
+}
+
+/* Space Grotesk 64px / 117%: Light, with the bold word(s) in Bold (Figma) */
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--hero-title-size);
+  font-weight: var(--font-weight-light);
+  line-height: var(--hero-title-line-height);
+  letter-spacing: 0;
+}
+
+.title strong {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Inter Medium 12.58px / 125%, #5A5A5A (Figma) */
+.text {
+  max-width: var(--hero-text-max-width);
+  margin: var(--hero-gap-title-text) auto 0;
+  color: var(--hero-text-color);
+  font-family: var(--font-ui);
+  font-size: var(--hero-text-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--hero-text-line-height);
+}
+
+/* Smaller screens: the title scales down (not in the design, to be
+   confirmed), and the line break written in the heading goes, so the words
+   wrap where they fit. */
+@media (max-width: 816px) {
+  .title {
+    font-size: clamp(2.25rem, 9vw, var(--hero-title-size));
+  }
+
+  .title br {
+    display: none;
+  }
+}

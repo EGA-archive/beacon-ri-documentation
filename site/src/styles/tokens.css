@@ -186,17 +186,22 @@
   /* Typography (fonts are self-hosted, see fonts.css) */
   --font-sans: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-ui: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-arial: Arial, "Helvetica Neue", Helvetica, sans-serif; /* home newsletter options (Figma, 2026-12-11); a system font, not self-hosted */
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-jetbrains: "JetBrains Mono", var(--font-mono); /* top bar "Register your Beacon" button (2026-12-10) */
+  --font-display: "Space Grotesk", var(--font-sans); /* home page hero title (Figma, 2026-12-10) */
   --font-button: var(--font-mono); /* intro banner buttons: a monospace font in the design, exact font to be confirmed */
   --font-size-xs: 0.75rem; /* 12px: card links */
   --font-size-sm: 0.875rem; /* 14px: "Explore section", code */
   --font-size-button: 0.9375rem; /* 15px: top bar "Register your Beacon" (asked 2026-12-10) */
   --font-size-md: 1rem; /* 16px: sidebar items, card titles */
   --font-size-lg: 1.125rem; /* 18px */
-  --font-size-xl: 1.25rem; /* 20px: top bar title */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-header-title: var(--font-size-lg); /* 18px: top bar title, smaller than the design's 20px so it doesn't stand out from the content (team, 2026-12-11) */
   --font-size-2xl: 1.75rem; /* 28px: intro banner title; measured from the design, to be confirmed */
   --font-weight-regular: 400;
+  --font-weight-light: 300; /* home page hero title (Figma) */
+  --font-weight-medium: 500; /* home page hero text (Figma) */
   --font-weight-bold: 700;
   --line-height: 1.5;
   --line-height-tight: 1; /* sidebar items, top bar title */
@@ -240,6 +245,103 @@
   --menu-border-width: 1px; /* right edge of a section's pages, in the main colour (Figma menu screenshot) */
   --sidebar-padding-x: 24px; /* menu text indent; measured from the menu screenshot, to be confirmed */
   --button-height: 40px; /* measured from the design, to be confirmed */
+
+  /* Home page hero (Beacon Overview, design 2026-12-10). Title and text sizes
+     from the Figma specs; spacing measured from
+     docs/.designs/home/beacon-overview-01-main-titlepng.png (exported at
+     about 1.17x: the title is 928px wide there, 793px here), to be confirmed. */
+  --hero-title-size: 4rem; /* 64px (Figma) */
+  --hero-title-line-height: 1.17; /* 117% (Figma) */
+  --hero-text-size: 0.78625rem; /* 12.58px (Figma) */
+  --hero-text-line-height: 1.25; /* 125% (Figma) */
+  --hero-text-color: #5a5a5a; /* Figma */
+  --hero-text-max-width: 28.5rem; /* wraps after "biomedical" as in the design; measured, to be confirmed */
+  --hero-padding-top: 4rem; /* 64px above the title; measured, to be confirmed */
+  --hero-gap-title-text: var(--space-5); /* 24px; measured, to be confirmed */
+  --hero-gap-text-buttons: var(--space-6); /* 32px; measured, to be confirmed */
+  --hero-button-font-size: 17px; /* measured (matches the top bar button spec), to be confirmed */
+  --hero-button-padding: 12px 27px; /* about 46px tall; measured, to be confirmed */
+  --hero-button-gap: var(--space-3); /* 12px; measured, to be confirmed */
+
+  /* Home page sections 3 and 4 (Beacon Overview, design 2026-12-10). No specs
+     yet: everything here is measured from docs/.designs/home/
+     beacon-overview-03-open-standard.png (about 1.17x) and -04-tool-box.png
+     (about 0.58x), to be confirmed. */
+  --home-eyebrow-color: var(--color-blue-light); /* #4A88B1: "BEACON IN ONE MINUTE", "TOOLBOX", "A GA4GH STANDARD" (Figma, 2026-12-10) */
+  --home-eyebrow-size: 1rem; /* 16px, JetBrains Mono Bold (Figma, 2026-12-10) */
+  --home-title-size: 3rem; /* 48px */
+  --home-text-size: 1rem; /* 16px */
+  --home-text-color: #464646;
+  --home-text-color-light: #595959; /* "Tell us about your Beacon instance…", 16px (Figma, 2026-12-10) */
+  --home-section-padding: 4rem; /* 64px above and below a section */
+  --home-content-max-width: 72rem; /* pillars, toolbox */
+  --home-card-title-size: 2rem; /* 32px: pillar and toolbox card titles */
+  --home-buttons-gap-wide: var(--space-5); /* 24px between section 3's buttons */
+  --color-pillar-yellow: #ffc545; /* Discover icon (Figma SVG, 2026-12-10) */
+  --color-pillar-yellow-bg: #f6ede1;
+  --color-pillar-orange: #f99156; /* Interoperate icon (Figma SVG, 2026-12-10) */
+  --color-pillar-orange-bg: #f5ece7;
+  --color-pillar-blue: var(--color-blue-light); /* Control icon, #4A88B1 (Figma SVG, 2026-12-10) */
+  --color-pillar-blue-bg: #edf1f4;
+  --toolbox-bg: #e5ecf3; /* confirmed by the team 2026-12-10: the whole width of the page */
+  /* Sections 5-8 (design 2026-12-10, measured, to be confirmed) */
+  --cite-bg: #fff3e6; /* "How to cite Beacon?", the whole page width */
+  --cite-accent: #fe6114; /* "BEACON REFERENCE" */
+  --cite-border: #fea95e; /* the citation box */
+  --cite-authors: #949090;
+  --cite-link: #6197bb; /* "DOI" */
+  --news-band-bg: #042940; /* "Stay updated with Beacon", the whole page width */
+  --news-card-bg: var(--color-signup); /* the box (#004665, team 2026-12-11) */
+  --news-accent: var(--color-signup-focus); /* "BEACON NEWS" (#79D8FE, Figma) */
+  --news-eyebrow-size: 0.875rem; /* 14px: Figma says 16px, smaller so it doesn't overpower (team, 2026-12-11) */
+  --news-title-size: 1.875rem; /* 30px: "Stay updated with Beacon", Space Grotesk Bold, white (team, 2026-12-11) */
+  --news-text-size: 0.75rem; /* 12px: the sentence under it, Inter Medium (team, 2026-12-11) */
+  --news-envelope-width: 83px; /* envelope illustration (Figma export size) */
+  --news-envelope-width-small: 56px; /* below 1440px (hidden on phones); team, 2026-12-11 */
+  --news-eyebrow-size-medium: 0.8125rem; /* 13px: 1300-1439px, so the envelope fits (team, 2026-12-11) */
+  --news-title-size-medium: 1.625rem; /* 26px: 1300-1439px, so the envelope fits (team, 2026-12-11) */
+  --news-text: #d2d2d2; /* Figma (2026-12-11) */
+  --news-muted: #a9b0b6;
+  --news-divider: #427dad; /* lines between the three parts, 1px (team, 2026-12-11) */
+  /* The options: Arial, line-height 150%, letter-spacing -2% (Figma, 2026-12-11) */
+  --news-option-title-size: 0.875rem; /* 14px: the two steps and the two options, Bold */
+  --news-option-text-size: 0.8125rem; /* 13px: under each option */
+  --news-option-text: #d0cbcb; /* under each option (Figma) */
+  --news-footnote-size: 0.6875rem; /* 11px, italic */
+  --news-pill-size: 0.75rem; /* 12px */
+  --news-pill-height: 18px; /* Figma */
+  --news-pill-radius: 16px; /* Figma */
+  --news-pill-text: #000000; /* black (team, 2026-12-11) */
+  --news-pill-security-width: 111px; /* "As needed" (Figma) */
+  --news-pill-product-width: 110px; /* "Up to monthly *" (Figma) */
+  /* Email box and Subscribe button (Figma, 2026-12-11) */
+  --news-form-width: 308px; /* both, at most */
+  --news-form-height: 48px; /* both */
+  --news-input-bg: #01344d;
+  --news-input-border: #dbeefd; /* EGA light 1 */
+  --news-input-radius: 7.17px;
+  --news-input-padding-x: 17.61px;
+  --news-placeholder: #f5e7e780; /* "Enter your email", Open Sans 14px */
+  --news-button-padding-x: 27px;
+  --news-error: #ff6b6b; /* "Please enter a valid email address" and the box's border: a red that stands out (team, 2026-12-11); not in the design, to be confirmed. Contrast on the box blue 3.7:1 */
+  /* Checkboxes (Figma, 2026-12-11): a 12.67px box with a 1.58px white line,
+     a 38% white circle around it on hover; ticked, filled with the option's
+     colour under the tick */
+  --news-checkbox-size: 14.25px; /* the box with its line: 12.67 + 1.58 */
+  --news-checkbox-border: 1.58px;
+  --news-checkbox-radius: 1.58px; /* outer corner (the line's 0.79 + half its width) */
+  --news-checkbox-halo: 31.67px; /* hover circle */
+  --news-checkbox-hover: rgb(255 255 255 / 38%);
+  --news-checkbox-tick: #003954;
+  --news-checkbox-security: var(--news-pill-security-bg); /* ticked "Security and critical updates": #F8CB9E (Figma) */
+  --news-checkbox-security-hover: #fdbc7b; /* the same, hovered (Figma) */
+  --news-checkbox-product: var(--news-pill-product-bg); /* ticked "Product updates and releases": #97D1F9 (Figma) */
+  --news-checkbox-product-hover: #73c2f8; /* the same, hovered (Figma) */
+  --news-pill-security-bg: #f8cb9e; /* "As needed" (Figma) */
+  --news-pill-product-bg: #97d1f9; /* "Up to monthly *" (Figma) */
+  --news-button-text: #013f5c; /* "SUBSCRIBE" (Figma); the button's colour on hover */
+  --toolbox-card-bg: #023452;
+  --toolbox-card-text: #e2e2e2;
 }
 
 /* Colours derived from the section colour. Defined on every element that sets
@@ -363,3 +465,32 @@
 
 /* Sections without product colours keep the blue defaults: introduction,
    tutorials, reference-implementation, resources. */
+
+/* Home page toolbox cards (design 2026-12-10): the picture's background
+   (from the Figma card SVGs, 2026-12-10), and the
+   product colour on the dark card ("BEACON PRODUCT" label, GitHub button;
+   measured, to be confirmed). */
+[data-section="pi-api"] {
+  --product-card-top: #fc8843;
+  --product-on-dark: #fea26b;
+}
+
+[data-section="template-ui"] {
+  --product-card-top: #50a8d4;
+  --product-on-dark: #5ec8ff;
+}
+
+[data-section="admin-ui"] {
+  --product-card-top: #fdc143;
+  --product-on-dark: #fbc85c;
+}
+
+[data-section="data-tools"] {
+  --product-card-top: #0e5a8e; /* Figma SVG */
+  --product-on-dark: #51a9d4;
+}
+
+[data-section="verifier"] {
+  --product-card-top: #02a09e;
+  --product-on-dark: #61d4cb;
+}

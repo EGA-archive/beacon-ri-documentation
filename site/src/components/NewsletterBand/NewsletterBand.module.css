@@ -1,0 +1,425 @@
+/* Measured from the design, to be confirmed (tokens.css, "Sections 5-8") */
+.band {
+  padding: var(--space-6);
+  background: var(--news-band-bg);
+}
+
+/* Three columns divided by thin lines, on the sign-up blue */
+.card {
+  display: grid;
+  /* Nearly the band's full width, as in the design */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+  padding: var(--space-6) 0;
+  border-radius: var(--radius-md);
+  background: var(--news-card-bg);
+  color: var(--color-white);
+  font-family: var(--font-ui);
+}
+
+.card > * {
+  padding: 0 var(--space-6);
+}
+
+.card > * + * {
+  border-left: 1px solid var(--news-divider);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  column-gap: var(--space-4);
+}
+
+.eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--news-accent);
+  font-family: var(--font-jetbrains);
+  font-size: var(--news-eyebrow-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: var(--space-3) 0 0;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--news-title-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+}
+
+/* Envelope beside the title (Figma, 2026-12-11) */
+.illustration {
+  align-self: center;
+  width: var(--news-envelope-width);
+  height: auto;
+}
+
+.text {
+  grid-column: 1 / -1;
+  margin: var(--space-4) 0 0;
+  color: var(--news-text);
+  font-family: var(--font-ui);
+  font-size: var(--news-text-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+}
+
+.topics {
+  margin: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+/* Figma's option texts: Arial, 150%, -2% (sizes in tokens.css) */
+.topics,
+.step {
+  font-family: var(--font-arial);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+/* A legend normally sits on the fieldset's top edge, apart from its padding;
+   floated, it behaves like the heading it is (matters once the parts stack). */
+legend.step {
+  float: left;
+  width: 100%;
+}
+
+/* After a float the next margin is lost: the legend's own space replaces it */
+legend.step + * {
+  clear: both;
+  margin-top: 0;
+  padding-top: var(--space-4);
+}
+
+.step {
+  display: block;
+  padding: 0;
+  font-size: var(--news-option-title-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.topic {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  cursor: pointer;
+}
+
+/* The option's text takes the row, so both pills line up on the right */
+.topic > span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Figma's checkbox (docs/.designs/icons/home/newsletter-checkbox-*.svg):
+   the box, centred on the option title's first line; hovering the option
+   shows a light circle around it; ticked, it fills with the option's colour
+   under the tick (checkbox-tick.svg, coloured here). */
+.topic input {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--news-checkbox-size);
+  height: var(--news-checkbox-size);
+  margin: calc((var(--news-option-title-size) * 1.5 - var(--news-checkbox-size)) / 2) 0 0;
+  border: var(--news-checkbox-border) solid var(--color-white);
+  border-radius: var(--news-checkbox-radius);
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.topic input::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--news-checkbox-size) - 2 * var(--news-checkbox-border) - var(--news-checkbox-halo)) / 2);
+  border-radius: 50%;
+}
+
+/* Unticked only: a ticked box darkens instead (Figma) */
+.topic:hover input:not(:checked)::before {
+  background: var(--news-checkbox-hover);
+}
+
+.topic input.securityBox:checked {
+  border-color: var(--news-checkbox-security);
+  background: var(--news-checkbox-security);
+}
+
+.topic:hover input.securityBox:checked {
+  border-color: var(--news-checkbox-security-hover);
+  background: var(--news-checkbox-security-hover);
+}
+
+.topic input.productBox:checked {
+  border-color: var(--news-checkbox-product);
+  background: var(--news-checkbox-product);
+}
+
+.topic:hover input.productBox:checked {
+  border-color: var(--news-checkbox-product-hover);
+  background: var(--news-checkbox-product-hover);
+}
+
+.topic input:checked::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--news-checkbox-border));
+  background: var(--news-checkbox-tick);
+  -webkit-mask: url("/images/home/checkbox-tick.svg") center / 100% 100% no-repeat;
+  mask: url("/images/home/checkbox-tick.svg") center / 100% 100% no-repeat;
+}
+
+.topicTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--news-option-title-size);
+  font-weight: var(--font-weight-bold);
+}
+
+.topicText {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--news-option-text);
+  font-size: var(--news-option-text-size);
+}
+
+/* "As needed", "Up to monthly *": Figma's size, radius and padding */
+.pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--news-pill-height);
+  padding: 0 var(--space-2);
+  border-radius: var(--news-pill-radius);
+  color: var(--news-pill-text);
+  font-size: var(--news-pill-size);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+}
+
+.security {
+  width: var(--news-pill-security-width);
+  background: var(--news-pill-security-bg);
+}
+
+.product {
+  width: var(--news-pill-product-width);
+  background: var(--news-pill-product-bg);
+}
+
+/* Starts where the option texts start: past the checkbox (its width and gap),
+   as close under the last option as each option's text is under its title */
+.footnote {
+  margin: var(--space-1) 0 0 calc(var(--news-checkbox-size) + var(--space-4));
+  color: var(--news-muted);
+  font-size: var(--news-footnote-size);
+  font-style: italic;
+}
+
+.email {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--news-form-width);
+  height: var(--news-form-height);
+  margin-top: var(--space-4);
+  padding: 0 var(--news-input-padding-x);
+  border: 1px solid var(--news-input-border);
+  border-radius: var(--news-input-radius);
+  background: var(--news-input-bg);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* Not an email address: the border and the message under the box */
+.email[aria-invalid="true"] {
+  border-color: var(--news-error);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  color: var(--news-error);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+}
+
+.error:empty {
+  margin: 0;
+}
+
+.email::placeholder {
+  color: var(--news-placeholder);
+  opacity: 1;
+}
+
+/* White with the text in dark blue; hover and press swap the two colours
+   (team, 2026-12-11). The border keeps its outline once it turns dark. */
+.submit {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--news-form-width);
+  height: var(--news-form-height);
+  margin-top: var(--space-3);
+  padding: 0 var(--news-button-padding-x);
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-button);
+  background: var(--color-white);
+  color: var(--news-button-text);
+  font-family: var(--font-jetbrains);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.submit:hover,
+.submit:active {
+  background: var(--news-button-text);
+  color: var(--color-white);
+}
+
+.topic input:focus-visible,
+.email:focus-visible,
+.submit:focus-visible {
+  outline: 3px solid var(--news-accent);
+  outline-offset: 2px;
+}
+
+/* Mailchimp's bot trap: off screen, never focused. */
+.trap {
+  position: absolute;
+  left: -5000px;
+}
+
+/* As the page narrows, "Stay updated with Beacon" gives way first, so the
+   options and the email box keep their room (team, 2026-12-11):
+   1. below 1440px the label, title and envelope get smaller, so all three
+      still fit, and the options column gets wider;
+   2. below 1300px the title becomes a row across the top, envelope back
+      beside it, the options and the email box side by side under it;
+   3. below 1001px the three parts stack.
+   The lines between parts keep the design's distance from the box's edges. */
+@media (max-width: 1439px) {
+  .card {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+  }
+
+  .eyebrow {
+    font-size: var(--news-eyebrow-size-medium);
+  }
+
+  .title {
+    font-size: var(--news-title-size-medium);
+  }
+
+  .illustration {
+    width: var(--news-envelope-width-small);
+  }
+}
+
+@media (max-width: 1299px) {
+  .card {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    row-gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .card > * {
+    padding: 0;
+  }
+
+  .intro {
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--news-divider);
+  }
+
+  /* A whole row: room again for the full sizes */
+  .eyebrow {
+    font-size: var(--news-eyebrow-size);
+  }
+
+  .title {
+    font-size: var(--news-title-size);
+  }
+
+  .illustration {
+    display: block;
+    width: var(--news-envelope-width-small);
+  }
+
+  .card > .topics {
+    padding-right: var(--space-6);
+    border-left: 0;
+  }
+
+  .card > .subscribe {
+    padding-left: var(--space-6);
+  }
+}
+
+@media (max-width: 1000px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+  }
+
+  .intro {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .card > * + * {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--news-divider);
+    border-left: 0;
+  }
+
+  .card > .topics,
+  .card > .subscribe {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 816px) {
+  .band {
+    padding: var(--space-4);
+  }
+
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* Phones: no room beside the title */
+@media (max-width: 600px) {
+  .illustration {
+    display: none;
+  }
+}

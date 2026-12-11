@@ -1,0 +1,95 @@
+/* Measured from the design, to be confirmed (tokens.css, "Sections 5-8") */
+.band {
+  padding: var(--space-7) var(--space-6);
+  background: var(--cite-bg);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+  align-items: center;
+  gap: var(--space-7);
+  max-width: var(--home-content-max-width);
+  margin-inline: auto;
+}
+
+/* Same as the other home labels, in orange */
+.eyebrow {
+  margin: 0;
+  color: var(--cite-accent);
+  font-family: var(--font-jetbrains);
+  font-size: var(--home-eyebrow-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--home-title-size);
+  font-weight: var(--font-weight-light);
+  line-height: var(--hero-title-line-height);
+}
+
+.title strong {
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  max-width: 28rem;
+  margin: var(--space-4) 0 0;
+  color: var(--home-text-color);
+  font-family: var(--font-ui);
+  font-size: var(--home-text-size);
+  line-height: 1.25;
+}
+
+.reference {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--cite-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  font-family: var(--font-ui);
+  font-size: var(--home-text-size);
+  line-height: 1.35;
+}
+
+.paper {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.authors {
+  margin: var(--space-4) 0 0;
+  color: var(--cite-authors);
+}
+
+.authors a {
+  color: var(--cite-link);
+}
+
+.authors a:hover,
+.authors a:focus-visible {
+  text-decoration: none;
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 816px) {
+  .band {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 7vw, var(--home-title-size));
+  }
+}

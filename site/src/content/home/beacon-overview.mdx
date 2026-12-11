@@ -2,14 +2,144 @@
 title: Beacon Overview
 section: introduction
 order: 0
+slug: /
+landing: true
 ---
 
-{/* New page (decided 2026-12-02): the team writes its text. Developer question 61.
-    Once the text is written, this page becomes the start page (slug: /) and
-    General Information moves to /general-information (decided 2026-12-09). */}
+import { CONTACT, REGISTER_BEACON } from "../contact";
 
-<Callout>
+{/* The start page (2026-12-10; decided 2026-12-09): General Information moved
+    to /general-information. Built element by element from
+    docs/.designs/home/beacon-overview-*.png, text from the design.
+    1. Hero: "Explore our GitHub" is the EGA GitHub (as in the footer);
+       the "Demo's hub" link is still needed.
+    2. CRG Beacon Ecosystem: the design is still in progress (placeholder).
+    3. Beacon in one minute: the spec and GA4GH links as in the footer; the video from the team (2026-12-10).
+    4. Toolbox: GitHub links from each product's Introduction; Admin UI has
+       none yet. GitHub mark: the team's PNG.
+       "centralised" is "centralized" (American English).
+    5. Beacon builder: the diagram's SVG is still needed. "Beacon Suit" is
+       "Beacon Suite" (typo).
+    6. How to cite: the DOI checked at doi.org (2026-12-10). Initials spaced
+       ("J. Dylan", "D. Veal", "J. Brookes").
+    7. Get involved: on white; Contact and Register as in the footer
+       (contact.ts); the row of laptops reuses the toolbox pictures, in the
+       design's order, under the design's white fade.
+    8. Newsletter: the sign-up pop-up's Mailchimp list (signup.ts); sizes
+       and colours from the team (2026-12-11); "receive" gets its "?". */}
 
-**Content needed.** The text for this page is being written.
+<HomeHero
+  title={<><strong>Beacon</strong>. Connecting data.<br />Enabling discovery.</>}
+  text="Beacon enables interoperable discovery across genomic and biomedical data resources, while keeping data under the control of its owners."
+  buttons={[
+    { label: "Explore our GitHub", href: "https://github.com/EGA-archive" },
+    { label: "Demo's hub" },
+  ]}
+/>
 
-</Callout>
+<HomeSection id="crg-beacon-ecosystem">
+  <MissingImage alt="CRG Beacon Ecosystem (section 2 of the home page: the design is still in progress)" />
+</HomeSection>
+
+<HomeSection
+  id="beacon-in-one-minute"
+  tone="centered"
+  eyebrow="Beacon in one minute"
+  title={<>An <strong>open standard</strong> for genomic data discovery.</>}
+  text="Beacon is an open specification and ecosystem for genomic and biomedical data discovery. Three pillars define what Beacon does."
+>
+  <StandardBadge label="A GA4GH standard" logo="/images/ga4gh-logo.svg" logoAlt="Global Alliance for Genomics & Health: Collaborate. Innovate. Accelerate." />
+
+  <Pillars>
+    <Pillar title="Discover" icon="discover" tone="yellow">
+      Find relevant genomic, clinical and phenotypic data across distributed resources.
+    </Pillar>
+    <Pillar title="Interoperate" icon="interoperate" tone="orange">
+      Use shared specifications and data models across independent resources.
+    </Pillar>
+    <Pillar title="Control" icon="control" tone="blue">
+      Respect privacy, consent, ownership and access conditions.
+    </Pillar>
+  </Pillars>
+
+  <HomeButtons
+    buttons={[
+      { label: "Learn about Beacon v2 specification", href: "https://docs.genomebeacons.org/" },
+      { label: "Visit GA4GH website", href: "https://www.ga4gh.org/product/beacon/" },
+      { label: "Watch Beacon introductory video", href: "https://www.youtube.com/watch?v=Z13sklz9Ylk" },
+    ]}
+  />
+</HomeSection>
+
+<HomeSection
+  id="toolbox"
+  tone="panel"
+  eyebrow="Toolbox"
+  title={<>Meet the <strong>Beacon toolbox</strong></>}
+  text="Tools for building, managing, validating and exploring Beacon implementations."
+>
+  <Toolbox>
+    <ToolCard section="pi-api" image="/images/products/pi-api/home-pi.png" title="Beacon Production Implementation API" github="https://github.com/EGA-archive/beacon2-pi-api">
+      This is an application that makes an instance of Beacon v2 be production ready.
+    </ToolCard>
+    <ToolCard section="template-ui" image="/images/products/template-ui/home-tui.png" title="Beacon Template UI" github="https://github.com/EGA-archive/beacon-template-ui">
+      Explore data across single Beacons and Beacon Networks through a modular, configurable interface.
+    </ToolCard>
+    <ToolCard section="admin-ui" image="/images/products/admin-ui/home-aui.png" title="Beacon Admin UI" badge="Coming Soon">
+      A centralized interface to configure, manage and oversee your Beacon implementation.
+    </ToolCard>
+    <ToolCard section="data-tools" image="/images/products/data-tools/home-dt.png" title="Beacon Data Tools" github="https://github.com/EGA-archive/beacon2-ri-tools-v2">
+      Prepare, transform, validate and ingest VCF, CSV and Phenopacket data into Beacon-compatible formats.
+    </ToolCard>
+    <ToolCard section="verifier" image="/images/products/verifier/home-vf.png" title="Beacon Verifier" github="https://github.com/EGA-archive/beacon-verifier-v2">
+      Validate your Beacon implementations against the specification.
+    </ToolCard>
+  </Toolbox>
+</HomeSection>
+
+<HomeSection
+  id="beacon-builder"
+  eyebrow="Beacon builder"
+  title={<>Turn <strong>your data</strong> into a Beacon</>}
+  text="From data preparation to discovery, Beacon Suite provides the tools you need to turn your data into a fully functional Beacon instance."
+>
+  <MissingImage alt="From data to a Beacon: input files (CSV, VCF) go through Beacon Data Tools into the Data Storage, queried by the Beacon PI API, configured with the Admin UI, used through the Template UI with an Identity Provider, and checked by the Beacon Verifier" />
+</HomeSection>
+
+<Citation
+  id="how-to-cite-beacon"
+  eyebrow="Beacon reference"
+  title={<>How to cite <strong>Beacon?</strong></>}
+  text="Using Beacon in your work? Find the recommended citation to credit the project and its contributors."
+  paper={'Beacon v2 and Beacon Networks: a "lingua franca" for federated data discovery in biomedical genomics, and beyond.'}
+  authors="Jordi Rambla, Michael Baudis, Tim Beck, Lauren A. Fromont, Arcadi Navarro, Manuel Rueda, Gary Saunders, Babita Singh, J. Dylan Spalding, Juha Tornroos, Claudia Vasallo, Colin D. Veal, Anthony J. Brookes."
+  journal="Human Mutation (2022)"
+  doi="https://doi.org/10.1002/humu.24369"
+/>
+
+<HomeSection
+  id="get-involved"
+  tone="involved"
+  eyebrow="Get involved"
+  title={<strong>Are you running a Beacon?</strong>}
+  text="Tell us about your Beacon instance and help others discover it."
+>
+  <HomeButtons
+    buttons={[
+      { label: CONTACT.label, href: CONTACT.href },
+      { label: REGISTER_BEACON.label, href: REGISTER_BEACON.href },
+    ]}
+  />
+
+  <LaptopRow
+    images={[
+      "/images/products/pi-api/home-pi.png",
+      "/images/products/template-ui/home-tui.png",
+      "/images/products/verifier/home-vf.png",
+      "/images/products/admin-ui/home-aui.png",
+      "/images/products/data-tools/home-dt.png",
+    ]}
+  />
+</HomeSection>
+
+<NewsletterBand id="stay-updated" />

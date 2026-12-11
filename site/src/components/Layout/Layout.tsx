@@ -13,6 +13,10 @@ type LayoutProps = {
   hero?: ReactNode;
   /** The content sets its own side padding and width (DocPage). */
   fullWidth?: boolean;
+  /** No padding at all: the home page's sections run from the top bar to the footer. */
+  flush?: boolean;
+  /** A page of cards (frontmatter wide: true): the top bar title lines up with its narrower indent. */
+  wide?: boolean;
   children: ReactNode;
 };
 
@@ -21,7 +25,7 @@ type LayoutProps = {
  * On small screens the sidebar is hidden behind a burger button and slides
  * in over the page, as on the old site.
  */
-export default function Layout({ section, hero, fullWidth, children }: LayoutProps) {
+export default function Layout({ section, hero, fullWidth, flush, wide, children }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -45,8 +49,11 @@ export default function Layout({ section, hero, fullWidth, children }: LayoutPro
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  // The top bar title starts where the page's text starts.
+  const titleAlign = flush ? styles.alignHome : !fullWidth ? "" : wide ? styles.alignWide : styles.alignText;
+
   return (
-    <div className={styles.layout} data-section={section}>
+    <div className={`${styles.layout} ${titleAlign}`} data-section={section}>
       <div id="site-menu" className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ""}`}>
         <button type="button" ref={closeButtonRef} className={styles.closeButton} onClick={() => setMenuOpen(false)}>
           <Icon name="close" size={24} />
@@ -59,7 +66,7 @@ export default function Layout({ section, hero, fullWidth, children }: LayoutPro
         <Header menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((open) => !open)} menuButtonRef={menuButtonRef} />
         <main>
           {hero}
-          <div className={`${styles.content} ${fullWidth ? styles.fullWidth : ""}`}>{children}</div>
+          <div className={`${styles.content} ${fullWidth ? styles.fullWidth : ""} ${flush ? styles.flush : ""}`}>{children}</div>
         </main>
         <Footer />
       </div>

@@ -8,7 +8,9 @@
   justify-content: space-between;
   gap: var(--space-4);
   height: var(--header-height);
-  padding: 0 var(--space-6);
+  /* The title starts where the page's text starts (Layout sets the inset per
+     kind of page; team, 2026-12-11). */
+  padding: 0 var(--space-6) 0 var(--header-title-inset, var(--space-6));
   background: var(--bg-header);
 }
 
@@ -29,7 +31,7 @@
 .title {
   color: var(--text-on-dark);
   font-family: var(--font-sans);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-header-title);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
   text-decoration: none;

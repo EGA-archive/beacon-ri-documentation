@@ -32,6 +32,12 @@ const RESULTS = "/ui-results-interpretation";
 const SINGLE_VS_NETWORK = "/ui-single-beacon-vs-beacon-network";
 
 export const movedAnchors: Record<string, Record<string, string>> = {
+  // General Information was the start page until 2026-12-10; Beacon Overview is now at /
+  "/": {
+    "crg-beacon-documentation": "/general-information",
+    "what-does-the-beacon-v2-production-implementation-provide": "/general-information",
+    "collaborators": "/general-information",
+  },
   // Beacon Template UI pages split on 2026-12-01
   "/ui-configuration-file": {
     "configuration-table-overview": PARAMETER_TABLES,

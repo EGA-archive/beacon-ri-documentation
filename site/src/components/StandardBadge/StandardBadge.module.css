@@ -1,0 +1,64 @@
+/* Measured from the design, to be confirmed */
+.badge {
+  margin-top: var(--space-5);
+}
+
+/* The label with a thin blue line either side. Text: JetBrains Mono Bold
+   16px / 125%, uppercase, #4A88B1 (Figma, 2026-12-10) */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: 34.5rem;
+  margin: 0 auto;
+  color: var(--home-eyebrow-color);
+  font-family: var(--font-jetbrains);
+  font-size: var(--home-eyebrow-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.label::before,
+.label::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--home-eyebrow-color);
+}
+
+/* Placeholder box, until the logo file arrives */
+.logoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: min(24.75rem, 100%);
+  min-height: 7.5rem;
+  margin: var(--space-5) auto 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+/* The GA4GH logo at its Figma size (396 × 122, white box included) */
+.logo {
+  display: block;
+  width: 396px;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-5) auto 0;
+}
+
+/* Until the logo file arrives */
+.missing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

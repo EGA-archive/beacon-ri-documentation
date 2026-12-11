@@ -28,11 +28,31 @@
   src: url("/fonts/inter-latin.woff2") format("woff2");
 }
 
-/* Top bar "Register your Beacon" button (design given 2026-12-10): bold only */
+/* JetBrains Mono: buttons (Bold) and the home page's small labels (Medium),
+   2026-12-10. Variable font: one file covers 400 to 700. */
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/jetbrains-mono-bold-latin.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+/* Inter Medium: home page hero text (Figma, 2026-12-10) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-medium-latin.woff2") format("woff2");
+}
+
+/* Space Grotesk: home page hero title, Light and Bold (Figma, 2026-12-10).
+   Variable font: one file covers 300 to 700. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
 }

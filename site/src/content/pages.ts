@@ -65,6 +65,8 @@ export type Page = {
   heading?: string;
   badge?: string;
   wide: boolean;
+  /** The home page: full width, no breadcrumb, title or "On this page"; its content brings its own heading. */
+  landing: boolean;
   /** true: the section's Resources; a list: the page's own. */
   resources: boolean | BannerButton[];
   banner?: IntroBannerData;
@@ -99,9 +101,10 @@ function toPage(file: string, mod: MdxModule): Page {
   const heading = typeof fm.heading === "string" ? fm.heading : undefined;
   const badge = typeof fm.badge === "string" ? fm.badge : undefined;
   const wide = fm.wide === true;
+  const landing = fm.landing === true;
   const resources = toResources(fm.resources, fail);
 
-  return { path, title, section, order, numbered, tocDepth, heading, badge, wide, resources, banner, Content: mod.default };
+  return { path, title, section, order, numbered, tocDepth, heading, badge, wide, landing, resources, banner, Content: mod.default };
 }
 
 function toResources(raw: unknown, fail: (msg: string) => never): boolean | BannerButton[] {

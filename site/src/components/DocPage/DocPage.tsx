@@ -71,19 +71,20 @@ export default function DocPage({ page }: { page: Page }) {
   const resources = Array.isArray(page.resources)
     ? page.resources
     : banner?.buttons ?? (page.resources === true ? sectionResources(section.id) : []);
-  const hasToc = headings.length > 0 || resources.length > 0;
+  const hasToc = !page.landing && (headings.length > 0 || resources.length > 0);
 
   return (
-    <Layout section={section.id} hero={banner && <IntroBanner page={page} />} fullWidth>
+    <Layout section={section.id} hero={banner && <IntroBanner page={page} />} fullWidth flush={page.landing} wide={page.wide}>
       {/* Every page keeps the text column, so all pages line up, with or
           without "On this page"; only card pages (wide: true) use the full width. */}
-      <div className={`${styles.page} ${page.wide ? "" : styles.withToc}`}>
+      {/* The home page (landing) runs edge to edge: its sections bring their own spacing. */}
+      <div className={page.landing ? "" : `${styles.page} ${page.wide ? "" : styles.withToc}`}>
         <article
           className={`${styles.article} ${banner ? styles.intro : ""} ${numbered ? styles.numbered : ""}`}
           id={DOCUMENTATION_ANCHOR}
           ref={articleRef}
         >
-          {!banner && (
+          {!banner && !page.landing && (
             <>
               <Breadcrumb page={page} />
               {product && <p className={styles.product}>{product}</p>}

@@ -1,0 +1,107 @@
+/* Measured from the design, to be confirmed (tokens.css, "Home page sections") */
+.section {
+  padding: var(--home-section-padding) var(--space-6);
+}
+
+.inner {
+  max-width: var(--home-content-max-width);
+  margin-inline: auto;
+}
+
+/* Section 3: centred, on white (team, 2026-12-10) */
+.centered {
+  text-align: center;
+  /* Section 3's buttons sit further apart than the hero's */
+  --home-buttons-gap: var(--home-buttons-gap-wide);
+}
+
+/* Section 7: centred on white (team, 2026-12-10); its buttons are the
+   lighter blue (#4A87B1 measured), not the navy */
+.involved {
+  text-align: center;
+  --accent: var(--color-blue-light);
+}
+
+/* "Tell us about your Beacon instance…": #595959, 16px (Figma, 2026-12-10) */
+.involved .text {
+  color: var(--home-text-color-light);
+}
+
+/* The toolbox: light blue from one side of the page to the other, text on
+   the left (team, 2026-12-10) */
+.panel {
+  background: var(--toolbox-bg);
+}
+
+/* "BEACON IN ONE MINUTE", "TOOLBOX": the same as "A GA4GH STANDARD",
+   JetBrains Mono Bold 16px / 125%, uppercase, #4A88B1 (Figma, 2026-12-10) */
+.eyebrow {
+  margin: 0;
+  color: var(--home-eyebrow-color);
+  font-family: var(--font-jetbrains);
+  font-size: var(--home-eyebrow-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* Space Grotesk Light, <strong> in Bold, as the hero title */
+.title {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--home-title-size);
+  font-weight: var(--font-weight-light);
+  line-height: var(--hero-title-line-height);
+}
+
+.title strong {
+  font-weight: var(--font-weight-bold);
+}
+
+.text {
+  margin: var(--space-6) 0 0;
+  color: var(--home-text-color);
+  font-family: var(--font-ui);
+  font-size: var(--home-text-size);
+  line-height: 1.25;
+}
+
+/* Centred sections keep the text to the design's width */
+/* Centred sections wrap their title and text as in the design */
+.centered .title,
+.involved .title {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.centered .text,
+.involved .text {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.panel .text {
+  max-width: 31rem;
+}
+
+@media (max-width: 816px) {
+  .section {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 7vw, var(--home-title-size));
+  }
+}
+
+/* Section 7: room between the text and the buttons (measured, to be confirmed) */
+.involved .text + * {
+  margin-top: var(--space-7);
+}
+
+/* Section 5: the text keeps the design's width */
+.plain .text {
+  max-width: 36rem;
+}
