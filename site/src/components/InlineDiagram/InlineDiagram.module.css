@@ -1,0 +1,16 @@
+.diagram {
+  display: block;
+  width: 100%;
+}
+
+.diagram :global(svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Only the parts each diagram makes active take the pointer (their own
+   styles); the rest lets it through to what's underneath */
+.diagram :global(svg *) {
+  pointer-events: none;
+}

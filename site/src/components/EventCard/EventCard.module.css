@@ -1,0 +1,145 @@
+/* Measured from the design (Training & Events, 2026-12-11), to be confirmed */
+.card {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-5) 0 var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--box-border, var(--accent-border)); /* as every card box (design-patterns.md, "Box borders"); Tutorials: darker blue */
+  border-radius: var(--radius-md);
+}
+
+/* The recording: about half the card */
+.video {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+/* The poster: a narrow portrait picture */
+.poster {
+  grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+}
+
+.media {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+/* A picture that links (imageHref): like a zoomable image, on hover and
+   keyboard focus it grows a little, lifted with a shadow */
+.mediaLink {
+  display: block;
+  align-self: start;
+  border-radius: var(--radius-sm);
+}
+
+.mediaLink .media {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mediaLink:hover .media,
+.mediaLink:focus-visible .media {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-zoom);
+}
+
+.mediaLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.video .media {
+  aspect-ratio: 16 / 9;
+}
+
+.poster .media {
+  aspect-ratio: 1 / 1.414; /* A-series paper */
+}
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-text-muted);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.subtitle {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.details {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.details > p {
+  margin: 0 0 var(--space-3);
+}
+
+/* At the bottom, spread across the column (design) */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin: auto 0 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+}
+
+.poster .links {
+  justify-content: flex-start;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-link-secondary);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+}
+
+.linkMissing {
+  color: var(--color-text-muted);
+}
+
+/* Narrow: the picture above the text */
+@media (max-width: 700px) {
+  .video,
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .poster .media,
+  .poster .mediaLink {
+    max-width: 11.5rem;
+  }
+}

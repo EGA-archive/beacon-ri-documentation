@@ -4,6 +4,8 @@ import EntryTypesSchema from "../components/EntryTypesSchema/EntryTypesSchema";
 import InlineCode from "../components/InlineCode/InlineCode";
 import ZoomImage, { MarkedImage, Marker, NoZoom } from "../components/ZoomImage/ZoomImage";
 import MissingImage from "../components/MissingImage/MissingImage";
+import BeaconBuilder from "../components/BeaconBuilder/BeaconBuilder";
+import DocsOverview from "../components/DocsOverview/DocsOverview";
 import HomeHero from "../components/HomeHero/HomeHero";
 import HomeSection from "../components/HomeSection/HomeSection";
 import HomeButtons from "../components/HomeButtons/HomeButtons";
@@ -15,6 +17,7 @@ import NewsletterBand from "../components/NewsletterBand/NewsletterBand";
 import LaptopRow from "../components/LaptopRow/LaptopRow";
 import CodeBlock from "../components/CodeBlock/CodeBlock";
 import Callout from "../components/Callout/Callout";
+import EventCard from "../components/EventCard/EventCard";
 import Card from "../components/Card/Card";
 import CardGrid from "../components/CardGrid/CardGrid";
 import Banner from "../components/Banner/Banner";
@@ -55,6 +58,8 @@ export const mdxComponents: MDXComponents = {
   code: InlineCode,
   MarkedImage,
   MissingImage,
+  BeaconBuilder,
+  DocsOverview,
   HomeHero,
   HomeSection,
   HomeButtons,
@@ -74,6 +79,7 @@ export const mdxComponents: MDXComponents = {
   h3: H3,
   Heading,
   Callout,
+  EventCard,
   Card,
   CardGrid,
   Banner,

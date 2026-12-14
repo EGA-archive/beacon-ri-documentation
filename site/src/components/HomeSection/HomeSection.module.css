@@ -11,8 +11,27 @@
 /* Section 3: centred, on white (team, 2026-12-10) */
 .centered {
   text-align: center;
-  /* Section 3's buttons sit further apart than the hero's */
+  /* Section 3's buttons sit further apart than the hero's, and are 16px
+     (team, 2026-12-11), 15px up to 1100px */
   --home-buttons-gap: var(--home-buttons-gap-wide);
+  --home-buttons-size: var(--home-buttons-size-standard);
+}
+
+/* "An open standard for genomic data discovery." (Figma, 2026-12-11): Space
+   Grotesk Light 48px / 61px black, "open standard" Bold; text Inter Medium
+   16px / 125% #464646 */
+.centered .title {
+  line-height: var(--home-title-line-height-figma);
+}
+
+.centered .text {
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 1100px) {
+  .centered {
+    --home-buttons-size: var(--home-buttons-size-standard-medium);
+  }
 }
 
 /* Section 7: centred on white (team, 2026-12-10); its buttons are the
@@ -20,11 +39,19 @@
 .involved {
   text-align: center;
   --accent: var(--color-blue-light);
+  --home-buttons-gap: var(--home-buttons-gap-involved);
 }
 
-/* "Tell us about your Beacon instance…": #595959, 16px (Figma, 2026-12-10) */
+/* "Are you running a Beacon?": Space Grotesk Bold 48px / 61px, black (Figma, 2026-12-11) */
+.involved .title {
+  line-height: var(--home-title-line-height-figma);
+}
+
+/* "Tell us about your Beacon instance…": Inter Medium 16px / 125%, #595959
+   (Figma, 2026-12-10 and 2026-12-11) */
 .involved .text {
   color: var(--home-text-color-light);
+  font-weight: var(--font-weight-medium);
 }
 
 /* The toolbox: light blue from one side of the page to the other, text on
@@ -86,6 +113,18 @@
   max-width: 31rem;
 }
 
+/* "Meet the Beacon toolbox" (Figma, 2026-12-11): title Space Grotesk Light
+   48px / 61px black, "Beacon toolbox" Bold; text Inter Medium 16px / 125%
+   #595959 */
+.panel .title {
+  line-height: var(--home-title-line-height-figma);
+}
+
+.panel .text {
+  color: var(--home-text-color-light);
+  font-weight: var(--font-weight-medium);
+}
+
 @media (max-width: 816px) {
   .section {
     padding: var(--space-7) var(--space-4);
@@ -104,4 +143,32 @@
 /* Section 5: the text keeps the design's width */
 .plain .text {
   max-width: 36rem;
+}
+
+/* "Turn your data into a Beacon" (Figma, 2026-12-11): title Space Grotesk
+   Light 48px / 61px #111113 with "your data" Medium; text Inter Medium 16px /
+   125% #595959 */
+.plain .title {
+  color: var(--home-title-color);
+  line-height: var(--home-title-line-height-figma);
+}
+
+.plain .title strong {
+  font-weight: var(--font-weight-medium);
+}
+
+.plain .text {
+  color: var(--home-text-color-light);
+  font-weight: var(--font-weight-medium);
+}
+
+/* On phones the 48px titles shrink: they keep Figma's proportion (61 / 48)
+   instead of a fixed 61px, which would leave their lines far apart */
+@media (max-width: 816px) {
+  .centered .title,
+  .involved .title,
+  .panel .title,
+  .plain .title {
+    line-height: var(--home-title-line-height-ratio);
+  }
 }

@@ -3,8 +3,8 @@
   text-align: center;
 }
 
-/* Space between the text and the buttons */
-.hero > :last-child {
+/* Space between the text and the buttons, if any */
+.text + * {
   margin-top: var(--hero-gap-text-buttons);
 }
 
@@ -23,7 +23,7 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Inter Medium 12.58px / 125%, #5A5A5A (Figma) */
+/* Inter Medium 16px / 125%, #5A5A5A (team, 2026-12-11; Figma has 12.58px) */
 .text {
   max-width: var(--hero-text-max-width);
   margin: var(--hero-gap-title-text) auto 0;

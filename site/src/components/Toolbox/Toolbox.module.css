@@ -13,6 +13,7 @@
 .card {
   display: flex;
   flex-direction: column;
+  container-type: inline-size; /* the card's own width drives its narrow layout */
   overflow: hidden;
   border: 1px solid var(--product-card-top);
   border-radius: var(--radius-sm);
@@ -117,23 +118,39 @@
   margin: 0;
 }
 
-/* GitHub button: outlined in the product colour; hover, focus and click as
-   every button (design-patterns.md §1): the light colour, text in the main one */
-.github {
+/* GitHub and Documentation, side by side at the bottom of the card */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   height: 40px;
-  margin-top: auto;
   padding: 0 var(--space-4);
   border: 1px solid var(--product-on-dark);
   border-radius: var(--radius-button);
-  color: var(--product-on-dark);
   font-family: var(--font-jetbrains);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
   text-transform: uppercase;
+}
+
+/* GitHub: outlined in the product colour */
+.github {
+  color: var(--product-on-dark);
+}
+
+/* Documentation: the opposite, filled in the product colour with the card's
+   dark blue text (team, 2026-12-11) */
+.docs {
+  background: var(--product-on-dark);
+  color: var(--toolbox-card-bg);
 }
 
 /* The GitHub mark (team, 2026-12-10: GitHub's logo as a PNG with the cat cut
@@ -147,9 +164,11 @@
   mask: url("/images/home/github.png") center / contain no-repeat;
 }
 
-a.github:hover,
-a.github:focus-visible,
-a.github:active {
+/* Hover, focus and click as every button (design-patterns.md §1): the light
+   colour on white, text in the main one */
+a.button:hover,
+a.button:focus-visible,
+a.button:active {
   border-color: var(--accent);
   background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
   color: var(--accent);
@@ -160,6 +179,58 @@ a.github:active {
   cursor: not-allowed;
   opacity: 0.7;
   text-transform: none;
+}
+
+/* Narrow cards (two per row on medium screens, or on phones): the dark panel
+   would take over, so the title and text get smaller, GitHub keeps only its
+   mark and both buttons share one line (team, 2026-12-11) */
+@container (max-width: 500px) {
+  .title {
+    font-size: var(--home-card-title-size-narrow);
+  }
+
+  .text {
+    font-size: var(--home-card-text-size-narrow);
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+  }
+
+  .github {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+
+  .githubMark {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .githubText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 400px) {
+  .body {
+    padding: var(--space-5);
+  }
+
+  .title {
+    font-size: var(--home-card-title-size-narrowest);
+  }
+
+  .text {
+    margin-bottom: var(--space-5);
+    font-size: var(--home-card-text-size-narrowest);
+  }
 }
 
 @media (max-width: 1000px) {

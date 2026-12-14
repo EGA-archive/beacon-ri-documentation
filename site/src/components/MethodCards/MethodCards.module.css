@@ -17,6 +17,40 @@
   font-size: var(--font-size-sm);
 }
 
+/* The GET / POST pill as a link to the method's section (team, 2026-12-11):
+   on hover and focus, a ring in the pill's own colour */
+.badgeLink {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+}
+
+.badgeLink:hover,
+.badgeLink:focus-visible,
+.clickable:hover .badgeLink {
+  outline: 2px solid var(--method-color);
+  outline-offset: 2px;
+}
+
+/* The whole card leads to the method's section (team, 2026-12-11): on hover,
+   the product's light colour on white, as every clickable card
+   (design-patterns.md §1) */
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  background: linear-gradient(var(--accent-light), var(--accent-light)), var(--color-white);
+}
+
+.get {
+  --method-color: var(--color-method-get);
+}
+
+.post {
+  --method-color: var(--color-method-post);
+}
+
 .title {
   margin: var(--space-3) 0 var(--space-2);
   font-size: var(--font-size-sm);

@@ -13,6 +13,7 @@
 .pillar {
   display: flex;
   flex-direction: column;
+  container-type: inline-size; /* the card's own width drives its smaller text */
   align-items: center;
   padding: var(--space-3) var(--space-4) var(--space-4);
   border: 1px solid var(--tone-bg);
@@ -46,26 +47,52 @@
   color: var(--tone);
 }
 
+/* "Discover", "Interoperate", "Control": Space Grotesk Medium 35px / 102%
+   black (Figma, 2026-12-11) */
 .title {
   margin: var(--space-5) 0 0;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: var(--home-card-title-size);
+  font-size: var(--pillar-title-size);
   font-weight: var(--font-weight-medium);
-  line-height: 1.2;
+  line-height: 1.02;
 }
 
+/* Inter Medium 16px / 125% #464646 (Figma, 2026-12-11) */
 .text {
   max-width: 17rem;
   margin-top: var(--space-4);
   color: var(--home-text-color);
   font-family: var(--font-ui);
   font-size: var(--home-text-size);
+  font-weight: var(--font-weight-medium);
   line-height: 1.25;
 }
 
 .text > p {
   margin: 0;
+}
+
+/* Narrow pillars (three per row on medium screens): smaller title and text
+   (team, 2026-12-11), as the toolbox cards */
+@container (max-width: 300px) {
+  .title {
+    font-size: var(--home-card-title-size-narrow);
+  }
+
+  .text {
+    font-size: var(--home-card-text-size-narrow);
+  }
+}
+
+@container (max-width: 240px) {
+  .title {
+    font-size: var(--home-card-title-size-narrowest);
+  }
+
+  .text {
+    font-size: var(--home-card-text-size-narrowest);
+  }
 }
 
 @media (max-width: 900px) {

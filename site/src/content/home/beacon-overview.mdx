@@ -11,16 +11,23 @@ import { CONTACT, REGISTER_BEACON } from "../contact";
 {/* The start page (2026-12-10; decided 2026-12-09): General Information moved
     to /general-information. Built element by element from
     docs/.designs/home/beacon-overview-*.png, text from the design.
-    1. Hero: "Explore our GitHub" is the EGA GitHub (as in the footer);
-       the "Demo's hub" link is still needed.
-    2. CRG Beacon Ecosystem: the design is still in progress (placeholder).
+    1. Hero: no buttons (the team took "Explore our GitHub" and "Demo's hub"
+       out, 2026-12-11).
+    2. Documentation overview: Figma's drawing (2026-12-11, prepared by
+       docs/prepare-docs-overview.py); each card links to its section's first
+       page and grows a little on hover (team, 2026-12-11).
     3. Beacon in one minute: the spec and GA4GH links as in the footer; the video from the team (2026-12-10).
-    4. Toolbox: GitHub links from each product's Introduction; Admin UI has
-       none yet. GitHub mark: the team's PNG.
+       GA4GH logo: the picture inside Figma's two exports (2026-12-11), at 2×;
+       it links to GA4GH's Beacon page, as the button (team, 2026-12-11).
+    4. Toolbox: GitHub links from each product's Introduction; the Admin UI
+       lives in the PI API repository (team, 2026-12-11). GitHub mark: the team's PNG.
        "centralised" is "centralized" (American English).
-    5. Beacon builder: the diagram's SVG is still needed. "Beacon Suit" is
+    5. Beacon builder: Figma's diagrams (2026-12-11), horizontal on wide
+       screens, vertical up to 1100px; each product a link to its
+       Introduction, lit in its light colour on hover. "Beacon Suit" is
        "Beacon Suite" (typo).
-    6. How to cite: the DOI checked at doi.org (2026-12-10). Initials spaced
+    6. How to cite: "DOI" links to the paper on Wiley, as the team asked
+       (2026-12-11; its DOI, 10.1002/humu.24369, checked at doi.org on 2026-12-10). Initials spaced
        ("J. Dylan", "D. Veal", "J. Brookes").
     7. Get involved: on white; Contact and Register as in the footer
        (contact.ts); the row of laptops reuses the toolbox pictures, in the
@@ -29,16 +36,12 @@ import { CONTACT, REGISTER_BEACON } from "../contact";
        and colours from the team (2026-12-11); "receive" gets its "?". */}
 
 <HomeHero
-  title={<><strong>Beacon</strong>. Connecting data.<br />Enabling discovery.</>}
+  title={<><strong>Beacon</strong>. Connecting data. <br />Enabling discovery.</>}
   text="Beacon enables interoperable discovery across genomic and biomedical data resources, while keeping data under the control of its owners."
-  buttons={[
-    { label: "Explore our GitHub", href: "https://github.com/EGA-archive" },
-    { label: "Demo's hub" },
-  ]}
 />
 
 <HomeSection id="crg-beacon-ecosystem">
-  <MissingImage alt="CRG Beacon Ecosystem (section 2 of the home page: the design is still in progress)" />
+  <DocsOverview alt="Documentation overview. EGA Beacon products: Beacon Production Implementation API, Beacon Template UI, Beacon Verifier, Beacon Data Tools and Beacon Admin UI (coming soon). Supporting materials: Data Models, Resources and Tutorials." />
 </HomeSection>
 
 <HomeSection
@@ -48,7 +51,7 @@ import { CONTACT, REGISTER_BEACON } from "../contact";
   title={<>An <strong>open standard</strong> for genomic data discovery.</>}
   text="Beacon is an open specification and ecosystem for genomic and biomedical data discovery. Three pillars define what Beacon does."
 >
-  <StandardBadge label="A GA4GH standard" logo="/images/ga4gh-logo.svg" logoAlt="Global Alliance for Genomics & Health: Collaborate. Innovate. Accelerate." />
+  <StandardBadge label="A GA4GH standard" logo="/images/home/ga4gh-logo.png" href="https://www.ga4gh.org/product/beacon/" logoAlt="Global Alliance for Genomics & Health: Collaborate. Innovate. Accelerate." />
 
   <Pillars>
     <Pillar title="Discover" icon="discover" tone="yellow">
@@ -85,7 +88,7 @@ import { CONTACT, REGISTER_BEACON } from "../contact";
     <ToolCard section="template-ui" image="/images/products/template-ui/home-tui.png" title="Beacon Template UI" github="https://github.com/EGA-archive/beacon-template-ui">
       Explore data across single Beacons and Beacon Networks through a modular, configurable interface.
     </ToolCard>
-    <ToolCard section="admin-ui" image="/images/products/admin-ui/home-aui.png" title="Beacon Admin UI" badge="Coming Soon">
+    <ToolCard section="admin-ui" image="/images/products/admin-ui/home-aui.png" title="Beacon Admin UI" badge="Coming Soon" github="https://github.com/EGA-archive/beacon2-pi-api">
       A centralized interface to configure, manage and oversee your Beacon implementation.
     </ToolCard>
     <ToolCard section="data-tools" image="/images/products/data-tools/home-dt.png" title="Beacon Data Tools" github="https://github.com/EGA-archive/beacon2-ri-tools-v2">
@@ -103,18 +106,18 @@ import { CONTACT, REGISTER_BEACON } from "../contact";
   title={<>Turn <strong>your data</strong> into a Beacon</>}
   text="From data preparation to discovery, Beacon Suite provides the tools you need to turn your data into a fully functional Beacon instance."
 >
-  <MissingImage alt="From data to a Beacon: input files (CSV, VCF) go through Beacon Data Tools into the Data Storage, queried by the Beacon PI API, configured with the Admin UI, used through the Template UI with an Identity Provider, and checked by the Beacon Verifier" />
+  <BeaconBuilder alt="From data to a Beacon: input files (CSV, VCF) go through Beacon Data Tools into the Data Storage, queried by the Beacon PI API, configured with the Admin UI, used through the Template UI with an Identity Provider, and checked by the Beacon Verifier" />
 </HomeSection>
 
 <Citation
   id="how-to-cite-beacon"
   eyebrow="Beacon reference"
-  title={<>How to cite <strong>Beacon?</strong></>}
+  title={<>How to cite <strong>Beacon</strong>?</>}
   text="Using Beacon in your work? Find the recommended citation to credit the project and its contributors."
   paper={'Beacon v2 and Beacon Networks: a "lingua franca" for federated data discovery in biomedical genomics, and beyond.'}
   authors="Jordi Rambla, Michael Baudis, Tim Beck, Lauren A. Fromont, Arcadi Navarro, Manuel Rueda, Gary Saunders, Babita Singh, J. Dylan Spalding, Juha Tornroos, Claudia Vasallo, Colin D. Veal, Anthony J. Brookes."
   journal="Human Mutation (2022)"
-  doi="https://doi.org/10.1002/humu.24369"
+  doi="https://onlinelibrary.wiley.com/doi/10.1002/humu.24369"
 />
 
 <HomeSection

@@ -6,17 +6,19 @@
   gap: var(--home-buttons-gap, var(--hero-button-gap));
 }
 
-/* Filled, then outlined, in the section colour; sizes as the top bar button
-   spec (measured from the design, to be confirmed) */
+/* Filled, then outlined, in the section colour; JetBrains Mono Bold 17px /
+   125% uppercase, 46px tall, radius 5px (Figma, "Get involved", 2026-12-11) */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--hero-button-padding);
+  box-sizing: border-box;
+  height: var(--home-button-height);
+  padding: 0 calc(var(--home-button-padding-x) - 1px);
   border: 1px solid var(--accent);
   border-radius: var(--radius-button);
   font-family: var(--font-jetbrains);
-  font-size: var(--hero-button-font-size);
+  font-size: var(--home-buttons-size, var(--hero-button-font-size)); /* a section can set its own */
   font-weight: var(--font-weight-bold);
   line-height: 1.25;
   text-decoration: none;

@@ -42,13 +42,64 @@
   background: var(--color-white);
 }
 
-/* The GA4GH logo at its Figma size (396 × 122, white box included) */
+/* The GA4GH logo in its white box, at Figma's size (396 × 121.37px). The box
+   is drawn here and the logo is one picture, so both states share it */
 .logo {
+  position: relative;
   display: block;
-  width: 396px;
+  width: var(--ga4gh-box-width);
   max-width: 100%;
-  height: auto;
+  aspect-ratio: 396 / 121.37;
+  box-sizing: border-box;
   margin: var(--space-5) auto 0;
+  border: 1px solid transparent;
+  border-radius: var(--ga4gh-box-radius);
+  background: var(--color-white);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Figma's place for the logo: 348.16px wide, 23.92px from the left and
+   15.95px from the top of the 396 × 121.37px box (here measured inside its
+   1px line) */
+.logo img {
+  position: absolute;
+  top: 12.52%;
+  left: 5.82%;
+  width: 88.37%;
+  height: auto;
+}
+
+/* Hovered or focused (Figma, 2026-12-11): light blue with a thin blue line,
+   and the box grows a little (Figma grows it to 447 × 137px; the team wanted
+   less, 2026-12-11), over its surroundings, so nothing moves. Hover only with
+   a mouse (a tap would leave it stuck); it grows only where the page has room */
+@media (hover: hover) {
+  a.logo:hover {
+    border-color: var(--ga4gh-box-hover-border);
+    background: linear-gradient(var(--ga4gh-box-hover-bg), var(--ga4gh-box-hover-bg)), var(--color-white);
+  }
+}
+
+a.logo:focus-visible {
+  border-color: var(--ga4gh-box-hover-border);
+  background: linear-gradient(var(--ga4gh-box-hover-bg), var(--ga4gh-box-hover-bg)), var(--color-white);
+  outline: 2px solid var(--home-eyebrow-color);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (min-width: 480px) {
+  a.logo:hover {
+    transform: scale(var(--ga4gh-box-hover-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
+  }
 }
 
 /* Until the logo file arrives */

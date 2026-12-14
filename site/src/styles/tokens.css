@@ -252,15 +252,18 @@
      about 1.17x: the title is 928px wide there, 793px here), to be confirmed. */
   --hero-title-size: 4rem; /* 64px (Figma) */
   --hero-title-line-height: 1.17; /* 117% (Figma) */
-  --hero-text-size: 0.78625rem; /* 12.58px (Figma) */
+  --hero-text-size: 1rem; /* 16px (team, 2026-12-11; Figma has 12.58px) */
   --hero-text-line-height: 1.25; /* 125% (Figma) */
   --hero-text-color: #5a5a5a; /* Figma */
-  --hero-text-max-width: 28.5rem; /* wraps after "biomedical" as in the design; measured, to be confirmed */
+  --hero-text-max-width: 36.25rem; /* wraps after "biomedical" as in the design (the measured 28.5rem scaled with the text, 12.58px → 16px); to be confirmed */
   --hero-padding-top: 4rem; /* 64px above the title; measured, to be confirmed */
   --hero-gap-title-text: var(--space-5); /* 24px; measured, to be confirmed */
   --hero-gap-text-buttons: var(--space-6); /* 32px; measured, to be confirmed */
-  --hero-button-font-size: 17px; /* measured (matches the top bar button spec), to be confirmed */
-  --hero-button-padding: 12px 27px; /* about 46px tall; measured, to be confirmed */
+  --hero-button-font-size: 17px; /* JetBrains Mono Bold 17px / 125% (Figma, "Get involved", 2026-12-11) */
+  /* Home page buttons (Figma, "Get involved", 2026-12-11): 46px tall, 27px
+     from the edge to the text (Figma counts the 1px line inside it) */
+  --home-button-height: 46px;
+  --home-button-padding-x: 27px;
   --hero-button-gap: var(--space-3); /* 12px; measured, to be confirmed */
 
   /* Home page sections 3 and 4 (Beacon Overview, design 2026-12-10). No specs
@@ -269,14 +272,41 @@
      (about 0.58x), to be confirmed. */
   --home-eyebrow-color: var(--color-blue-light); /* #4A88B1: "BEACON IN ONE MINUTE", "TOOLBOX", "A GA4GH STANDARD" (Figma, 2026-12-10) */
   --home-eyebrow-size: 1rem; /* 16px, JetBrains Mono Bold (Figma, 2026-12-10) */
+  /* "Documentation overview", under the hero (Figma, 2026-12-11) */
+  --docs-overview-max-width: 1240px; /* Figma's width */
+  --docs-overview-hover-scale: 1.06; /* the cards "pop up a little" (team, 2026-12-11; 1.04 first, then "a tiny bit more") */
+
+  /* The GA4GH logo box (Figma, 2026-12-11; originals in docs/.designs/home/
+     beacon-overview-03-ga4gh-logo*.svg). At rest: white, 396 × 121.37px, the
+     logo 348.16 × 84.66px at 23.92px / 15.95px from the left / top. Hovered:
+     #E7F3FA at 38% with a 1px #96C3DD line; Figma grows the box to 447 × 137px
+     (1.129×), toned down to 1.04× (team, 2026-12-11: "pop less") */
+  --ga4gh-box-width: 396px;
+  --ga4gh-box-radius: 9.74px;
+  --ga4gh-box-hover-scale: 1.04;
+  --ga4gh-box-hover-bg: rgb(231 243 250 / 0.38);
+  --ga4gh-box-hover-border: #96c3dd;
   --home-title-size: 3rem; /* 48px */
+  --home-title-line-height-figma: 61px; /* 48px titles with Figma specs: "An open standard…", "Meet the Beacon toolbox", "Turn your data into a Beacon", "Are you running a Beacon?" (2026-12-11) */
+  --home-title-line-height-ratio: 1.27; /* the same 61 / 48, for the smaller titles on phones */
+  --home-title-color: #111113; /* "Turn your data into a Beacon", "How to cite Beacon?" (Figma, 2026-12-11) */
   --home-text-size: 1rem; /* 16px */
-  --home-text-color: #464646;
+  --home-text-color: #464646; /* "Beacon is an open specification…", Inter Medium 16px / 125% (Figma, 2026-12-11) */
   --home-text-color-light: #595959; /* "Tell us about your Beacon instance…", 16px (Figma, 2026-12-10) */
   --home-section-padding: 4rem; /* 64px above and below a section */
   --home-content-max-width: 72rem; /* pillars, toolbox */
-  --home-card-title-size: 2rem; /* 32px: pillar and toolbox card titles */
+  --home-card-title-size: 2rem; /* 32px: toolbox card titles */
+  --pillar-title-size: 2.1875rem; /* 35px: "Discover", "Interoperate", "Control" (Figma, 2026-12-11) */
+  /* Narrow cards (team, 2026-12-11): smaller title and text as a card gets
+     narrow (toolbox and pillar cards, each at its own widths) */
+  --home-card-title-size-narrow: 1.625rem; /* 26px */
+  --home-card-text-size-narrow: 0.9375rem; /* 15px (16px on wider cards) */
+  --home-card-title-size-narrowest: 1.375rem; /* 22px */
+  --home-card-text-size-narrowest: 0.875rem; /* 14px */
   --home-buttons-gap-wide: var(--space-5); /* 24px between section 3's buttons */
+  --home-buttons-size-standard: 1rem; /* 16px: section 3's buttons (team, 2026-12-11; 17px elsewhere) */
+  --home-buttons-size-standard-medium: 0.9375rem; /* 15px: the same up to 1100px wide (14px on phones, as every home button) */
+  --home-buttons-gap-involved: 11px; /* "Contact us" and "Register your Beacon" (Figma, 2026-12-11) */
   --color-pillar-yellow: #ffc545; /* Discover icon (Figma SVG, 2026-12-10) */
   --color-pillar-yellow-bg: #f6ede1;
   --color-pillar-orange: #f99156; /* Interoperate icon (Figma SVG, 2026-12-10) */
@@ -285,9 +315,15 @@
   --color-pillar-blue-bg: #edf1f4;
   --toolbox-bg: #e5ecf3; /* confirmed by the team 2026-12-10: the whole width of the page */
   /* Sections 5-8 (design 2026-12-10, measured, to be confirmed) */
-  --cite-bg: #fff3e6; /* "How to cite Beacon?", the whole page width */
-  --cite-accent: #fe6114; /* "BEACON REFERENCE" */
-  --cite-border: #fea95e; /* the citation box */
+  --cite-bg: #fff3e6; /* "How to cite Beacon?", the whole page width (Figma, 2026-12-11) */
+  --cite-accent: #fe6114; /* "BEACON REFERENCE", JetBrains Mono Bold 16px / 125% (Figma, 2026-12-11) */
+  --cite-title-size: 3.25rem; /* 52px: "How to cite Beacon?", Space Grotesk Light, "Beacon?" Bold (Figma, 2026-12-11) */
+  --cite-title-line-height: 1.02; /* 102% (Figma) */
+  --cite-title-color: var(--home-title-color); /* #111113 (Figma) */
+  --cite-box-width: 584px; /* the citation box, at most (Figma) */
+  --cite-box-padding: 10px; /* (Figma) */
+  --cite-reference-size: 0.9375rem; /* 15px / 125%: the paper (Inter Bold) and its authors (Inter Medium), Figma 2026-12-11 */
+  --cite-border: #fe7d0c; /* the citation box's 1px line (Figma, 2026-12-11) */
   --cite-authors: #949090;
   --cite-link: #6197bb; /* "DOI" */
   --news-band-bg: #042940; /* "Stay updated with Beacon", the whole page width */
@@ -341,6 +377,7 @@
   --news-pill-product-bg: #97d1f9; /* "Up to monthly *" (Figma) */
   --news-button-text: #013f5c; /* "SUBSCRIBE" (Figma); the button's colour on hover */
   --toolbox-card-bg: #023452;
+
   --toolbox-card-text: #e2e2e2;
 }
 

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { pagesInSection } from "../../content/pages";
 import Icon from "../Icon/Icon";
 import styles from "./Toolbox.module.css";
 
@@ -24,8 +26,10 @@ type ToolCardProps = {
 
 /**
  * One product: its logo and a laptop screenshot on the product colour, then
- * a dark panel with "Beacon product", the name, a line of text and a GitHub
- * button in the product colour.
+ * a dark panel with "Beacon product", the name, a line of text and two
+ * buttons in the product colour: GitHub (outlined) and Documentation (filled,
+ * to the product's Introduction). The card itself doesn't react to the
+ * pointer (team, 2026-12-11).
  */
 export function ToolCard({ section, title, github, badge, image, children }: ToolCardProps) {
   return (
@@ -47,18 +51,27 @@ export function ToolCard({ section, title, github, badge, image, children }: Too
           {badge && <span className={styles.badge}>{badge}</span>}
         </h3>
         <div className={styles.text}>{children}</div>
-        {github ? (
-          <a className={styles.github} href={github} target="_blank" rel="noopener noreferrer">
-            <span className={styles.githubMark} aria-hidden="true" />
-            GitHub<span aria-hidden="true"> →</span>
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        ) : (
-          <span className={`${styles.github} ${styles.linkMissing}`} title="Link needed">
-            <span className={styles.githubMark} aria-hidden="true" />
-            GitHub (link needed)
-          </span>
-        )}
+        <div className={styles.actions}>
+          {github ? (
+            <a className={`${styles.button} ${styles.github}`} href={github} target="_blank" rel="noopener noreferrer">
+              <span className={styles.githubMark} aria-hidden="true" />
+              {/* On narrow cards only the mark shows; the name stays for screen readers */}
+              <span className={styles.githubText}>
+                GitHub<span aria-hidden="true"> →</span>
+              </span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <span className={`${styles.button} ${styles.github} ${styles.linkMissing}`} title="Link needed">
+              <span className={styles.githubMark} aria-hidden="true" />
+              <span className={styles.githubText}>GitHub (link needed)</span>
+            </span>
+          )}
+          <Link className={`${styles.button} ${styles.docs}`} to={pagesInSection(section)[0]?.path ?? "/"}>
+            Documentation<span aria-hidden="true"> →</span>
+            <span className="visually-hidden"> about {title}</span>
+          </Link>
+        </div>
       </div>
     </li>
   );

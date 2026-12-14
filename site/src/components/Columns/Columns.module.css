@@ -7,6 +7,10 @@
   margin: var(--space-4) 0;
 }
 
+.spaced {
+  margin-top: var(--space-6);
+}
+
 .column > :first-child {
   margin-top: 0;
 }

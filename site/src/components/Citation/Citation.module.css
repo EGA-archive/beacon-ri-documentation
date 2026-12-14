@@ -6,7 +6,10 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+  /* The title on one line when there's room (as in the design), the box up
+     to 584px; when space runs short both give way evenly */
+  grid-template-columns: minmax(0, max-content) minmax(0, var(--cite-box-width));
+  justify-content: space-between;
   align-items: center;
   gap: var(--space-7);
   max-width: var(--home-content-max-width);
@@ -21,51 +24,61 @@
   font-size: var(--home-eyebrow-size);
   font-weight: var(--font-weight-bold);
   line-height: 1.25;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
+/* Space Grotesk Light 52px / 102%, <strong> Bold, #111113 (Figma, 2026-12-11) */
 .title {
   margin: var(--space-3) 0 0;
-  color: var(--color-text);
+  color: var(--cite-title-color);
   font-family: var(--font-display);
-  font-size: var(--home-title-size);
+  font-size: var(--cite-title-size);
   font-weight: var(--font-weight-light);
-  line-height: var(--hero-title-line-height);
+  line-height: var(--cite-title-line-height);
+  letter-spacing: 0;
 }
 
 .title strong {
   font-weight: var(--font-weight-bold);
 }
 
+/* Inter Medium 16px / 125%, #595959 (Figma, 2026-12-11) */
 .text {
   max-width: 28rem;
   margin: var(--space-4) 0 0;
-  color: var(--home-text-color);
+  color: var(--home-text-color-light);
   font-family: var(--font-ui);
   font-size: var(--home-text-size);
+  font-weight: var(--font-weight-medium);
   line-height: 1.25;
 }
 
+/* White, 1px #FE7D0C line, radius 5px, 10px padding (Figma, 2026-12-11) */
 .reference {
   margin: 0;
-  padding: var(--space-5);
+  padding: var(--cite-box-padding);
   border: 1px solid var(--cite-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-button);
   background: var(--color-white);
   font-family: var(--font-ui);
-  font-size: var(--home-text-size);
-  line-height: 1.35;
+  font-size: var(--cite-reference-size);
+  line-height: 1.25;
+  letter-spacing: 0;
 }
 
+/* Inter Bold 15px / 125% (Figma, 2026-12-11) */
 .paper {
   margin: 0;
   color: var(--color-text);
   font-weight: var(--font-weight-bold);
 }
 
+/* Inter Medium 15px / 125% (Figma, 2026-12-11) */
 .authors {
   margin: var(--space-4) 0 0;
   color: var(--cite-authors);
+  font-weight: var(--font-weight-medium);
 }
 
 .authors a {
@@ -90,6 +103,6 @@
   }
 
   .title {
-    font-size: clamp(1.75rem, 7vw, var(--home-title-size));
+    font-size: clamp(1.75rem, 7vw, var(--cite-title-size));
   }
 }

@@ -10,7 +10,7 @@ tocDepth: 3
 Beacon PI accepts two types of HTTP request methods: **GET** and **POST**.
 
 <MethodCards>
-<MethodCard method="GET" title="Simple URL-based queries" href="#get-query-parameters" linkText="Check GET parameters">
+<MethodCard method="GET" title="Simple URL-based queries" href="#get-query-parameters" methodHref="#pi-get-method" linkText="Check GET parameters">
 
 - Common query parameters
 - Filters via the **filters** URL parameter (filter IDs)
@@ -21,7 +21,7 @@ Beacon PI accepts two types of HTTP request methods: **GET** and **POST**.
 ```
 
 </MethodCard>
-<MethodCard method="POST" title="Structured queries" href="#post-query-parameters" linkText="Check POST parameters">
+<MethodCard method="POST" title="Structured queries" href="#post-query-parameters" methodHref="#pi-post-method" linkText="Check POST parameters">
 
 - Query defined in a JSON request body
 - Detailed filter options
@@ -51,6 +51,30 @@ curl \
 You can find further introduction to Beacon parameters in [Beacon v2 Documentation](https://docs.genomebeacons.org/variant-queries/).
 
 </Callout>
+
+## Genomic queries reference examples
+
+{/* Team, 2026-12-11 ("summarise" written "summarize": American English).
+    The diagrams: two per row, Sequence and Gene, then Range and Bracket;
+    one per row on narrower screens. Their text is outlined, so it is all in
+    the alt text. */}
+
+Beacon PI supports different **genomic query types** depending on the genomic information you want to retrieve. The diagrams below summarize the structure and parameters of each query type, highlighting their required and optional fields, supported variant types, and example requests as shown in the Beacon Template UI.
+
+<Columns spaced>
+<Column>
+![Sequence Query: retrieve by single variation. Requested parameters: assemblyId, alternateBases, start (single value), referenceBases. Variant types: single nucleotide variant (SNV/SNP), small insertion/deletion (INDEL). Example: Assembly GRCh38, Chromosome 22, Start Position 16050527, Alternate Bases A, Reference Bases C.](/images/products/pi-api/sequence-query.svg)
+</Column>
+<Column>
+![Gene Query: retrieve by gene HGNC symbol. Requested parameter: geneId. Optional parameters: variantType or alternateBases or aminoacidChange; variantMinLength; variantMaxLength. Variant types: deletions (copy number lost), duplication (copy number gain), SNP/INDEL. Example: Gene ID TP53, Reference AA Lys, Alternate AA Cys, AA Position 120.](/images/products/pi-api/gene-query.svg)
+</Column>
+<Column>
+![Range Query: retrieve all variants within or overlapping the genomic range, between a start and an end position. Requested parameters: assemblyId, start (single value), end (single value). Optional parameters: variantType or alternateBases or aminoacidChange; variantMinLength; variantMaxLength. Variant types: deletions (copy number lost), duplication (copy number gain), SNP/INDEL. Example: Assembly GRCh38, Chromosome 22, Start Position 16050527, End Position 16050627.](/images/products/pi-api/range-query.svg)
+</Column>
+<Column>
+![Bracket Query: retrieve all variants with start and end positions within defined ranges, start between a minimum and a maximum, end between a minimum and a maximum. Requested parameters: assemblyId, start (min), start (max), end (min), end (max). Optional parameter: variantType. Variant types: deletions (copy number lost), duplication (copy number gain). Example: Assembly GRCh38, Chromosome 22, Start Min 16050427, Start Max 16050527, End Min 16050627, End Max 16050727.](/images/products/pi-api/bracket-query.svg)
+</Column>
+</Columns>
 
 <Heading level={2} id="pi-get-method"><MethodBadge method="GET" decorative /> GET Method</Heading>
 

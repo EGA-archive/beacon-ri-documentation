@@ -1,0 +1,35 @@
+.figure {
+  max-width: var(--docs-overview-max-width);
+  margin: 0 auto;
+}
+
+/* The cards (links) take the pointer; the rays and the centre let it through */
+.diagram :global(.hero-link),
+.diagram :global(.hero-link *) {
+  pointer-events: auto;
+}
+
+/* Hover and keyboard focus: the card and its title grow a little, from their
+   centre (team, 2026-12-11) */
+.diagram :global(.hero-link) {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.diagram :global(.hero-link:hover),
+.diagram :global(.hero-link:focus-visible) {
+  transform: scale(var(--docs-overview-hover-scale));
+}
+
+.diagram :global(.hero-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram :global(.hero-link) {
+    transition: none;
+  }
+}
