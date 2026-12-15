@@ -1,0 +1,17 @@
+/* Measured from the design (BTUI Introduction, 2026-12-15): the logos sit
+   centred under the text, about 14% of the column apart. Logo sizes are
+   set per logo (<Logo width>), a little smaller than the design (team
+   2026-12-15: the design's size felt overpowering). */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-5) 14%;
+  margin: var(--space-6) 0;
+}
+
+.logo {
+  display: block;
+  height: auto;
+}
