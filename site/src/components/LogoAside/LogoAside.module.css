@@ -1,0 +1,39 @@
+/* Measured from the design (BTUI Introduction, 2026-12-15): text about two
+   thirds of the width, logo about one third, centred on the text. */
+.aside {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-7);
+  margin: var(--space-4) 0;
+}
+
+/* Same size as the page's other body text (DocPage: .article > p). */
+.text > p {
+  font-size: var(--font-size-sm);
+}
+
+.text > :first-child {
+  margin-top: 0;
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .aside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .logo {
+    max-width: 240px;
+  }
+}
