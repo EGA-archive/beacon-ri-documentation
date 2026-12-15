@@ -10,7 +10,8 @@ Same commands as the old site:
 | Command | What it does |
 |---|---|
 | `yarn install` | Install dependencies |
-| `yarn start` | Run locally at http://localhost:3000 (if the port is busy: `yarn start --port 3003`) |
+| `yarn start` | Build the site and serve the finished files at http://localhost:3000 (what the servers run: no live-reload WebSocket, which the test server can't pass through) |
+| `yarn dev` | Run locally while editing, at http://localhost:3000: the page updates as you save (if the port is busy: `yarn dev --port 3003`) |
 | `yarn build` | Type-check and build static files into `build/` |
 | `yarn preview` | Serve the `build/` folder locally to check it |
 
@@ -67,7 +68,8 @@ Old addresses that moved are redirected in the browser: add them to
 
 Docker (same setup as the old docu-app): `docker compose up --build` at the
 repository root builds `site/Dockerfile` and serves the site at
-http://localhost:3002 (`yarn start --host` inside the container, port 3000).
+http://localhost:3002 (`yarn start --host` inside the container, port 3000: the
+finished build, so rebuild after an edit, or use `yarn dev` outside Docker).
 
 Search (`src/components/Search/`, `src/search/`) needs no setup: the first
 time someone uses it, each page is rendered to text in the browser and cut

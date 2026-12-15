@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "vite",
+    "start": "tsc --noEmit && vite build && vite preview",
+    "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
